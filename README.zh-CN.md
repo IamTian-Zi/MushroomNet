@@ -1,4 +1,4 @@
-# MushroomNet 1.0.0
+# MushroomNet 1.1.0
 
 [项目主页](https://iamtian-zi.github.io/MushroomNet/) · [English](README.md) · [中文 API](docs/API.md) · [英文 API](docs/API.en.md) · [在 Colab 体验](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)
 
@@ -8,9 +8,23 @@ MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码
 
 MushroomNet 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。[C++17 核心](src/)可单独构建，应用可直接使用 [C++ 接口](include/mushroomnet/mushroom_body.hpp)。[Python 包](python/mushroomnet/)通过 [pybind11](bindings/module.cpp) 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](https://iamtian-zi.github.io/MushroomNet/results/v0.5/capacity.html)和[三种规则对照](https://iamtian-zi.github.io/MushroomNet/results/v0.4/comparison.html)。
 
-## MushroomNet 与 PyTorch 小型全连接网络的 CPU 在线学习对比
+## v1.1.0 单张 CPU 推理
 
-在 scikit-learn Digits 手写数字任务中，MushroomNet 的**训练速度是对照模型的 6.9 倍，进程内存低 89%**。两个模型按相同顺序学习 1,437 张图，每张只看一次，每看一张就更新一次。MushroomNet 的测试准确率**高出 1.48 个百分点**。
+在 Digits 手写数字任务中，单张推理中位耗时从 44.5 降至 **14.0 微秒**。在本次单张测试中，速度是 **v1.0.0 的 3.18 倍、PyTorch 小型 MLP 的 1.74 倍**。两个 MushroomNet 版本选中的 KC 顺序和各类别得分完全一致。
+
+| 单线程 CPU | 单张中位数 | 单张 P95 | 批量 256 每张 | Top-1 准确率 |
+| :--- | ---: | ---: | ---: | ---: |
+| MushroomNet 1.1.0 | **14.0 µs** | **27.1 µs** | 10.06 µs | **92.13%** |
+| MushroomNet 1.0.0 | 44.5 µs | 85.1 µs | 29.15 µs | **92.13%** |
+| PyTorch 2.16 CPU MLP | 24.4 µs | 51.9 µs | **0.35 µs** | 90.65% |
+
+在 i7-1160G7 上使用预处理好的 8 × 8 图像，每种模型计时 10,800 次。新版可在输入能精确缩放为有界整数时并行计算稀疏投影。批量为 32 和 256 时，MLP 吞吐量更高。对普通随机浮点特征，批量 256 时新版比旧版每张多耗时 5.7%。
+
+[复现说明](results/v1.1/README.md) · [原始数据](results/v1.1/comparison.json) · [CPU 接口](docs/API.md)
+
+## v1.0.0 在线训练与内存对照
+
+在此前独立进行的 Digits 测试中，MushroomNet 1.0.0 的**训练速度是对照模型的 6.9 倍，进程内存低 89%**。两个模型按相同顺序学习 1,437 张图，每张只看一次，每看一张就更新一次。MushroomNet 的测试准确率**高出 1.48 个百分点**。
 
 | 指标 | MushroomNet 1.0.0 | PyTorch 2.16.0 CPU MLP |
 | :--- | ---: | ---: |
@@ -20,7 +34,7 @@ MushroomNet 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细�
 | 单张预测中位耗时 | 30.6 µs | **20.2 µs** |
 | 模型数组或权重与偏置 | 146.5 KiB | **37.5 KiB** |
 
-MushroomNet 直接更新活跃细胞的关联，无需反向传播和优化器，CPU 路径只需 NumPy 和原生核心。对照网络单张预测更快，参数也更小。进程工作集还包括运行时、依赖库和数据。
+MushroomNet 直接更新活跃细胞的关联，无需反向传播和优化器，CPU 路径只需 NumPy 和原生核心。在这次旧版测试中，对照网络单张预测更快，参数也更小。进程工作集还包括运行时、依赖库和数据。
 
 [交互对比五项指标](https://iamtian-zi.github.io/MushroomNet/?lang=zh#compare) · [复现实验脚本](https://github.com/IamTian-Zi/MushroomNet/blob/2baf2d0e3b1ef6062e70617bc26d5738664a5d87/evidence/compare.py) · [原始测量数据](https://iamtian-zi.github.io/MushroomNet/evidence/comparison.json)
 
@@ -49,7 +63,7 @@ python -m mushroomnet.visual_homing --output mn-demo
 
 打开 `mn-demo/report.html` 查看归巢实验。在 Colab 新建 CPU 运行时执行 `%pip install mushroomnet`，也可以[打开示例](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)。用完后请断开并删除运行时。
 
-[正式版安装验证](results/1.0.0/README.md) · [预览版历史记录](results/1.0.0rc2/README.md)
+[正式版安装验证](results/1.1.0/README.md) · [预览版历史记录](results/1.0.0rc2/README.md)
 
 从源码仓库运行 `python examples/quickstart.py`，预期打印 `[0, 1, 0, 1]`。Windows 建议使用 pip 自动解析的兼容新版 NumPy，最低版本 1.23.0 在 pytest 下有[间歇性 DLL 加载问题](results/v1.0-preview/README.md)。只收到单个 wheel 时可用 `python -m pip install 路径.whl` 安装。这里及下文的 python 均指目标虚拟环境的解释器。源码安装运行 `python -m pip install .`，需要 C++17 编译器，构建系统使用 CMake 3.18 或更新版本。Windows 可用 MSVC，也可在装有 MinGW-w64 与 Ninja 的 PowerShell 中先设置 `$env:CMAKE_GENERATOR = "Ninja"` 和 `$env:CXX = "C:/msys64/ucrt64/bin/g++.exe"`。
 
@@ -69,7 +83,7 @@ print(scores.argmax(axis=1).tolist())  # [0, 1, 0, 1]
 这是四个训练样本的回忆检查。若需要拒绝陌生输入，用 `model.predict_label(x[0])` 并处理返回值 `None`。安装可选模块用 `python -m pip install ".[torch]"`，已安装本地 wheel 的环境也可单独安装匹配设备的 PyTorch 2 或更高版本。
 
 - [使用说明和 0.9.5 迁移指南](docs/API.md)涵盖输入形状、批量训练、保存加载、PyTorch 和设备迁移。
-- [正式版验证结果](results/1.0.0/README.md#pypi-installation)记录从 PyPI 全新安装的测试。[预览版验证结果](results/v1.0-preview/README.md)保留旧模型兼容性测试。[发布清单](docs/RELEASE.md)说明如何构建和检查发行包。
+- [正式版验证结果](results/1.1.0/README.md)记录从 PyPI 全新安装的测试。[预览版验证结果](results/v1.0-preview/README.md)保留旧模型兼容性测试。[发布清单](docs/RELEASE.md)说明如何构建和检查发行包。
 - 以下各版本实验用于解释功能及复现历史数据。复现旧基准时使用对应版本的独立环境。
 
 ## v0.9.5 自动选择 Top-K 算法

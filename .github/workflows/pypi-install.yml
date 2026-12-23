@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/pypi-install.yml"
       - "tools/verify_pypi_install.py"
+      - "results/*/SHA256SUMS.txt"
 
 permissions:
   contents: read

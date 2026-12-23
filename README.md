@@ -6,9 +6,23 @@
 
 **Learn one labeled example at a time on a CPU.** MushroomNet’s [C++17 core](src/) updates a small set of associations immediately, without backpropagation or a growing collection of past inputs. Use the [Python API](python/mushroomnet/) or [C++ API](include/mushroomnet/mushroom_body.hpp) to learn after a prediction, save the model or forget a named group of observations.
 
-## Online learning on a CPU vs. a PyTorch MLP
+## Single-image inference in 1.1.0
 
-On scikit-learn Digits, MushroomNet trained **6.9× as fast** as a small PyTorch MLP and used **89% less process memory**. Both models saw the same 1,437 images in the same order, once, updating after every image. MushroomNet scored **1.48 percentage points higher** on the held-out images.
+On scikit-learn Digits, median CPU latency fell from 44.5 to **14.0 µs per image**. The new sparse projection was **3.18× as fast as 1.0.0** and **1.74× as fast as a small PyTorch MLP** in this single-image test. Both MushroomNet versions returned identical active cells and class scores.
+
+| Single-threaded CPU | Median | P95 | Batch 256, per image | Top-1 accuracy |
+| :--- | ---: | ---: | ---: | ---: |
+| MushroomNet 1.1.0 | **14.0 µs** | **27.1 µs** | 10.06 µs | **92.13%** |
+| MushroomNet 1.0.0 | 44.5 µs | 85.1 µs | 29.15 µs | **92.13%** |
+| PyTorch 2.16 CPU MLP | 24.4 µs | 51.9 µs | **0.35 µs** | 90.65% |
+
+We timed 10,800 calls per model on prepared 8 × 8 images on a Core i7-1160G7. The fast path requires features that scale exactly to bounded integers. The MLP had higher throughput at batch sizes 32 and 256. For random floating-point features, MushroomNet 1.1.0 took 5.7% longer per image than 1.0.0 at batch 256.
+
+[Reproduce the comparison](benchmarks/cpu_v11.py) · [Raw measurements](results/v1.1/comparison.json) · [CPU API](docs/API.en.md)
+
+## Online training and memory use in 1.0.0
+
+In a separate Digits run, MushroomNet 1.0.0 trained **6.9× as fast** as a small PyTorch MLP and used **89% less process memory**. Both models saw the same 1,437 images in the same order, once, updating after every image. MushroomNet scored **1.48 percentage points higher** on the held-out images.
 
 | Metric | MushroomNet 1.0.0 | PyTorch 2.16.0 CPU MLP |
 | :--- | ---: | ---: |
@@ -18,7 +32,7 @@ On scikit-learn Digits, MushroomNet trained **6.9× as fast** as a small PyTorch
 | Median prediction time per image | 30.6 µs | **20.2 µs** |
 | Model arrays or weights and biases | 146.5 KiB | **37.5 KiB** |
 
-MushroomNet writes directly to the active cells, with no backward pass or optimizer. Its CPU path needs only NumPy and the native core. The MLP predicted faster and had smaller weights. The process figures include the runtime, libraries and data.
+MushroomNet writes directly to the active cells, with no backward pass or optimizer. Its CPU path needs only NumPy and the native core. In this earlier run, the MLP predicted faster and had smaller weights. The process figures include the runtime, libraries and data.
 
 [Explore all five metrics](https://iamtian-zi.github.io/MushroomNet/?lang=en#compare) · [Run the comparison](https://github.com/IamTian-Zi/MushroomNet/blob/2baf2d0e3b1ef6062e70617bc26d5738664a5d87/evidence/compare.py) · [Raw measurements](https://iamtian-zi.github.io/MushroomNet/evidence/comparison.json)
 
@@ -43,9 +57,9 @@ The Python package uses [pybind11](bindings/module.cpp) to call the same CPU cor
 python -m pip install mushroomnet
 ```
 
-[Version 1.0.0 on PyPI](https://pypi.org/project/mushroomnet/1.0.0/) provides wheels for standard CPython 3.10–3.14 on Windows x64 and Linux x86-64 with glibc 2.31 or later.
+[Version 1.1.0 on PyPI](https://pypi.org/project/mushroomnet/1.1.0/) provides wheels for standard CPython 3.10–3.14 on Windows x64 and Linux x86-64 with glibc 2.31 or later.
 
-For a [tested 1.0.0 source build](results/1.0.0/README.md#release-checks) from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in a browser, [open in Colab](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb) or download [the notebook](examples/MushroomNet.ipynb). Run all cells in a new CPU runtime and disconnect when finished.
+To build from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in a browser, [open in Colab](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb) or download [the notebook](examples/MushroomNet.ipynb). Run all cells in a new CPU runtime and disconnect when finished.
 
 ## Learn, recall, update
 
@@ -96,7 +110,7 @@ Compare [trained and empty memory interactively](https://iamtian-zi.github.io/Mu
 - [Python API and migration](docs/API.en.md) covers input shapes, ordered learning, rejection thresholds, named groups, checkpoints and device selection.
 - [PyTorch example](examples/torch_dataset.py) uses a Dataset and a shared, non-differentiable memory head.
 - [C++ example](examples/online.cpp) uses the standalone native library.
-- [Release verification](results/1.0.0/README.md) records installation checks and platform limits. The [research log](PROJECT_PLAN.md) and [historical experiments](README.zh-CN.md) are in Chinese.
+- [Release verification](results/1.1.0/README.md) records installation checks and platform limits. The [research log](PROJECT_PLAN.md) and [historical experiments](README.zh-CN.md) are in Chinese.
 
 ## Author and license
 

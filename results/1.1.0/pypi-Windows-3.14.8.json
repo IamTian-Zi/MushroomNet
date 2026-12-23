@@ -1,0 +1,26 @@
+{
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "os": "Windows",
+  "arch": "AMD64",
+  "version": "1.1.0",
+  "torch_installed": false,
+  "smoke": "passed",
+  "command": "pip install mushroomnet",
+  "pypi": "https://pypi.org/pypi/mushroomnet/1.1.0/json",
+  "verified_files": 11,
+  "wheel_url": "https://files.pythonhosted.org/packages/26/93/c0722371f53a00a016280f82ef70ab52971a24e400eae8e0711268d821d5/mushroomnet-1.1.0-cp314-cp314-win_amd64.whl",
+  "sha256": "35787d90198df8b8027792800afe2bdf270ed1d55b7ed519438bda55dd22ab0b",
+  "pip_check": "passed",
+  "installed": [
+    "mushroomnet",
+    "numpy"
+  ],
+  "cache_enabled": false,
+  "homing": {
+    "matched_trials": 48,
+    "max_distance_delta": 0.0,
+    "trained_arrivals": 24,
+    "empty_arrivals": 0
+  }
+}

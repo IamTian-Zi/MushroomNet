@@ -1,0 +1,11 @@
+d0deafeed0d7de031924355346969fcfd45b79fa3d82dd6b6e24fa03fc3de026  mushroomnet-1.1.0.tar.gz
+8ea70d9140e5da9acbbc1d1b62f8265c06cf3d33dba697c556f5c5c93a42f38f  mushroomnet-1.1.0-cp310-cp310-manylinux_2_31_x86_64.whl
+c1a8fc52a095b607fa0d25994803df3c9685e863bdca11d67283a912dd17f580  mushroomnet-1.1.0-cp310-cp310-win_amd64.whl
+7d35a9d3cd6f2bcf1b909de1e422813dd00143a22f79a02a5cef6ea381f50222  mushroomnet-1.1.0-cp311-cp311-manylinux_2_31_x86_64.whl
+9013a1d01c77de8795437971f45bd95487c0fd2fc21700aa87df2a2022a234ee  mushroomnet-1.1.0-cp311-cp311-win_amd64.whl
+43cacac28c80cb797ca28dff1248e1263e8d00aa6dec731cf70acc4a7b1dc939  mushroomnet-1.1.0-cp312-cp312-manylinux_2_31_x86_64.whl
+2603ad82557f2861387b98c3413671bb3c92973f77f519c2b863abe7ec14eae9  mushroomnet-1.1.0-cp312-cp312-win_amd64.whl
+fbc861fe64149a8bc19bfc3dfdca2289b54364570f1f573aabbf164323ad23f1  mushroomnet-1.1.0-cp313-cp313-manylinux_2_31_x86_64.whl
+9d6cb3f67a1a86900a676753367b4b45fc13d6a5a6269b3411b9b6980fcc26e4  mushroomnet-1.1.0-cp313-cp313-win_amd64.whl
+78a003f8e7de4ae7d4d43af7c8f37a4b24e848499fb21094011cedc7870e2d55  mushroomnet-1.1.0-cp314-cp314-manylinux_2_31_x86_64.whl
+35787d90198df8b8027792800afe2bdf270ed1d55b7ed519438bda55dd22ab0b  mushroomnet-1.1.0-cp314-cp314-win_amd64.whl

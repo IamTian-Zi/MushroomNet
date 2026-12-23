@@ -1,8 +1,16 @@
-# MushroomNet 1.0.0 发布清单
+# MushroomNet 1.1.0 发布清单
+
+[PyPI 1.1.0](https://pypi.org/project/mushroomnet/1.1.0/) · [发行验证](../results/1.1.0/README.md) · [CPU 对比实验](../results/v1.1/README.md) · [SHA-256 清单](../results/1.1.0/SHA256SUMS.txt)
+
+本版从同一个源码包构建 Windows x64 和 Linux x86-64（glibc ≥ 2.31）标准 CPython 3.10～3.14 的 10 个 wheel。每个 wheel 在独立环境通过依赖检查、冒烟测试和 148 项包内测试，跳过 1 项。全部 11 个文件通过元数据、许可证、包内容及 Twine 严格检查，正式站文件与本地摘要逐个一致。
+
+使用 `python -m pip install -U mushroomnet` 升级。仍为默认版本时，运行 `python -I tools/verify_pypi_install.py 1.1.0` 验证全新环境无版本约束安装。以后可通过 `python tools/verify_testpypi.py 1.1.0 --production` 复验固定版本。
+
+## 历史记录 · 1.0.0
 
 [1.0.0 已发布至正式 PyPI](https://pypi.org/project/mushroomnet/1.0.0/)。[CPU 实测](../results/1.0.0/README.md)覆盖模型内存、单张预测和留出准确率。安装包目录为 `dist/pypi-1.0.0`。发布以正式站文件与本地 SHA-256 清单的一致性为准。
 
-## 复验默认安装
+### 复验 1.0.0 安装
 
 [线上安装测试](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51330748803)已覆盖 Ubuntu 和 Windows。若 PyPI 最新版本仍为 1.0.0，可在本仓库中运行以下命令复现。
 
