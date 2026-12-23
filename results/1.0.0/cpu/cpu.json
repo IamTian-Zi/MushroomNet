@@ -1,0 +1,59 @@
+{
+  "mushroomnet": "1.0.0rc2",
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "sklearn": "1.10.0",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-1160G7 @ 1.20GHz",
+  "os": "Windows-11-10.0.26300-SP0",
+  "calls": 10800,
+  "warmup_per_seed": 100,
+  "median_us": 42.5,
+  "p95_us": 74.50499999999992,
+  "rates": {
+    "correct": 0.9212962962962963,
+    "strict": 0.8472222222222222,
+    "ties": 0.10740740740740741,
+    "one_nn_correct": 0.9898148148148148
+  },
+  "runs": [
+    {
+      "seed": 123,
+      "train": 1437,
+      "test": 360,
+      "correct": 334,
+      "strict": 311,
+      "ties": 34,
+      "storage_bytes": 150000,
+      "mean_k": 27.948503827418232,
+      "rss_bytes": 36265984,
+      "peak_rss_bytes": 36265984,
+      "one_nn_correct": 354
+    },
+    {
+      "seed": 456,
+      "train": 1437,
+      "test": 360,
+      "correct": 329,
+      "strict": 303,
+      "ties": 37,
+      "storage_bytes": 150000,
+      "mean_k": 27.947112038970076,
+      "rss_bytes": 36241408,
+      "peak_rss_bytes": 36241408,
+      "one_nn_correct": 355
+    },
+    {
+      "seed": 789,
+      "train": 1437,
+      "test": 360,
+      "correct": 332,
+      "strict": 301,
+      "ties": 45,
+      "storage_bytes": 150000,
+      "mean_k": 27.883785664578983,
+      "rss_bytes": 36384768,
+      "peak_rss_bytes": 36384768,
+      "one_nn_correct": 360
+    }
+  ]
+}

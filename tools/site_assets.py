@@ -9,7 +9,7 @@ ASSETS = ROOT / "docs/assets"
 
 
 def generate():
-    report = ROOT / "results/1.0.0rc2/homing/report.html"
+    report = ROOT / "results/1.0.0/homing/report.html"
     data = json.loads(re.search(r'id="data">(.*?)</script>', report.read_text(encoding="utf8"), re.S)[1])
     trials = data["trials"]
     assert len(data["frames"]) == 192 and len(trials) == 48
@@ -33,7 +33,7 @@ def generate():
 <text x="54" y="67" font-family="monospace" font-size="15" letter-spacing="2.5" fill="#bceca9">C++17  /  PYTHON  /  PYTORCH</text>
 <text x="48" y="157" fill="#fffdf3" font-size="72" letter-spacing="-3" font-weight="700">MushroomNet</text>
 <text x="54" y="209" fill="#d4e6de" font-size="25">Sparse associative memory for online learning</text>
-<circle cx="61" cy="264" r="6" fill="#ffb778"/><text x="80" y="270" font-size="17" fill="#d4e6de">Visual homing · 24 simulated returns</text>
+<circle cx="61" cy="264" r="6" fill="#ffb778"/><text x="80" y="270" font-size="17" fill="#d4e6de">Digits · 146.5 KiB model · 42.5 µs median · 92.13% top-1</text>
 </g><g transform="translate(861 160)" fill="none">''']
     for r in (42, 84, 126, 168, 210):
         svg.append(f'<circle r="{r}" stroke="#43635e" stroke-dasharray="3 6"/>')

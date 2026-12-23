@@ -4,7 +4,20 @@
 
 ![MushroomNet — 24 recorded trajectories from the visual homing simulation](docs/assets/homing.svg)
 
-MushroomNet learns from a stream of labeled feature vectors or images. A fixed, sparse projection selects a few active **Kenyon cells** for each input. Learning changes the associations between those cells and the output classes. You can predict immediately after a single update, revisit an earlier prediction, or remove a group of observations.
+**Learn one labeled example at a time on a CPU.** MushroomNet updates a small set of associations immediately, without backpropagation or a growing collection of past inputs. It can learn after a prediction, save its memory or forget a named group of observations.
+
+## What can a small CPU model do?
+
+| Model arrays | Single-image CPU prediction | Held-out digit accuracy |
+| :--- | :--- | :--- |
+| **146.5 KiB** | **42.5 µs median** | **92.13% top-1** |
+| Same size after 1,437 training images | 74.5 µs at p95, 10,800 calls | Three stratified 80/20 splits |
+
+All three numbers come from the **same binary classifier** on scikit-learn Digits. It selects about 28 of 5,000 Kenyon cells per training image. A prepared 8 × 8 image goes in, ten scores come out. Measurements used a laptop Core i7-1160G7 with no GPU. The whole Python worker occupied about 35 MiB. Counting ties as errors gives 84.72%. A 1-NN classifier scored 98.98% on the same splits.
+
+[Read the benchmark, raw data and limitations](results/1.0.0/README.md) · [Reproduce it](benchmarks/cpu_profile.py)
+
+In the [visual homing simulation](https://iamtian-zi.github.io/MushroomNet/#demo), learning 192 frames changed the outcome from **0/24 to 24/24** successful returns in the same scene.
 
 The C++17 core runs on the CPU. Python needs NumPy. PyTorch integration is optional and loads on demand.
 

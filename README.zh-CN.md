@@ -8,6 +8,20 @@ MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码
 
 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。C++17 核心可单独构建，Python 包通过 pybind11 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](results/v0.5/capacity.html)和[三种规则对照](results/v0.4/comparison.html)。
 
+## 一台普通笔记本能跑到什么水平？
+
+在同一套 5,000 个 KC 的二值模型上，每张训练图片平均只选中约 28 个 KC。收到标签就能更新关联，无需反向传播。未分组的二值学习无需保存历史图片。
+
+| 关注点 | 实测结果 | 测量条件 |
+| --- | --- | --- |
+| 模型内存 | **146.5 KiB** | 投影表和关联表合计 150,000 字节，学习 1,437 张图前后不变。含 Python、NumPy 和测试数据的进程约 35 MiB |
+| CPU 单张响应 | **中位数 42.5 微秒**，P95 为 74.5 微秒 | i7-1160G7，10,800 次单张预测，从准备好的 64 维向量到十类分数，不含采图和预处理 |
+| 数字分类 | **平均准确率 92.13%** | scikit-learn Digits 的 8×8 灰度图，三次分层 8:2 划分，每次测试 360 张 |
+
+分类采用最高分标签，平分时取编号较小者。平分全部判错时为 84.72%，同一划分下 1-NN 为 98.98%。适合希望内存可控、能在 CPU 上边运行边学习的场景。计数、衰减、分组和回放会增加内存开销。
+
+[查看原始计时和复现方法](results/1.0.0/README.md) · [复现实验脚本](benchmarks/cpu_profile.py) · [交互式归巢演示](https://iamtian-zi.github.io/MushroomNet/#demo)
+
 ## 安装与快速开始
 
 **从 [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/) 安装预览版**　适用于标准 CPython 3.10～3.14 的 Windows x64 或 Linux x86_64（glibc ≥ 2.31）。请在虚拟环境里先从常规索引安装 NumPy，再从测试站单独安装 MushroomNet。指定 wheel 可避免没有匹配包时意外触发源码编译。
