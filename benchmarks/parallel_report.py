@@ -5,6 +5,11 @@ from math import isclose, isfinite
 from pathlib import Path
 from statistics import median
 
+if __package__:
+    from .archive import report_template
+else:
+    from archive import report_template
+
 
 def checked(path):
     result = json.loads(path.read_text(encoding="utf8"))
@@ -53,7 +58,7 @@ def main():
                 or r["median_ms"]!=list(map(median,r["trials_ms"]))):
             raise ValueError(r)
     result["concurrency"]=series
-    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/parallel_report.html").read_text(encoding="utf8")
+    template = report_template("parallel")
     raw = json.dumps(result, allow_nan=False).replace("<","\\u003c")
     (folder/"parallel.html").write_text(template.replace("__PAIRED__", raw), encoding="utf8")
     for label in ("predict", "online", "trainer"):

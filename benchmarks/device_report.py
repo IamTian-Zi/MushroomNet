@@ -4,6 +4,11 @@ import json
 import math
 from pathlib import Path
 
+if __package__:
+    from .archive import report_template
+else:
+    from archive import report_template
+
 
 def load(folder):
     data = json.loads((folder/"device.json").read_text(encoding="utf8"))
@@ -39,7 +44,7 @@ def load(folder):
 def main():
     folder = Path("results/v0.9.2")
     data = load(folder)
-    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/device_report.html").read_text(encoding="utf8")
+    template = report_template("device")
     html = template.replace("__MEASUREMENTS__", json.dumps(data, allow_nan=False).replace("<", "\\u003c"))
     (folder/"device.html").write_text(html, encoding="utf8")
     print(data["gpu"], "complete", max(r["max_abs"] for name in ("training", "scale", "inference")

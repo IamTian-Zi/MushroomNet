@@ -6,6 +6,23 @@ import pytest
 from benchmarks import archive
 
 
+@pytest.mark.parametrize("name", ["device", "parallel", "training", "dispatch"])
+def test_report_template_from_history_or_local_copy(tmp_path, monkeypatch, name):
+    monkeypatch.setattr(archive, "ROOT", tmp_path)
+    filename = f"{name}_report.html"
+
+    def read_blob(args, *, cwd, stderr):
+        assert args[-1] == f"{archive.SNAPSHOT}:benchmarks/{filename}"
+        return b"original"
+
+    monkeypatch.setattr(subprocess, "check_output", read_blob)
+    assert archive.report_template(name) == "original"
+    local = tmp_path / "docs/report-templates" / filename
+    local.parent.mkdir(parents=True)
+    local.write_bytes(b"offline\r\n")
+    assert archive.report_template(name) == "offline\n"
+
+
 def test_baseline_local_copy_without_git(tmp_path, monkeypatch):
     monkeypatch.setattr(archive, "ROOT", tmp_path)
     notebook = tmp_path / "results/v0.9.4/MushroomNet_v0_9_4.ipynb"

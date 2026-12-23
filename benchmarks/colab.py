@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+from .archive import report_template
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ["CMakeLists.txt", "pyproject.toml", "bindings/module.cpp",
@@ -13,7 +15,7 @@ FILES = ["CMakeLists.txt", "pyproject.toml", "bindings/module.cpp",
          "src/inference.cpp", "src/checkpoint.cpp", "tests/test_device.py",
          "tests/test_trainer.py", "tests/test_torch.py", "benchmarks/device.py",
          "benchmarks/batch.py", "benchmarks/scale.py", "benchmarks/device_report.py",
-         "docs/report-templates/device_report.html", "benchmarks/archive.py", "python/mushroomnet/homing_report.html"]
+         "benchmarks/archive.py", "python/mushroomnet/homing_report.html"]
 FILES.extend("python/mushroomnet/"+name for name in
              ("__init__.py", "_tensor.py", "decision.py", "torch.py", "trainer.py", "visual_homing.py"))
 
@@ -28,6 +30,8 @@ def build():
     with ZipFile(stream, "w") as z:
         for file in FILES:
             z.writestr(ZipInfo(file), (ROOT/file).read_bytes(), compress_type=ZIP_DEFLATED)
+        z.writestr(ZipInfo("docs/report-templates/device_report.html"),
+                   report_template("device"), compress_type=ZIP_DEFLATED)
         z.writestr("benchmarks/__init__.py", "")
     payload = base64.b64encode(stream.getvalue()).decode("ascii")
     cells = []

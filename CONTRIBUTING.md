@@ -28,7 +28,7 @@ The [example](examples/online.cpp) learns two labels and checks the same 2-to-1 
 
 Use the [archived notebooks](https://github.com/IamTian-Zi/MushroomNet/tree/gh-pages/results) for comparisons that require a specific historical native core. A full clone can read the original notebook inputs from local Git history. For a shallow clone or source ZIP, save the matching notebook under its original path, such as `results/v0.9.4/MushroomNet_v0_9_4.ipynb`. The benchmark scripts check the extracted sources before use.
 
-Report generators read hand-written templates from `docs/report-templates/`. Generated HTML and benchmark notebooks are ignored in `results/` on the main branch.
+Seven experiment templates live in `docs/report-templates/`. The v0.9.2–v0.9.5 GPU reports read their original templates from local Git history. In a shallow clone or source ZIP, download the required `device_report.html`, `parallel_report.html`, `training_report.html` or `dispatch_report.html` from the [archived benchmarks](https://github.com/IamTian-Zi/MushroomNet/tree/be433b7e740665c720818eb530526be4e48ade92/benchmarks) into `docs/report-templates/`. The error message includes the exact file URL. Generated HTML and benchmark notebooks are ignored in `results/` on the main branch.
 
 ## Review a change
 

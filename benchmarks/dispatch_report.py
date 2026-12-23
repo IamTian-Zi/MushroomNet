@@ -2,10 +2,10 @@
 from itertools import product
 import json
 from math import isfinite, isclose
-from pathlib import Path
 import re
 from statistics import median
 
+from .archive import report_template
 from .dispatch import DIGEST, REPEATS, ROOT, SIZES, SOURCES
 
 
@@ -60,7 +60,7 @@ def checked(path):
 def main():
     folder = ROOT/"results/v0.9.5"
     run = checked(folder/"dispatch.json")
-    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/dispatch_report.html").read_text(encoding="utf8")
+    template = report_template("dispatch")
     raw = json.dumps(run,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     (folder/"dispatch.html").write_text(template.replace("__RESULTS__",raw),encoding="utf8")
     for task in ("predict","learn","manual"):
