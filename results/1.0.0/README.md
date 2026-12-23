@@ -52,3 +52,11 @@ The separate homing demonstration uses a two-label memory in a simulated landmar
 All ten x86-64 wheels passed dependency checks, smoke tests and the packaged suite in isolated environments. Each run had 131 passes and one optional PyTorch skip. This covers Windows and Linux (glibc 2.31+) with standard CPython 3.10–3.14. The Windows CPython 3.14 source installation passed the same checks. In a separate Windows environment with PyTorch, the 1.0.0 wheel passed 325 tests with 49 skips. No CUDA performance measurement was repeated for this release.
 
 The [1.0.0 homing records](homing/trials.csv) and [training frames](homing/frames.csv) match the rc2 CSV files byte for byte. The final source archive includes a wording update to the Chinese migration guide after the wheel builds. No compilation inputs or package files changed. The source archive and all wheels passed strict Twine and license checks.
+
+## PyPI installation
+
+[PyPI 1.0.0](https://pypi.org/project/mushroomnet/1.0.0/) serves the ten wheels and one source archive listed in the [SHA-256 manifest](SHA256SUMS.txt). The [fresh installation record](pypi-Windows-3.14.8.json) includes the downloaded wheel URL and its verified digest.
+
+All 11 files were downloaded from PyPI and their SHA-256 digests matched the release manifest. The [public installation checks](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51330748803) passed on Ubuntu with CPython 3.12 and Windows with CPython 3.14. The local WSL connection timed out during TLS negotiation, so the online Linux check ran on the GitHub-hosted Ubuntu runner.
+
+The [verification script](../../tools/verify_pypi_install.py) creates a new environment without NumPy, PyTorch or MushroomNet, disables pip caches and configuration, then runs `pip install mushroomnet` without a version pin. It checks the installed wheel against the manifest before importing it. On local Windows, pip installed MushroomNet 1.0.0 and NumPy 2.5.5. The smoke test exercised binary, count and decay learning, image batches, save/load, further updates and selective forgetting. All 48 homing trials matched the reference outcomes.

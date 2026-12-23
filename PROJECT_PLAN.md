@@ -1,6 +1,6 @@
 # MushroomNet 项目计划与研究思路
 
-**当前阶段**　v1.0-preview 的当前候选版本为 `1.0.0rc2`，采用 [Apache License 2.0](LICENSE)。Windows x64、Linux x86_64 的 10 个 wheel 和 1 个源码包已在 [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/) 发布，项目元数据与 11 个 SHA-256 已核实。正式 PyPI 未发布。见[本版记录](results/1.0.0rc2/README.md)、[上版记录](results/v1.0-preview/README.md)、[中文快速开始](README.zh-CN.md)、[发布清单](docs/RELEASE.md)和[版本路线](#6-版本路线与验收)。
+**当前阶段**　[1.0.0 正式版](https://pypi.org/project/mushroomnet/1.0.0/)已在 PyPI 发布，采用 [Apache License 2.0](LICENSE)。运行 `python -m pip install mushroomnet` 即可安装。Windows x64 和 Linux x86-64（glibc ≥ 2.31）提供标准 CPython 3.10～3.14 的预编译包。见[本版记录](results/1.0.0/README.md)、[中文快速开始](README.zh-CN.md)、[发布清单](docs/RELEASE.md)和[版本路线](#6-版本路线与验收)。
 
 **目标**　用 C++ 实现受昆虫蘑菇体启发的稀疏联想记忆网络，通过 Python 接收特征向量、逐样本学习、读取记忆和分析实验结果。先用视觉归巢验证学习机制，再研究记忆容量、不确定性和持续学习。
 
@@ -935,11 +935,13 @@ CPU 独立重算每类前 32 张图各 64 个完整分区，模拟灰度和正�
 
 **TestPyPI 验收**　Windows CPython 3.14.8 在新虚拟环境从测试索引直接下载和安装，校验完整文件列表、摘要、许可证。WSL 直连测试站出现 TLS 超时，改由 Windows pip 从同一测试站下载 Linux wheel，再在 WSL CPython 3.12.14 独立环境安装。两者均通过依赖、批量图像、三种记忆训练与存档续训检查。本次仅发布测试版本，详见[下载与使用验证](results/1.0.0rc2/README.md#测试索引)。
 
-#### 1.0.0 正式版构建与实测
+#### 1.0.0 正式发布与安装验收
 
 - [GitHub 开源仓库](https://github.com/IamTian-Zi/MushroomNet)和[项目主页](https://iamtian-zi.github.io/MushroomNet/)已公开。CPU 实测使用相同的二值模型，Digits 任务常驻数组 146.5 KiB，Windows 测试进程约 35 MiB。i7-1160G7 上的单张预测中位数为 42.5 微秒，P95 为 74.5 微秒。三次分层留出测试平均准确率为 92.13%，平分判错为 84.72%，同划分 1-NN 为 98.98%。[数据、原始计时和复现说明](results/1.0.0/README.md)记录了使用的 rc2 环境及适用范围。
 - 正式版使用 1.0.0，保留按需导入 PyTorch。Windows x64 和 Linux x86-64 分别验证标准 CPython 3.10～3.14 各 5 个 wheel，每个环境均有 131 项通过、1 项可选测试跳过。Windows 3.14 源码安装验收通过。含 PyTorch 的开发环境通过 325 项，跳过 49 项。归巢训练和试验记录与 rc2 逐字节一致。
-- [11 个文件的 SHA-256](results/1.0.0/SHA256SUMS.txt)和[独立环境记录](results/1.0.0/matrix.json)已生成。正式索引验收需要下载文件清单、校验哈希并在新环境从 PyPI 安装。
+- [11 个文件的 SHA-256](results/1.0.0/SHA256SUMS.txt)和[独立环境记录](results/1.0.0/matrix.json)已保存。2026-12-23 上传 PyPI 后，从公开下载地址逐个取回 10 个 wheel 和 1 个源码包，全部摘要与发布前清单一致。
+- [Windows 本机记录](results/1.0.0/pypi-Windows-3.14.8.json)显示，CPython 3.14.8 的全新环境未安装 NumPy、PyTorch 或 MushroomNet。关闭缓存，直接运行 `pip install mushroomnet`，自动安装 MushroomNet 1.0.0 和 NumPy 2.5.5。依赖检查通过，示例输出 `[0, 1, 0, 1]`。三种记忆规则、逐张与批量图像读出、存档重载、追加学习与遗忘通过。归巢训练组 24/24、空记忆 0/24，48 条记录的最终距离最大差值为 0。
+- 本机 WSL 直连 PyPI 时 TLS 握手超时。改用 [GitHub Actions 独立验收](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51330748803)，Ubuntu CPython 3.12 与 Windows CPython 3.14 均从正式站安装通过。脚本校验下载来源、wheel 摘要、版本、功能和 48 条归巢记录，见[验收脚本](tools/verify_pypi_install.py)。本次未重新运行 CUDA 或 Colab。
 
 
 ### 5.16 能否给语言模型增加快速记忆
@@ -969,7 +971,7 @@ CPU 独立重算每类前 32 张图各 64 个完整分区，模拟灰度和正�
 | v0.9.4 已完成 | 异步预提交、训练候选排序优化、批量有序写入与回放 | 同卡 108 组训练全部提速，在线学习中位 1.31×，端到端训练 1.62×，31,104 行分数完全相同 |
 | v0.9.5 已完成 | 默认自动选择 Top-K，允许手动指定基数排序或分桶筛选 | 同卡 214 组，自动推理中位 1.48×，百万 KC 推理 1.78×，56,164 行分数完全一致 |
 | v1.0-preview 已完成 | API 与旧存档兼容、文档和发行包验证 | 13 组隔离安装与 Colab CPU 实测通过，10 个 wheel 与 1 个源码包通过严格检查 |
-| v1.0 待发布 | 确认项目归属，补齐多平台与 CUDA 验收 | 测试索引安装通过，授权后发布正式包并从 PyPI 全新安装复验 |
+| v1.0.0 已发布 | Apache 2.0 开源，正式 PyPI 分发 | 11 个文件摘要一致，Windows 和 Linux 全新环境默认安装及 CPU 使用通过 |
 
 ### 已纳入回归测试的手算样例
 

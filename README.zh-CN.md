@@ -1,4 +1,4 @@
-# MushroomNet
+# MushroomNet 1.0.0
 
 [项目主页](https://iamtian-zi.github.io/MushroomNet/) · [English](README.md) · [中文 API](docs/API.md) · [英文 API](docs/API.en.md) · [在 Colab 体验](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)
 
@@ -24,44 +24,19 @@ MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码
 
 ## 安装与快速开始
 
-1.0.0 源码已通过[安装与兼容性检查](results/1.0.0/README.md#release-checks)。从仓库根目录执行 `python -m pip install .` 可安装该版本，需要 C++17 工具链。
-
-**从 [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/) 安装预览版**　适用于标准 CPython 3.10～3.14 的 Windows x64 或 Linux x86_64（glibc ≥ 2.31）。请在虚拟环境里先从常规索引安装 NumPy，再从测试站单独安装 MushroomNet。指定 wheel 可避免没有匹配包时意外触发源码编译。
+**从 [PyPI](https://pypi.org/project/mushroomnet/) 安装正式版**　已提供 Windows x64 与 Linux x86-64（glibc ≥ 2.31）的标准 CPython 3.10～3.14 安装包。普通 CPU 使用只需要 NumPy，pip 会自动安装依赖。
 
 ~~~bash
-python -m pip install "numpy>=1.23"
-python -m pip install --index-url https://test.pypi.org/simple/ --no-deps --only-binary=:all: "mushroomnet==1.0.0rc2"
+python -m pip install mushroomnet
 python -c "import mushroomnet as mn; print(mn.__version__)"
+python -m mushroomnet.visual_homing --output mn-demo
 ~~~
 
-**Google Colab**　从本仓库下载 [快速入门笔记本](examples/MushroomNet.ipynb)，上传至 Colab 后选择 CPU 运行时并全部运行。下述 ZIP 和内嵌安装包仅供持有分发文件的体验者使用，未随 Git 仓库提交。也可上传 `dist/MushroomNet_1_0_0rc2_Colab.ipynb`，选择新的 CPU 运行时，点击“全部运行”。该文件内嵌 Linux 体验包。也可在自有笔记本的文件面板上传 Linux ZIP，在单元格运行 `%pip install /content/MushroomNet-1.0.0rc2-linux-x86_64.zip`。更换运行时需重新安装。
+打开 `mn-demo/report.html` 查看归巢实验。在 Colab 新建 CPU 运行时执行 `%pip install mushroomnet`，也可以[打开示例](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)。用完后请断开并删除运行时。
 
-**Linux**　使用标准 x86_64 CPython 3.10～3.14 和 glibc ≥ 2.31。把 Linux ZIP 放到当前目录，在虚拟环境中运行以下命令。详见 [Linux 与 Colab 体验指南](tools/trial/LINUX.txt)。
+[正式版安装验证](results/1.0.0/README.md) · [预览版历史记录](results/1.0.0rc2/README.md)
 
-~~~bash
-python -m pip install ./MushroomNet-1.0.0rc2-linux-x86_64.zip
-python -m mushroomnet.visual_homing --output ./mn-demo
-~~~
-
-**Windows**　只需接收 `dist/MushroomNet-1.0.0rc2.zip`。在收到的 ZIP 所在目录打开 PowerShell，用标准 Windows x64 CPython 3.10～3.14 执行以下命令，无需解压。pip 自动选择包内对应的 wheel，缺少 NumPy 时需联网。运行后打开 `mn-demo/report.html` 查看归巢对照。详见[中文体验指南](tools/trial/README.txt)。
-
-~~~powershell
-python -m pip install .\MushroomNet-1.0.0rc2.zip
-python -m mushroomnet.visual_homing --output .\mn-demo
-~~~
-
-维护者运行 `python tools/build_trial.py` 从已校验的 Windows wheel 生成本地体验包。Linux 版本使用 `python tools/build_trial.py --linux`，然后执行 `python tools/colab_trial.py` 生成笔记本。两种体验 ZIP 均可直接交给 pip 安装。
-
-预览版包号为 `1.0.0rc2`，尚未上传正式 PyPI。已有本地发行包时，在项目根目录用标准 Windows x64 CPython 3.10～3.14 创建独立环境，pip 会自动匹配 wheel。安装阶段需要能取得 NumPy，运行 CPU 模型无需 PyTorch、CUDA 或 C++ 编译器。
-
-~~~powershell
-python -m venv .venv-preview
-.\.venv-preview\Scripts\python.exe -m pip install --only-binary=mushroomnet --find-links .\dist\pypi-1.0.0rc2 "mushroomnet==1.0.0rc2"
-.\.venv-preview\Scripts\python.exe -m pip check
-.\.venv-preview\Scripts\python.exe -I examples/quickstart.py
-~~~
-
-预期打印 `[0, 1, 0, 1]`。Windows 建议使用 pip 自动解析的兼容新版 NumPy，最低版本 1.23.0 在 pytest 下有[间歇性 DLL 加载问题](results/v1.0-preview/README.md)。只收到单个 wheel 时可用 `python -m pip install 路径.whl` 安装。这里及下文的 python 均指目标虚拟环境的解释器。源码安装运行 `python -m pip install .`，需要 C++17 编译器，构建系统使用 CMake 3.18 或更新版本。Windows 可用 MSVC，也可在装有 MinGW-w64 与 Ninja 的 PowerShell 中先设置 `$env:CMAKE_GENERATOR = "Ninja"` 和 `$env:CXX = "C:/msys64/ucrt64/bin/g++.exe"`。
+从源码仓库运行 `python examples/quickstart.py`，预期打印 `[0, 1, 0, 1]`。Windows 建议使用 pip 自动解析的兼容新版 NumPy，最低版本 1.23.0 在 pytest 下有[间歇性 DLL 加载问题](results/v1.0-preview/README.md)。只收到单个 wheel 时可用 `python -m pip install 路径.whl` 安装。这里及下文的 python 均指目标虚拟环境的解释器。源码安装运行 `python -m pip install .`，需要 C++17 编译器，构建系统使用 CMake 3.18 或更新版本。Windows 可用 MSVC，也可在装有 MinGW-w64 与 Ninja 的 PowerShell 中先设置 `$env:CMAKE_GENERATOR = "Ninja"` 和 `$env:CXX = "C:/msys64/ucrt64/bin/g++.exe"`。
 
 ~~~python
 import numpy as np
@@ -79,7 +54,7 @@ print(scores.argmax(axis=1).tolist())  # [0, 1, 0, 1]
 这是四个训练样本的回忆检查。若需要拒绝陌生输入，用 `model.predict_label(x[0])` 并处理返回值 `None`。安装可选模块用 `python -m pip install ".[torch]"`，已安装本地 wheel 的环境也可单独安装匹配设备的 PyTorch 2 或更高版本。
 
 - [使用说明和 0.9.5 迁移指南](docs/API.md)涵盖输入形状、批量训练、保存加载、PyTorch 和设备迁移。
-- [预览版验证结果](results/v1.0-preview/README.md)记录干净环境和旧模型测试。[发布清单](docs/RELEASE.md)说明如何构建和检查发行包。
+- [正式版验证结果](results/1.0.0/README.md#pypi-installation)记录从 PyPI 全新安装的测试。[预览版验证结果](results/v1.0-preview/README.md)保留旧模型兼容性测试。[发布清单](docs/RELEASE.md)说明如何构建和检查发行包。
 - 以下各版本实验用于解释功能及复现历史数据。复现旧基准时使用对应版本的独立环境。
 
 ## v0.9.5 自动选择 Top-K 算法

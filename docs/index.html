@@ -65,7 +65,7 @@ footer{padding-block:28px;border-top:1px solid var(--line)}
 <div class="tag">Sparse associative memory</div>
 <h1>Learn from<br>one example<br><em>at a time.</em></h1>
 <p>A 146.5 KiB memory recognized 92.13% of held-out digits in our CPU test. Give it a new label and it updates immediately, without backpropagation.</p>
-<a href="#install" class="cta">Try the preview <span>↓</span></a>
+<a href="#install" class="cta">Install MushroomNet <span>↓</span></a>
 <small>C++17 · Python · Optional PyTorch</small>
 </div>
 <figure id="demo">
@@ -88,18 +88,17 @@ footer{padding-block:28px;border-top:1px solid var(--line)}
 <p>One pass over 1,437 images per split. On a Core i7-1160G7, 95% of 10,800 calls on prepared inputs took about 74.5 µs or less. The Python process used about 35 MiB. Across three splits, counting ties as errors gave 84.72%. A nearest-neighbor baseline scored 98.98%. <a href="https://github.com/IamTian-Zi/MushroomNet/blob/main/results/1.0.0/README.md">Method and raw data ↗</a></p>
 </section>
 <section id="install">
-<div><div class="tag">Release candidate · 1.0.0rc2</div><h2>Run the experiment</h2>
+<div><div class="tag">PyPI · 1.0.0</div><h2>Run the experiment</h2>
 <p>Use a clean environment with CPython 3.10–3.14 on Windows x64 or Linux x86-64 with glibc 2.31+. The CPU demo needs only NumPy and MushroomNet.</p></div>
 <article>
 <div class="row"><b>Terminal</b><button id="copy">Copy commands</button></div>
-<pre id="commands">python -m pip install "numpy&gt;=1.23"
-python -m pip install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps "mushroomnet==1.0.0rc2"
+<pre id="commands">python -m pip install mushroomnet
 python -m mushroomnet.visual_homing --output mn-demo</pre>
 Open <code>mn-demo/report.html</code> to compare the same 12 starting locations and two headings in one simulated scene. The plot above rescales to fit each set of paths.
 </article>
 </section>
 </main>
-<footer><span>MushroomNet · Created by <a href="https://github.com/IamTian-Zi">IamTian-Zi</a></span><a href="https://github.com/IamTian-Zi/MushroomNet/blob/main/docs/API.en.md">API guide ↗</a><a href="https://test.pypi.org/project/mushroomnet/1.0.0rc2/">TestPyPI ↗</a><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0 ↗</a></footer>
+<footer><span>MushroomNet · Created by <a href="https://github.com/IamTian-Zi">IamTian-Zi</a></span><a href="https://github.com/IamTian-Zi/MushroomNet/blob/main/docs/API.en.md">API guide ↗</a><a href="https://pypi.org/project/mushroomnet/">PyPI ↗</a><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0 ↗</a></footer>
 <script src="assets/trials.js"></script>
 <script>
 const get = id => document.getElementById(id);

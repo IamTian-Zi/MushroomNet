@@ -1,8 +1,20 @@
 # MushroomNet 1.0.0 发布清单
 
-版本 1.0.0 的 [CPU 实测](../results/1.0.0/README.md)覆盖模型内存、单张预测和留出准确率。安装包目录为 `dist/pypi-1.0.0`。发布以正式站文件与本地 SHA-256 清单的一致性为准。
+[1.0.0 已发布至正式 PyPI](https://pypi.org/project/mushroomnet/1.0.0/)。[CPU 实测](../results/1.0.0/README.md)覆盖模型内存、单张预测和留出准确率。安装包目录为 `dist/pypi-1.0.0`。发布以正式站文件与本地 SHA-256 清单的一致性为准。
 
-## 正式版验收和上传
+## 复验默认安装
+
+[线上安装测试](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51330748803)已覆盖 Ubuntu 和 Windows。若 PyPI 最新版本仍为 1.0.0，可在本仓库中运行以下命令复现。
+
+```sh
+python -I tools/verify_pypi_install.py 1.0.0
+```
+
+这里的版本号用于检查结果。脚本在临时虚拟环境实际执行 `pip install mushroomnet`，不固定安装版本，关闭缓存和用户 pip 配置，并检查正式站来源、校验值、NumPy 自动安装、示例和归巢记录。发布新版本以后，旧版的固定版本复验可用 `python tools/verify_testpypi.py 1.0.0 --production`。
+
+## 1.0.0 构建与上传记录
+
+本版已完成上传。以下命令仅供后续版本参考，发布新版本时应替换版本号和目录。
 
 在新的空目录中构建版本 1.0.0，依次检查源码包和 Windows x64、Linux x86-64 的 CPython 3.10～3.14 wheel。每个 wheel 单独在干净环境安装，运行 pip check、tools/smoke.py 和包内测试。构建方法见下方候选版记录，替换为本版路径和版本号。正式站和 TestPyPI 令牌相互独立。首次创建项目时，在终端提示符中输入正式 PyPI 令牌。
 

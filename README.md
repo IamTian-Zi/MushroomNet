@@ -1,6 +1,6 @@
 # MushroomNet
 
-[Project homepage](https://iamtian-zi.github.io/MushroomNet/) · [简体中文](README.zh-CN.md) · [API guide](docs/API.en.md) · [Examples](examples/) · [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/) · [Contributing](CONTRIBUTING.md)
+[Project homepage](https://iamtian-zi.github.io/MushroomNet/) · [简体中文](README.zh-CN.md) · [API guide](docs/API.en.md) · [Examples](examples/) · [PyPI](https://pypi.org/project/mushroomnet/) · [Contributing](CONTRIBUTING.md)
 
 ![MushroomNet — 24 recorded trajectories from the visual homing simulation](docs/assets/homing.svg)
 
@@ -21,14 +21,13 @@ In the [visual homing simulation](https://iamtian-zi.github.io/MushroomNet/#demo
 
 The C++17 core runs on the CPU. Python needs NumPy. PyTorch integration is optional and loads on demand.
 
-## Install the preview
-
-Version **1.0.0rc2** is available on **TestPyPI**. Use a fresh virtual environment with standard CPython 3.10–3.14 on Windows x64 or Linux x86-64 with glibc 2.31 or later. Install NumPy separately so the test index supplies only MushroomNet.
+## Install
 
 ```sh
-python -m pip install "numpy>=1.23"
-python -m pip install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps "mushroomnet==1.0.0rc2"
+python -m pip install mushroomnet
 ```
+
+[Version 1.0.0 on PyPI](https://pypi.org/project/mushroomnet/1.0.0/) provides wheels for standard CPython 3.10–3.14 on Windows x64 and Linux x86-64 with glibc 2.31 or later.
 
 For a [tested 1.0.0 source build](results/1.0.0/README.md#release-checks) from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in a browser, [open in Colab](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb) or download [the notebook](examples/MushroomNet.ipynb). Run all cells in a new CPU runtime and disconnect when finished.
 
@@ -74,14 +73,14 @@ python -m mushroomnet.visual_homing --output mn-demo
 
 Open `mn-demo/report.html` to inspect trajectories and training frames. The plot above uses real paths from this **simulation**. Across 12 starting points and two initial headings per point, the trained controller reached the nest in 24 of 24 runs after 192 learning frames. An empty memory with the same wiring reached it in 0 of 24. This experiment measures navigation in one simulated scene.
 
-Compare [trained and empty memory interactively](https://iamtian-zi.github.io/MushroomNet/#demo) or open [docs/index.html](docs/index.html) locally. The [trial records](results/1.0.0rc2/homing/trials.csv) include the number of steps and final distance for every run.
+Compare [trained and empty memory interactively](https://iamtian-zi.github.io/MushroomNet/#demo) or open [docs/index.html](docs/index.html) locally. The [trial records](results/1.0.0/homing/trials.csv) include the number of steps and final distance for every run.
 
 ## Explore the project
 
 - [Python API and migration](docs/API.en.md) covers input shapes, ordered learning, rejection thresholds, named groups, checkpoints and device selection.
 - [PyTorch example](examples/torch_dataset.py) uses a Dataset and a shared, non-differentiable memory head.
 - [C++ example](examples/online.cpp) uses the standalone native library.
-- [Release verification](results/1.0.0rc2/README.md) records installation checks and platform limits. The [research log](PROJECT_PLAN.md) and [historical experiments](README.zh-CN.md) are in Chinese.
+- [Release verification](results/1.0.0/README.md) records installation checks and platform limits. The [research log](PROJECT_PLAN.md) and [historical experiments](README.zh-CN.md) are in Chinese.
 
 ## Author and license
 
