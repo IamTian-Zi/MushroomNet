@@ -210,7 +210,7 @@ def main():
                           "novel accepted", f'{m["novel"]["accept_rate"]:.2%}')
     (out / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False)+"\n",
                                       encoding="utf-8")
-    template = Path(__file__).with_name("rejection.html").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/rejection.html").read_text(encoding="utf-8")
     data = json.dumps(dict(summary=summary, bins=bins), separators=(",", ":"), allow_nan=False)
     (out / "rejection.html").write_text(template.replace("__DATA__", data), encoding="utf-8")
 

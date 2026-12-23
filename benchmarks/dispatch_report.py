@@ -60,7 +60,7 @@ def checked(path):
 def main():
     folder = ROOT/"results/v0.9.5"
     run = checked(folder/"dispatch.json")
-    template = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/dispatch_report.html").read_text(encoding="utf8")
     raw = json.dumps(run,allow_nan=False,separators=(",",":")).replace("<","\\u003c")
     (folder/"dispatch.html").write_text(template.replace("__RESULTS__",raw),encoding="utf8")
     for task in ("predict","learn","manual"):

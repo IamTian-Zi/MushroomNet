@@ -17,6 +17,7 @@ from zipfile import ZipFile
 import numpy as np
 import torch
 import mushroomnet as mn
+from .archive import archived_notebook
 from .device import RULES, images
 from .parallel import pair, verify, train
 
@@ -29,8 +30,7 @@ def baseline():
     if bundled.exists():
         raw = bundled.read_bytes()
     else:
-        nb = ROOT/"results/v0.9.3/MushroomNet_v0_9_3.ipynb"
-        src = "".join(json.loads(nb.read_text(encoding="utf8"))["cells"][2]["source"])
+        src = "".join(archived_notebook("0.9.3")["cells"][2]["source"])
         raw = base64.b64decode(ast.literal_eval(src.split("payload = ")[1].splitlines()[0]))
     if hashlib.sha256(raw).hexdigest() != DIGEST:
         raise RuntimeError("v0.9.3 source digest mismatch")

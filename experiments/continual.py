@@ -215,7 +215,7 @@ def main():
             writer.writerows(records)
     (out / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False)+"\n",
                                       encoding="utf-8")
-    template = Path(__file__).with_name("continual.html").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/continual.html").read_text(encoding="utf-8")
     data = json.dumps(summary, separators=(",", ":"), allow_nan=False)
     (out / "continual.html").write_text(template.replace("__DATA__", data), encoding="utf-8")
 

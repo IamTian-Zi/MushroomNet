@@ -39,7 +39,7 @@ def load(folder):
 def main():
     folder = Path("results/v0.9.2")
     data = load(folder)
-    template = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/device_report.html").read_text(encoding="utf8")
     html = template.replace("__MEASUREMENTS__", json.dumps(data, allow_nan=False).replace("<", "\\u003c"))
     (folder/"device.html").write_text(html, encoding="utf8")
     print(data["gpu"], "complete", max(r["max_abs"] for name in ("training", "scale", "inference")

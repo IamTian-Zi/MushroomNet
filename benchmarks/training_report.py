@@ -57,7 +57,7 @@ def checked(path):
 def main():
     folder = Path("results/v0.9.4")
     data = checked(folder/"training.json")
-    template = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/training_report.html").read_text(encoding="utf8")
     raw = json.dumps(data,allow_nan=False).replace("<","\\u003c")
     (folder/"training.html").write_text(template.replace("__DATA__",raw),encoding="utf8")
     for kind in ("online","trainer","projection","overlap"):

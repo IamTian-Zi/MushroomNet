@@ -6,7 +6,7 @@
 
 MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码发行包和每个 wheel 均附许可证原文。
 
-MushroomNet 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。[C++17 核心](src/)可单独构建，应用可直接使用 [C++ 接口](include/mushroomnet/mushroom_body.hpp)。[Python 包](python/mushroomnet/)通过 [pybind11](bindings/module.cpp) 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](results/v0.5/capacity.html)和[三种规则对照](results/v0.4/comparison.html)。
+MushroomNet 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。[C++17 核心](src/)可单独构建，应用可直接使用 [C++ 接口](include/mushroomnet/mushroom_body.hpp)。[Python 包](python/mushroomnet/)通过 [pybind11](bindings/module.cpp) 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](https://iamtian-zi.github.io/MushroomNet/results/v0.5/capacity.html)和[三种规则对照](https://iamtian-zi.github.io/MushroomNet/results/v0.4/comparison.html)。
 
 ## 一台普通笔记本能跑到什么水平？
 
@@ -85,7 +85,7 @@ for mode in ("radix", "filter", "auto"):
 
 修改属性从下次投影开始生效，无需重建模型。`model.last_topk_algorithm` 表示最近一次投影为各行选择的路径，`mixed` 表示同批用了两种路径。它不统计分区内部的回退。在 CPU、通用 PyTorch 后端或首次投影前为 `None`。使用 `Trainer` 或 `MushroomLayer` 时可通过 `.memory.topk_algorithm` 设置。算法选择属于运行时偏好，模型存档保持兼容，`mn.load` 和 `from_bytes` 恢复后默认使用 `auto`。PyTorch 的 `load_state_dict` 保留接收方的设置。
 
-**复现**　将[自包含笔记本](results/v0.9.5/MushroomNet_v0_9_5.ipynb)上传到 Colab，选 GPU 运行全部单元。使用本地 Linux CUDA 环境时安装 v0.9.5 和 torchvision，保留项目内的 v0.9.4 归档笔记本。第一条命令重新计时并写入同名文件，第二条校验[逐轮计时](results/v0.9.5/dispatch.json)并生成[交互报告](results/v0.9.5/dispatch.html)，第三条重建实验笔记本。
+**复现**　将[自包含笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.5/MushroomNet_v0_9_5.ipynb)上传到 Colab，选 GPU 运行全部单元。使用本地 Linux CUDA 环境时安装 v0.9.5 和 torchvision，将 [v0.9.4 归档笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.4/MushroomNet_v0_9_4.ipynb)放入 `results/v0.9.4/` 目录。第一条命令重新计时并写入同名文件，第二条校验[逐轮计时](results/v0.9.5/dispatch.json)并生成[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.5/dispatch.html)，第三条重建实验笔记本。
 
 ~~~bash
 python -m benchmarks.dispatch
@@ -95,7 +95,7 @@ python -m benchmarks.colab_dispatch
 
 ## v0.9.4 GPU 训练并发
 
-在 Colab Tesla T4 上与 v0.9.3 同卡对比，有序在线学习中位加速 1.31×，端到端训练 1.62×。108 组训练的模型快照和 31,104 行分数完全相同。[交互报告](results/v0.9.4/training.html)可按数据集、记忆规则和任务查看六轮实测的中位数，另含只改变预提交顺序的对照。
+在 Colab Tesla T4 上与 v0.9.3 同卡对比，有序在线学习中位加速 1.31×，端到端训练 1.62×。108 组训练的模型快照和 31,104 行分数完全相同。[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.4/training.html)可按数据集、记忆规则和任务查看六轮实测的中位数，另含只改变预提交顺序的对照。
 
 在下文所列的 `fused` 环境中，`model.fit`、`model.learn_batch` 和 `Trainer.fit` 默认启用优化。调用方式与旧版相同。模型在 CPU 上运行时仍无需安装 PyTorch。Windows 或不具备编译条件的环境继续使用原有后端。
 
@@ -114,7 +114,7 @@ print(trainer.history[-1])
 
 训练批量跨越多个内部分块时，GPU 可以提前计算下一块的有序候选。主机由 C++ 按原顺序写入，保持逐条自适应 K、衰减时钟和写入前分数。回放使用当时缓存的完整候选，每次写入重新判断 K。传入 `on_step` 时保留逐条回调，自定义优先级和图像增强也保留逐样本语义。优化不会提前消费下一批数据。`MUSHROOMNET_CUDA_BACKEND=torch` 可切换到通用 PyTorch 实现。
 
-**复现历史训练对比**　上传[自包含笔记本](results/v0.9.4/MushroomNet_v0_9_4.ipynb)到 Colab，选 GPU 并全部运行。以下命令适用于 v0.9.4 归档源码和安装包。第一条重测并更新原始数据，第二条仅校验数据并生成报告，第三条重新打包笔记本。请保留 v0.9.3 原始笔记本作为基线。
+**复现历史训练对比**　上传[自包含笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.4/MushroomNet_v0_9_4.ipynb)到 Colab，选 GPU 并全部运行。以下命令适用于 v0.9.4 归档源码和安装包。第一条重测并更新原始数据，第二条仅校验数据并生成报告，第三条重新打包笔记本。请保留 v0.9.3 原始笔记本作为基线。
 
 ~~~bash
 python -m benchmarks.training
@@ -124,7 +124,7 @@ python -m benchmarks.colab_training
 
 ## v0.9.3 并行 CUDA 投影与分区 Top-K
 
-在同一块 Colab Tesla T4 上与 v0.9.2 配对测试，预热后批量推理中位加速 3.42×，有序在线学习 2.46×，三个图像子集的端到端训练 1.29×。首次启用 CUDA 含编译耗时 10.30 秒。32,076 行预测类别全部一致，分数最大绝对差为 3.33 × 10⁻¹⁶。可在[交互报告](results/v0.9.3/parallel.html)中按批量和记忆机制查看耗时，或查阅[并发对照与测试范围](PROJECT_PLAN.md#511-v093-gpu-并行投影与分区-top-k)。
+在同一块 Colab Tesla T4 上与 v0.9.2 配对测试，预热后批量推理中位加速 3.42×，有序在线学习 2.46×，三个图像子集的端到端训练 1.29×。首次启用 CUDA 含编译耗时 10.30 秒。32,076 行预测类别全部一致，分数最大绝对差为 3.33 × 10⁻¹⁶。可在[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.3/parallel.html)中按批量和记忆机制查看耗时，或查阅[并发对照与测试范围](PROJECT_PLAN.md#511-v093-gpu-并行投影与分区-top-k)。
 
 `import mushroomnet` 和 CPU 训练继续按需加载依赖。调用 `.cuda()` 或 `.to("cuda:0")` 后，库会在支持的环境中编译并使用并行内核。初次调用含编译成本，同一进程、同一显卡架构复用编译结果。训练仍按输入次序更新记忆。
 
@@ -151,7 +151,7 @@ model.cpu()
 
 Windows 本机仍可使用 CPU 或具有 CUDA 支持的 PyTorch 后端。`auto` 只在两种 GPU 后端之间选择。没有 CUDA 设备时，显式申请 GPU 仍会报错。模型存档不包含编译产物或设备编号。
 
-**复现历史版本**　上传[配对实验 Notebook](results/v0.9.3/MushroomNet_v0_9_3.ipynb)到 Colab，选择 GPU 并运行全部单元。两版源码均已内嵌。库的 CUDA 路径只需要 PyTorch 和对应工具链，真实图像测速还需要 torchvision。以下命令适用于 v0.9.3 归档源码和对应的安装包。重跑会更新同名结果，第三条只对已有数据做验收并生成离线报告。
+**复现历史版本**　上传[配对实验 Notebook](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.3/MushroomNet_v0_9_3.ipynb)到 Colab，选择 GPU 并运行全部单元。两版源码均已内嵌。库的 CUDA 路径只需要 PyTorch 和对应工具链，真实图像测速还需要 torchvision。以下命令适用于 v0.9.3 归档源码和对应的安装包。重跑会更新同名结果，第三条只对已有数据做验收并生成离线报告。
 
 ~~~sh
 python -m benchmarks.parallel --images MNIST FashionMNIST CIFAR10
@@ -182,13 +182,13 @@ model.cpu()                     # 原地切回 CPU，保留所有写入
 
 CUDA 模式批量计算稀疏投影、候选排序和推理读出。自适应 K 的在线选择、分组、衰减和写入在 C++ 端逐条执行。训练期间 CPU 保留源记忆，推理镜像在写入后下次批量预测时刷新。`stats()["device_bytes"]` 只统计常驻张量，显存峰值还包含临时矩阵。小批量需考虑传输和同步开销。
 
-在[交互报告](results/v0.9.2/device.html)切换三种记忆机制、批量大小和数据集，查看同一台 Colab 上 CPU 与 Tesla T4 的实际耗时。144 组对照中没有预测类别变化，84 组训练快照相同。三个图像子集的训练加速比中位数为 1.54×，合成输入推理有 20/60 组 GPU 更快。
+在[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.2/device.html)切换三种记忆机制、批量大小和数据集，查看同一台 Colab 上 CPU 与 Tesla T4 的实际耗时。144 组对照中没有预测类别变化，84 组训练快照相同。三个图像子集的训练加速比中位数为 1.54×，合成输入推理有 20/60 组 GPU 更快。
 
-复现历史版本时，在 Colab 选择 GPU 运行时，打开[v0.9.2 自包含 Notebook](results/v0.9.2/MushroomNet_v0_9_2.ipynb)运行全部单元格。脚本会编译内置源码、运行测试、测量同机 CPU 和 GPU 并下载包含两份 JSON 和报告的压缩包。仅重新生成已有数据的报告可运行 `python -m benchmarks.device_report`。
+复现历史版本时，在 Colab 选择 GPU 运行时，打开[v0.9.2 自包含 Notebook](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.2/MushroomNet_v0_9_2.ipynb)运行全部单元格。脚本会编译内置源码、运行测试、测量同机 CPU 和 GPU 并下载包含两份 JSON 和报告的压缩包。仅重新生成已有数据的报告可运行 `python -m benchmarks.device_report`。
 
 ## v0.9.1 用 PyTorch 数据集训练与回放
 
-`Trainer` 接收 `MushroomBody` 或 `MushroomLayer`，默认 `standard` 直接顺序学习。可选 `replay` 随机回放、`balanced` 类别均衡、`hard` 难例优先、`novelty` 陌生优先和 `adaptive` 自适应。原有 `model.fit(x, y)` 仍然可用。参见[交互报告](results/v0.9.1/training.html)和[计划第 5.9 节](PROJECT_PLAN.md)。
+`Trainer` 接收 `MushroomBody` 或 `MushroomLayer`，默认 `standard` 直接顺序学习。可选 `replay` 随机回放、`balanced` 类别均衡、`hard` 难例优先、`novelty` 陌生优先和 `adaptive` 自适应。原有 `model.fit(x, y)` 仍然可用。参见[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.1/training.html)和[计划第 5.9 节](PROJECT_PLAN.md)。
 
 以下离线示例需要安装 `pip install ".[experiments]"`，只用自己的 PyTorch 数据可安装 `pip install ".[torch]"`。示例按一个固定划分训练，完整实验包含五个划分。
 
@@ -225,7 +225,7 @@ print((pred == y[test].numpy()).mean())
 
 ## v0.9 图像批量处理、模型保存与 PyTorch
 
-打开[交互报告](results/v0.9/classification.html)可以逐张检查手写数字的预测、并列和拒绝结果，也可以比较葡萄酒分类。只使用 NumPy 和模型保存功能时，无需安装 PyTorch。需要张量接入或完整复现实验时，分别使用 `pip install ".[torch]"` 或 `pip install ".[experiments]"`。
+打开[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9/classification.html)可以逐张检查手写数字的预测、并列和拒绝结果，也可以比较葡萄酒分类。只使用 NumPy 和模型保存功能时，无需安装 PyTorch。需要张量接入或完整复现实验时，分别使用 `pip install ".[torch]"` 或 `pip install ".[experiments]"`。
 
 ### 图像批量处理会改变结果吗？
 
@@ -293,7 +293,7 @@ print(model.predict_images(images).argmax(axis=1))
 
 ## v0.8 批量推理与 CPU 加速
 
-在[交互报告](results/v0.8/batch.html)选择批量大小，可以比较逐帧、批量标量、SIMD 和不同线程数的延迟、吞吐量与峰值内存。
+在[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.8/batch.html)选择批量大小，可以比较逐帧、批量标量、SIMD 和不同线程数的延迟、吞吐量与峰值内存。
 
 ~~~python
 import numpy as np
@@ -324,7 +324,7 @@ print(model.simd_available())
 
 ## v0.7 持续学习、记忆巩固与选择性遗忘
 
-打开[交互报告](results/v0.7/continual.html)，切换记忆规则并拖动时间轴，可以查看模型从 A 切换到 B 再回到 A 时的表现。二值模式下，巩固将 A 的旧视角保留率从 73.83% 提高到 99.33%，陌生地图 C 的误接收率也从 45.83% 升至 64.43%。因此巩固由调用者显式启用，默认自适应 K 保持开启。
+打开[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.7/continual.html)，切换记忆规则并拖动时间轴，可以查看模型从 A 切换到 B 再回到 A 时的表现。二值模式下，巩固将 A 的旧视角保留率从 73.83% 提高到 99.33%，陌生地图 C 的误接收率也从 45.83% 升至 64.43%。因此巩固由调用者显式启用，默认自适应 K 保持开启。
 
 ~~~python
 import numpy as np
@@ -357,7 +357,7 @@ assert m.stats()["samples_seen"] == 2
 
 ## v0.6 陌生场景与拒绝预测
 
-[离线交互报告](results/v0.6/rejection.html)可以调整两个阈值，查看 48 张新地图上的误接收和原地图上的误拒。默认二值模式在独立测试中拒绝了 51.87% 的陌生视角，误拒了 7.41% 的熟悉视角。原地图的方向预测保留 200/216 帧，保留的 200 帧全部正确。新地图上仍有近半视角被接受，应用中需自行验证阈值。
+[离线交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.6/rejection.html)可以调整两个阈值，查看 48 张新地图上的误接收和原地图上的误拒。默认二值模式在独立测试中拒绝了 51.87% 的陌生视角，误拒了 7.41% 的熟悉视角。原地图的方向预测保留 200/216 帧，保留的 200 帧全部正确。新地图上仍有近半视角被接受，应用中需自行验证阈值。
 
 ~~~python
 import numpy as np
@@ -385,7 +385,7 @@ custom = mn.MushroomBody(policy=policy)          # 为后续帧设置策略
 - `state.unknown` 表示拒绝给出标签。`reason` 依次区分 `no_evidence`、`tie`、`novel`、`low_confidence` 和 `accepted`。前两种始终拒绝。若只想读取偏好，直接用 `state.output`。拒绝本身不会自动学习或遗忘。
 - `policy=None` 默认按规则选取最低熟悉度和最低置信度。二值为 (0.69, 0.33)，计数为 (0.70, 0.55)，衰减为 (0.39, 0.36)。`model.policy` 可查看实际设置。显式构造 `mn.RejectionPolicy()` 采用二值参数。这些值来自默认自适应 K 和模拟归巢任务，调整学习规则、衰减率或数据分布后建议重新校准。
 
-在仓库根目录运行以下命令，生成[逐帧 CSV](results/v0.6/predictions.csv)、[汇总 JSON](results/v0.6/summary.json)、交互报告和[原控制器归巢对照](results/v1.0-preview/adaptive/report.html)。
+在仓库根目录运行以下命令，生成[逐帧 CSV](results/v0.6/predictions.csv)、[汇总 JSON](results/v0.6/summary.json)、交互报告和[原控制器归巢对照](https://iamtian-zi.github.io/MushroomNet/results/v1.0-preview/adaptive/report.html)。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m experiments.rejection
@@ -417,7 +417,7 @@ model.adaptive_k = True
 - `state.k` 是这一帧实际使用的 K。已有 `ForwardState` 的编号不随写入、清空或开关切换而变化。`state.read()` 按原编号读当前记忆，`model.predict(x)` 会重新选 K，两者可能不同。
 - `stats()["activation_ratio"]` 保留上限 `top_k / kc_dim`。实际写入均值见 `mean_write_k` 和 `mean_write_ratio`，包括切换模式之前的写入，清空后归零。
 
-在项目根目录运行以下命令，分别生成[自适应报告](results/v1.0-preview/adaptive/report.html)、[固定报告](results/v1.0-preview/fixed/report.html)和[三组对照](results/v0.5.1/summary.json)。第一条命令可加 `--min-k 10 --top-k 50` 自定范围，建议同时用 `--output` 指向新目录。
+在项目根目录运行以下命令，分别生成[自适应报告](https://iamtian-zi.github.io/MushroomNet/results/v1.0-preview/adaptive/report.html)、[固定报告](https://iamtian-zi.github.io/MushroomNet/results/v1.0-preview/fixed/report.html)和[三组对照](results/v0.5.1/summary.json)。第一条命令可加 `--min-k 10 --top-k 50` 自定范围，建议同时用 `--output` 指向新目录。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m mushroomnet.visual_homing --frames
@@ -429,7 +429,7 @@ v0.4 和 v0.5 的历史对照脚本显式使用固定 K。原始 JavaScript 网�
 
 ## v0.5 容量、串扰与性能
 
-打开[离线交互报告](results/v0.5/capacity.html)切换固定 K、固定激活比例或固定 KC 数量。报告中的错误证据占比衡量一对相近视图间的干扰，少数侧准确率衡量标签频次不平衡时的方向判断。指标定义、阈值和实验限制见[项目计划第 5.3 节](PROJECT_PLAN.md)。
+打开[离线交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.5/capacity.html)切换固定 K、固定激活比例或固定 KC 数量。报告中的错误证据占比衡量一对相近视图间的干扰，少数侧准确率衡量标签频次不平衡时的方向判断。指标定义、阈值和实验限制见[项目计划第 5.3 节](PROJECT_PLAN.md)。
 
 从项目根目录运行。第一条命令会重新测量并覆盖同名结果。只想重建报告时使用第二条命令。
 
@@ -470,7 +470,7 @@ for rule in ("binary", "count", "decay"):
 
 使用 `MushroomBody(learning_rule="decay", decay=0.95)` 设置保留率。每次成功写入先将所有旧计数乘以保留率，再给当前标签的活跃突触加一。默认 0.95，范围为 [0, 1]。0 仅保留最后一次写入，1 不衰减。读取不会推进时钟，延迟反馈按写入次序计时。只有衰减模式接受该参数。
 
-从仓库根目录运行以下命令生成[对照报告](results/v0.4/comparison.html)、[结果汇总](results/v0.4/summary.json)及原始 CSV。实验包含重复视图、不同 KC 重叠比例、标签切换和六种配置的配对归巢。交互报告可切换衰减保留率、训练比例和新旧输入。
+从仓库根目录运行以下命令生成[对照报告](https://iamtian-zi.github.io/MushroomNet/results/v0.4/comparison.html)、[结果汇总](results/v0.4/summary.json)及原始 CSV。实验包含重复视图、不同 KC 重叠比例、标签切换和六种配置的配对归巢。交互报告可切换衰减保留率、训练比例和新旧输入。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -I experiments/compare_memory.py --output results/v0.4
@@ -511,7 +511,7 @@ print(state.output)      # 历史分数仍是 [0. 0.]
 
 ## v0.3 逐帧学习与视觉归巢
 
-打开[离线报告](results/v0.5/report.html)，拖动滑块查看每次写入前后的熟悉度。在右侧切换起点和朝向，勾选「全程」可查看未学习组离开巢区后的完整路径。例如，起点 10 的顺时针切向试验用了 157 步，逆时针切向用了 58 步。
+打开[离线报告](https://iamtian-zi.github.io/MushroomNet/results/v0.5/report.html)，拖动滑块查看每次写入前后的熟悉度。在右侧切换起点和朝向，勾选「全程」可查看未学习组离开巢区后的完整路径。例如，起点 10 的顺时针切向试验用了 157 步，逆时针切向用了 58 步。
 
 运行以下命令可重新生成报告。相机、特征提取、控制器和实验脚本都在 Python 包内，运行实验无需 Node.js。`--frames` 逐帧打印分数，省略时只打印汇总。`--output` 指定输出目录，同名结果文件会覆盖。
 
@@ -579,4 +579,4 @@ python -m pytest -q
 
 [C++ 测试](tests/test_core.cpp)覆盖手算样例、同分排序、重复连接、索引宽度和非法输入。[Python 测试](tests/test_api.py)检查数组形状、类型、标签、读写隔离和统计值。
 
-[跨语言测试](tests/test_reference.py)运行原版 [model.js](model.js)，核对连接表、192 帧相机特征、有序活跃编号、更新前后分数、首帧及最终权重、起点 01 的读出（左 22/50，右 44/50）以及 24 条归巢轨迹的每个位置。[归巢测试](tests/test_homing.py)另行检查空记忆直线路径、归巢过程中权重不变和结果导出。可运行 `node signals.js` 和 `node trial.js` 复测原型。
+[跨语言测试](tests/test_reference.py)运行原版 [model.js](tests/model.js)，核对连接表、192 帧相机特征、有序活跃编号、更新前后分数、首帧及最终权重、起点 01 的读出（左 22/50，右 44/50）以及 24 条归巢轨迹的每个位置。[归巢测试](tests/test_homing.py)另行检查空记忆直线路径、归巢过程中权重不变和结果导出。可运行 `node signals.js` 和 `node trial.js` 复测原型。

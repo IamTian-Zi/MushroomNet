@@ -19,6 +19,7 @@ import numpy as np
 import torch
 from torch.utils.data import TensorDataset
 import mushroomnet as mn
+from .archive import archived_notebook
 from .device import RULES, images
 
 
@@ -29,8 +30,7 @@ def legacy_files():
     if bundled.exists():
         archive = bundled.read_bytes()
     else:
-        notebook = root/"results/v0.9.2/MushroomNet_v0_9_2.ipynb"
-        source = "".join(json.loads(notebook.read_text(encoding="utf8"))["cells"][2]["source"])
+        source = "".join(archived_notebook("0.9.2")["cells"][2]["source"])
         archive = base64.b64decode(ast.literal_eval(source.split("payload = ")[1].splitlines()[0]))
     with ZipFile(io.BytesIO(archive)) as z:
         for name in ("bindings/module.cpp", "include/mushroomnet/mushroom_body.hpp",

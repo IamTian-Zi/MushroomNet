@@ -157,7 +157,7 @@ def main():
             writer.writerows(rows)
     (args.output / "summary.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    template = Path(__file__).with_name("comparison.html").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/comparison.html").read_text(encoding="utf-8")
     data = dict(summary=result, repeated=tables["repeated"],
                 shift=[[r["rule"], r["overlap"], r["a_left"], r["b_right"]] for r in tables["shift"]])
     (args.output / "comparison.html").write_text(

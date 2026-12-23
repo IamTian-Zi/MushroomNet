@@ -27,3 +27,7 @@ Thumbs.db
 /mn-demo/
 /candidate/
 /site/
+
+# Publish generated experiments from the gh-pages branch.
+/results/**/*.html
+/results/**/MushroomNet_*.ipynb

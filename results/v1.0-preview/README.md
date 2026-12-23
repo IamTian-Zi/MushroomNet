@@ -26,7 +26,7 @@
 - 从已安装的 0.9.5 提取公开签名和三份真实模型存档。1.0.0rc1 核对恢复后的分数和存档字节，按相同顺序继续学习、解除巩固、遗忘，再次比对预测及存档。binary、count、decay 全部一致。见[旧版样本](../../tests/compat)和[兼容测试](../../tests/test_public_api.py)。
 - Windows x64 开发虚拟环境由 0.9.5 升级到本版 wheel，CPython 3.14.8、PyTorch 2.16.0+cpu 下全量 303 项通过，49 项因 CUDA 环境不足跳过。另运行 PyPI 包说明与 API 指南的全部五段代码，均通过。CPU 完整测试与上述干净安装测试有重叠，不能累加为独立用例数。
 - 解压正式候选源码包后单独用 CMake Debug 构建，CTest 1/1 通过。
-- [自适应](adaptive/report.html)和[固定激活](fixed/report.html)训练后均为 24/24 归巢，空白模型均为 0/24。两个模式各自的 frames.csv、trials.csv 与 v0.9.5 逐字节相同。
+- [自适应](https://iamtian-zi.github.io/MushroomNet/results/v1.0-preview/adaptive/report.html)和[固定激活](https://iamtian-zi.github.io/MushroomNet/results/v1.0-preview/fixed/report.html)训练后均为 24/24 归巢，空白模型均为 0/24。两个模式各自的 frames.csv、trials.csv 与 v0.9.5 逐字节相同。
 - 五个 Windows x64 wheel 大小为 300,741～314,228 字节，sdist 为 55,231 字节，不含独立安装的 NumPy。全部通过 Twine 严格检查和[包内容校验](../../tools/check_release.py)。体积为压缩包大小，不能用来估算模型运行内存。
 
 ## 范围

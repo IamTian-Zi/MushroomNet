@@ -179,7 +179,7 @@ def main():
 
 
 def report(folder):
-    template = Path(__file__).with_name("batch.html").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/batch.html").read_text(encoding="utf-8")
     data = (folder / "summary.json").read_text(encoding="utf-8")
     (folder / "batch.html").write_text(template.replace("__DATA__", data), encoding="utf-8")
 

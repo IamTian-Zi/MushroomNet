@@ -4,14 +4,5 @@ LICENSE text eol=lf
 *.csv -text whitespace=cr-at-eol
 *.ipynb -text whitespace=cr-at-eol
 
-# Rendered reports and self-contained Colab bundles produced by benchmark scripts.
-results/**/*.html linguist-generated
-results/**/MushroomNet_*.ipynb linguist-generated
-docs/assets/trials.js linguist-generated
-
-# Handwritten report templates are documentation. Keep their diffs reviewable.
-benchmarks/*.html linguist-documentation
-experiments/*.html linguist-documentation
-
-# The Pages entry point is a working interactive demo.
-docs/index.html -linguist-documentation
+# Documentation templates are inputs to the benchmark report generators.
+docs/report-templates/*.html linguist-documentation

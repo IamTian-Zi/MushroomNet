@@ -13,7 +13,7 @@ FILES = ["CMakeLists.txt", "pyproject.toml", "bindings/module.cpp",
          "src/inference.cpp", "src/checkpoint.cpp", "tests/test_device.py",
          "tests/test_trainer.py", "tests/test_torch.py", "benchmarks/device.py",
          "benchmarks/batch.py", "benchmarks/scale.py", "benchmarks/device_report.py",
-         "benchmarks/device_report.html", "python/mushroomnet/homing_report.html"]
+         "docs/report-templates/device_report.html", "benchmarks/archive.py", "python/mushroomnet/homing_report.html"]
 FILES.extend("python/mushroomnet/"+name for name in
              ("__init__.py", "_tensor.py", "decision.py", "torch.py", "trainer.py", "visual_homing.py"))
 

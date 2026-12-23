@@ -13,7 +13,7 @@
 
 这 10 组最小依赖环境各跳过 1 项可选 PyTorch 测试。另将开发环境从 rc1 升级到 rc2，320 项通过，49 项 CUDA 用例跳过。测试范围重叠，不合计为独立用例。
 
-验证两个本地体验 ZIP 中的 10 个 wheel 与候选目录字节一致，Colab 笔记本内嵌同一份 Linux ZIP。Windows 3.14 和 Linux 3.12 的 ZIP 独立安装与使用检查均通过。Windows 的[归巢演示](homing/report.html)通过，学习 192 帧后 24/24 到达，空白模型 0/24。rc2 未在 Colab 上重新计时。
+验证两个本地体验 ZIP 中的 10 个 wheel 与候选目录字节一致，Colab 笔记本内嵌同一份 Linux ZIP。Windows 3.14 和 Linux 3.12 的 ZIP 独立安装与使用检查均通过。Windows 的[归巢演示](https://iamtian-zi.github.io/MushroomNet/results/1.0.0rc2/homing/report.html)通过，学习 192 帧后 24/24 到达，空白模型 0/24。rc2 未在 Colab 上重新计时。
 
 ## 测试索引
 

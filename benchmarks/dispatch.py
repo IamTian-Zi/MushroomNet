@@ -14,6 +14,8 @@ from zipfile import ZipFile
 
 import numpy as np
 
+from .archive import archived_notebook
+
 ROOT = Path(__file__).resolve().parents[1]
 DIGEST = "83836afb866e55e3fde3a728cfdc484c0f5e8342b47b429a6c15d0b335425486"
 SIZES = (1,16,64,256,1024)
@@ -26,8 +28,7 @@ def archive094():
     if bundled.exists():
         raw = bundled.read_bytes()
     else:
-        file = ROOT/"results/v0.9.4/MushroomNet_v0_9_4.ipynb"
-        src = "".join(json.loads(file.read_text(encoding="utf8"))["cells"][2]["source"])
+        src = "".join(archived_notebook("0.9.4")["cells"][2]["source"])
         raw = base64.b64decode(ast.literal_eval(src.split("payload = ")[1].splitlines()[0]))
     if hashlib.sha256(raw).hexdigest()!=DIGEST:
         raise RuntimeError("v0.9.4 archive digest mismatch")

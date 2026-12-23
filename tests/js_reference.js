@@ -1,8 +1,8 @@
 // Read the original projection and record the actual frames used by train().
-// The instrumentation lives in a private VM, leaving the demo unchanged.
+// The instrumentation lives in a private VM, leaving the reference unchanged.
 const fs = require('node:fs')
 const vm = require('node:vm')
-const source = fs.readFileSync(require.resolve('../model.js'), 'utf8')
+const source = fs.readFileSync(require.resolve('./model.js'), 'utf8')
 const reference = vm.runInNewContext(source + `
   const frames = []
   const originalEncode = encode, originalRemember = remember

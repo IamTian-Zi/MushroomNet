@@ -53,7 +53,7 @@ def main():
                 or r["median_ms"]!=list(map(median,r["trials_ms"]))):
             raise ValueError(r)
     result["concurrency"]=series
-    template = Path(__file__).with_suffix(".html").read_text(encoding="utf8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/parallel_report.html").read_text(encoding="utf8")
     raw = json.dumps(result, allow_nan=False).replace("<","\\u003c")
     (folder/"parallel.html").write_text(template.replace("__PAIRED__", raw), encoding="utf8")
     for label in ("predict", "online", "trainer"):

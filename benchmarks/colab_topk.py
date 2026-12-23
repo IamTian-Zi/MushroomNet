@@ -6,13 +6,13 @@ import io
 import json
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+from .archive import archived_notebook
 from .colab import ROOT
 from .topk_study import SOURCE
 
 
 def build():
-    src = ROOT/"results/v0.9.4/MushroomNet_v0_9_4.ipynb"
-    nb = json.loads(src.read_text(encoding="utf8"))
+    nb = archived_notebook("0.9.4")
     cells = nb["cells"]
     cell = "".join(cells[2]["source"])
     raw = base64.b64decode(ast.literal_eval(cell.split("payload = ")[1].splitlines()[0]))

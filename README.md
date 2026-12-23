@@ -73,7 +73,7 @@ python -m mushroomnet.visual_homing --output mn-demo
 
 Open `mn-demo/report.html` to inspect trajectories and training frames. The plot above uses real paths from this **simulation**. Across 12 starting points and two initial headings per point, the trained controller reached the nest in 24 of 24 runs after 192 learning frames. An empty memory with the same wiring reached it in 0 of 24. This experiment measures navigation in one simulated scene.
 
-Compare [trained and empty memory interactively](https://iamtian-zi.github.io/MushroomNet/#demo) or open [docs/index.html](docs/index.html) locally. The [trial records](results/1.0.0/homing/trials.csv) include the number of steps and final distance for every run.
+Compare [trained and empty memory interactively](https://iamtian-zi.github.io/MushroomNet/#demo) or inspect the [full simulation report](https://iamtian-zi.github.io/MushroomNet/results/1.0.0/homing/report.html). The [trial records](results/1.0.0/homing/trials.csv) include the number of steps and final distance for every run.
 
 ## Explore the project
 

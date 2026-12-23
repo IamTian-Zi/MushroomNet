@@ -76,16 +76,16 @@ v0.3.0 在每帧依次调用 `predict(x)`、`learn(x, y)`、`predict(x)`，三�
 
 ## 3. 原型已经验证了什么
 
-在项目根目录运行以下命令，或打开[归巢演示](index.html)观察轨迹和神经元活动。
+在 [gh-pages 分支](https://github.com/IamTian-Zi/MushroomNet/tree/gh-pages/prototype)的 `prototype/` 目录运行以下命令，或打开[归巢演示](https://iamtian-zi.github.io/MushroomNet/prototype/)观察轨迹和神经元活动。
 
 ~~~sh
 node signals.js
 node trial.js
 ~~~
 
-- [网络实现](model.js)包含 `encode`、`remember` 和 `readMemory`。固定场景下，起点 01 的 50 个活跃细胞中，左侧命中 22 个，右侧命中 44 个，得到 0.44 和 0.88，转向差值为 +0.44。
-- [归巢测试](trial.js)在固定地图上测试 12 个起点和两个初始朝向，24 组均在 220 步内进入半径 0.43 的巢区。该结果仅覆盖这组仿真条件。
-- [重复输入实验](signals.js)对同一幅图像改变左右标签的出现次数。每组开始前清空记忆，结果如下。
+- [网络实现](tests/model.js)包含 `encode`、`remember` 和 `readMemory`。固定场景下，起点 01 的 50 个活跃细胞中，左侧命中 22 个，右侧命中 44 个，得到 0.44 和 0.88，转向差值为 +0.44。
+- [归巢测试](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/prototype/trial.js)在固定地图上测试 12 个起点和两个初始朝向，24 组均在 220 步内进入半径 0.43 的巢区。该结果仅覆盖这组仿真条件。
+- [重复输入实验](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/prototype/signals.js)对同一幅图像改变左右标签的出现次数。每组开始前清空记忆，结果如下。
 
 | 左标签次数 | 右标签次数 | 左熟悉度 | 右熟悉度 | 右减左 | 计数版左侧频率 |
 |---:|---:|---:|---:|---:|---:|
@@ -331,7 +331,7 @@ $$
 
 **选择建议**　本地图优先复测 100,000 / 50。它兼顾归巢路径和预测成本，但新地图误报仍为 41.67%。若重点是识别陌生场景，1,000,000 / 50 在本阈值下误报更少，预测耗时约为前者的 12 倍。下一步应增加独立地图并扫描判定阈值，检查降低误报时是否同时增加漏报。
 
-复现材料包括[实验配置](experiments/capacity.json)、[运行脚本](experiments/capacity.py)、[汇总脚本](experiments/capacity_summary.py)、[逐种子指标](results/v0.5/runs.csv)、[原始数据](results/v0.5/raw/)、[汇总 JSON](results/v0.5/summary.json)和[交互报告](results/v0.5/capacity.html)。
+复现材料包括[实验配置](experiments/capacity.json)、[运行脚本](experiments/capacity.py)、[汇总脚本](experiments/capacity_summary.py)、[逐种子指标](results/v0.5/runs.csv)、[原始数据](results/v0.5/raw/)、[汇总 JSON](results/v0.5/summary.json)和[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.5/capacity.html)。
 
 ### 5.4 v0.5.1 默认自适应 K 与固定 K 对照
 
@@ -394,7 +394,7 @@ K = top_k − round((top_k − min_k) × F)
 
 **适用范围**　5% 是校准约束，三种规则在测试中均超过这一目标。单张陌生地图的二值误接收率从 26.85% 到 82.41% 不等，多个视角共享地标，熟悉样本也只来自一张训练地图。单帧仍可能对陌生输入给出很强的方向偏好。地图切换实验见第 5.6 节。原归巢控制器仍使用完整分数，默认种子下训练后 24/24 到巢，未训练 0/24，不能据此推断带拒绝的导航成功率。
 
-见[复现脚本](experiments/rejection.py)、[逐帧判定](results/v0.6/predictions.csv)、[分组汇总](results/v0.6/summary.json)、[交互报告](results/v0.6/rejection.html)及[原控制器对照](results/v0.6/adaptive/report.html)。
+见[复现脚本](experiments/rejection.py)、[逐帧判定](results/v0.6/predictions.csv)、[分组汇总](results/v0.6/summary.json)、[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.6/rejection.html)及[原控制器对照](https://iamtian-zi.github.io/MushroomNet/results/v0.6/adaptive/report.html)。
 
 ### 5.6 v0.7 持续学习、记忆巩固与选择性遗忘
 
@@ -454,7 +454,7 @@ K = top_k − round((top_k − min_k) × F)
 
 **限制与后续**　A 始终只有一张地图，跨配对重复的视角并非独立样本。本实验评估单帧方向和拒绝，未测试带记忆切换的闭环导航。判断阈值沿用 v0.6，后续可对保护强度和置信度重新校准。二值模式学完 B 后，分组索引、突触数据与保护标记平均额外占用约 117 KB（连续）或 123 KB（巩固），未计容器和分配器开销。第 5.7 节另测了默认未分组模型的进程峰值和推理吞吐量。
 
-见[实验脚本](experiments/continual.py)、[交互报告](results/v0.7/continual.html)、[逐配对记录](results/v0.7/runs.csv)、[向量对照](results/v0.7/vectors.csv)、[汇总 JSON](results/v0.7/summary.json)及[用法示例](README.md)。
+见[实验脚本](experiments/continual.py)、[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.7/continual.html)、[逐配对记录](results/v0.7/runs.csv)、[向量对照](results/v0.7/vectors.csv)、[汇总 JSON](results/v0.7/summary.json)及[用法示例](README.md)。
 
 ### 5.7 v0.8 批量推理、SIMD、多线程与内存
 
@@ -501,7 +501,7 @@ K = top_k − round((top_k − min_k) × F)
 - 对齐且本机字节序的 C 连续输入直接读取。float32 只在处理当前帧或当前四帧时转双精度，避免整批转换。默认规模下，1,024 帧自动批量的峰值为 42.37 MiB，v0.7 逐帧为 41.82 MiB。多线程缓冲和输出仍需空间，非连续数组还可能产生整批布局副本。
 - 42 组配置均核对了全部输出分数以及每批前 16 行以内的有序 KC 编号，旧版与新版完全一致。固定 K 和自适应 K 各自的 192 帧学习记录、48 条归巢轨迹与 v0.7 完全一致。训练后两种模式均为 24/24 到巢，未训练为 0/24。177 项 Python 测试及原生 C++ 测试通过。
 
-见[批量推理实现](src/inference.cpp)、[基准脚本](benchmarks/batch.py)、[交互报告](results/v0.8/batch.html)、[逐轮耗时](results/v0.8/timings.csv)、[配置对照](results/v0.8/batch.csv)和[环境与汇总](results/v0.8/summary.json)。
+见[批量推理实现](src/inference.cpp)、[基准脚本](benchmarks/batch.py)、[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.8/batch.html)、[逐轮耗时](results/v0.8/timings.csv)、[配置对照](results/v0.8/batch.csv)和[环境与汇总](results/v0.8/summary.json)。
 
 ### 5.8 v0.9 保存与续学、PyTorch 和通用分类
 
@@ -549,7 +549,7 @@ PyTorch 前端为 64 维全连接层和 ReLU，加线性分类头后，用 Adam�
 
 **限制与解释**　Digits 二值记忆并列率为 10.74%，严格准确率为 84.72%。沿用归巢阈值时二值模型只接受 1.76% 的数字图像，计数模型只接受 16.02%。最高分准确率不能当作拒绝策略下的有效正确率。0.95 衰减在 Digits 上的三次准确率从 38.61% 到 68.33%，对样本顺序和划分敏感。三次划分的测试集有重叠，Wine 每次只有 36 条测试样本。通用分类使用前应在本任务独立验证集上校准阈值，不能用测试集选阈值。
 
-见[实验脚本](experiments/classification.py)、[交互报告](results/v0.9/classification.html)、[分次指标](results/v0.9/runs.csv)、[逐条预测](results/v0.9/predictions.csv)、[批量对照](results/v0.9/batch.csv)、[续学记录](results/v0.9/checkpoints.csv)、[汇总](results/v0.9/summary.json)和[示例模型](results/v0.9/digits_count.mnet)。
+见[实验脚本](experiments/classification.py)、[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9/classification.html)、[分次指标](results/v0.9/runs.csv)、[逐条预测](results/v0.9/predictions.csv)、[批量对照](results/v0.9/batch.csv)、[续学记录](results/v0.9/checkpoints.csv)、[汇总](results/v0.9/summary.json)和[示例模型](results/v0.9/digits_count.mnet)。
 
 ### 5.9 v0.9.1 PyTorch 数据集与强化训练
 
@@ -608,7 +608,7 @@ PyTorch 前端为 64 维全连接层和 ReLU，加线性分类头后，用 Adam�
 
 **开销与验收**　Digits 计数单遍、顺序重读、自适应的 CPU 训练中位数为 77.1、86.5、214.9 ms，衰减单遍和均衡为 83.5、121.7 ms。计时包含加载器迭代、训练和排序，扣除评估及快照时间。写入次数相同不代表计算量相同。回放池特征占 Digits 367,872 字节、Wine 7,384 字节，未计入 Python 对象、临时空间、加载器和模型，不能当作进程峰值内存。标准单遍无回放池。236 项 Python 测试和 C++ 核心测试通过，固定 K 与自适应 K 的归巢复测均为已学 24/24、未学 0/24。
 
-见[训练器](python/mushroomnet/trainer.py)、[测试](tests/test_trainer.py)、[实验脚本](experiments/training.py)、[交互报告](results/v0.9.1/training.html)、[分次指标与各类回放数](results/v0.9.1/runs.csv)、[学习曲线](results/v0.9.1/curves.csv)和[汇总](results/v0.9.1/summary.json)。
+见[训练器](python/mushroomnet/trainer.py)、[测试](tests/test_trainer.py)、[实验脚本](experiments/training.py)、[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.1/training.html)、[分次指标与各类回放数](results/v0.9.1/runs.csv)、[学习曲线](results/v0.9.1/curves.csv)和[汇总](results/v0.9.1/summary.json)。
 
 ### 5.10 v0.9.2 设备管理、性能与一致性
 
@@ -663,7 +663,7 @@ PyTorch 前端为 64 维全连接层和 ReLU，加线性分类头后，用 Adam�
 
 **使用建议**　小模型逐张预测优先 CPU。大规模有序训练可以试用 CUDA。推理请按实际模型和批量分别测量。目前没有统一的切换阈值。后续可评估融合投影与 Top-K 的 CUDA 内核，继续保持按需加载、可选设备及顺序写入。
 
-见[交互报告](results/v0.9.2/device.html)、[Colab 原始记录](results/v0.9.2/device.json)、[在线训练记录](results/v0.9.2/scale.json)、[复现 Notebook](results/v0.9.2/MushroomNet_v0_9_2.ipynb)、[设备实现](python/mushroomnet/_tensor.py)、[设备回归测试](tests/test_device.py)、[主实验脚本](benchmarks/device.py)、[补充实验脚本](benchmarks/scale.py)、[本机 CPU 结果](results/v0.9.2/local_cpu.json)和[CPU 张量对照](results/v0.9.2/tensor_cpu.json)。
+见[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.2/device.html)、[Colab 原始记录](results/v0.9.2/device.json)、[在线训练记录](results/v0.9.2/scale.json)、[复现 Notebook](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.2/MushroomNet_v0_9_2.ipynb)、[设备实现](python/mushroomnet/_tensor.py)、[设备回归测试](tests/test_device.py)、[主实验脚本](benchmarks/device.py)、[补充实验脚本](benchmarks/scale.py)、[本机 CPU 结果](results/v0.9.2/local_cpu.json)和[CPU 张量对照](results/v0.9.2/tensor_cpu.json)。
 
 ### 5.11 v0.9.3 GPU 并行投影与分区 Top-K
 
@@ -724,7 +724,7 @@ PyTorch 前端为 64 维全连接层和 ReLU，加线性分类头后，用 Adam�
 
 **一致性与交付**　12 组各 1,024 张图的完整有序 Top-50 候选共 614,400 个编号与旧版一致。144 组共 32,076 行预测类别全部一致，68 组分数逐项完全相同，其他组存在浮点累加顺序差异，最大绝对误差为 3.33 × 10⁻¹⁶，满足 rtol=1e−12、atol=1e−14。12 组在线学习的写入前分数完全一致。84 组最终模型快照逐字节一致，72 组训练器历史一致。本机 C++ 测试通过，Python 256 项通过、20 项 CUDA 专项跳过。T4 上 75 项专项测试通过。原有固定和自适应 K 的视觉归巢均保持已学 24/24、空记忆 0/24。已从云端笔记本回读两份原始记录，核对 SHA-256 后释放本次运行时。
 
-见[交互报告](results/v0.9.3/parallel.html)、[逐次计时](results/v0.9.3/parallel.json)、[并发实验](results/v0.9.3/concurrency.json)、[复现笔记本](results/v0.9.3/MushroomNet_v0_9_3.ipynb)、[CUDA 内核](python/mushroomnet/parallel.cu)、[设备调度](python/mushroomnet/_cuda.py)、[版本对照脚本](benchmarks/parallel.py)、[并发对照脚本](benchmarks/concurrency.py)和[测试](tests/test_parallel.py)。
+见[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.3/parallel.html)、[逐次计时](results/v0.9.3/parallel.json)、[并发实验](results/v0.9.3/concurrency.json)、[复现笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.3/MushroomNet_v0_9_3.ipynb)、[CUDA 内核](python/mushroomnet/parallel.cu)、[设备调度](python/mushroomnet/_cuda.py)、[版本对照脚本](benchmarks/parallel.py)、[并发对照脚本](benchmarks/concurrency.py)和[测试](tests/test_parallel.py)。
 
 ### 5.12 v0.9.4 GPU 训练并发与有序回放
 
@@ -737,7 +737,7 @@ PyTorch 前端为 64 维全连接层和 ReLU，加线性分类头后，用 Adam�
 3. 新增批量绑定，减少 Python 与 C++ 之间逐样本的调用。对每张图仍按顺序计算自适应 K、写入前分数和新奇度，再执行写入。计数、二值和衰减记忆共用原来的写入逻辑。序列化格式不变。
 4. 回放保留水塘采样顺序和随机数调用次序。困难样本和自适应模式在回放前批量读取优先级。回放复用完整候选，每次依据最新记忆重新确定 K。逐步回调、自定义优先级和图像增强保留需要逐样本执行的部分。
 
-**实验方法**　用内置浏览器运行[Colab 配对笔记本](results/v0.9.4/MushroomNet_v0_9_4.ipynb)。Tesla T4，Python 3.13.18，PyTorch 2.14.1+cu130，CUDA Toolkit 13.0。根据 SHA-256 核对 v0.9.3 归档，逐文件检查 C++ 核心和原有绑定相同，两版各自加载 Python 和编译 CUDA 源码。强制启用 fused，在同一进程和显卡上预热，再交替运行各六轮，计时前后同步。每组加速比为旧版耗时中位数除以新版耗时中位数。汇总取各组加速比的中位数。
+**实验方法**　用内置浏览器运行[Colab 配对笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.4/MushroomNet_v0_9_4.ipynb)。Tesla T4，Python 3.13.18，PyTorch 2.14.1+cu130，CUDA Toolkit 13.0。根据 SHA-256 核对 v0.9.3 归档，逐文件检查 C++ 核心和原有绑定相同，两版各自加载 Python 和编译 CUDA 源码。强制启用 fused，在同一进程和显卡上预热，再交替运行各六轮，计时前后同步。每组加速比为旧版耗时中位数除以新版耗时中位数。汇总取各组加速比的中位数。
 
 在线学习计时包含清空记忆、传输、投影、写入前读出和有序写入。训练器额外包含构造训练器、DataLoader 和回放。真实图像每个数据集固定抽取 512 张训练、256 张测试，批量 64，5,000 个 KC，三种记忆与六种训练模式。数据下载、模型创建、首次编译、测试集预测和快照核对均在训练计时之外。测速只反映这些子集和硬件条件。
 
@@ -787,7 +787,7 @@ PyTorch 前端为 64 维全连接层和 ReLU，加线性分类头后，用 Adam�
 
 本机 C++ 测试通过，Python 288 项通过、39 项 CUDA 测试跳过。Colab 专项测试 113 项通过。固定和自适应 K 的视觉归巢均为已学 24/24、空记忆 0/24。已回读云端笔记本，核对原始数据 SHA-256 后释放测试运行时。CPU 依然按需加载依赖。优化路径继承 5.11 所述 Linux CUDA 工具链和模型维度要求。
 
-见[交互报告](results/v0.9.4/training.html)、[六轮原始计时](results/v0.9.4/training.json)、[复现笔记本](results/v0.9.4/MushroomNet_v0_9_4.ipynb)、[对照脚本](benchmarks/training.py)、[结果校验](benchmarks/training_report.py)、[训练与并发测试](tests/test_pipeline.py)、[回调测试](tests/test_training_callbacks.py)。
+见[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.4/training.html)、[六轮原始计时](results/v0.9.4/training.json)、[复现笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.4/MushroomNet_v0_9_4.ipynb)、[对照脚本](benchmarks/training.py)、[结果校验](benchmarks/training_report.py)、[训练与并发测试](tests/test_pipeline.py)、[回调测试](tests/test_training_callbacks.py)。
 
 ### 5.13 百万 KC 的 Top-K 筛选实验
 
@@ -822,7 +822,7 @@ CPU 独立重算每类前 32 张图各 64 个完整分区，模拟灰度和正�
 
 **验收与下一步**　47 组 GPU 边界配置覆盖并列、负数、极小值、相邻浮点数、不同 K 和不完整分区。16 组候选对照的 227,350 个有序 KC 编号全部相同。写入前和推理共 6,528 行分数逐项相同，6 组训练快照逐字节一致。云端原始输出已回读校验。实验限于合成输入和 T4，尚未验证真实图像或其他 GPU。后续先用真实数据测含调度判断的端到端开销，重点检查低灰度级图像、稀疏输入及小批量，再决定是否加入可选后端。
 
-见[自包含笔记本](results/topk_study/MushroomNet_TopK.ipynb)、[原始计时](results/topk_study/timing.json)、[CPU 分区统计](results/topk_study/cpu_filter_counts.json)、[筛选内核](benchmarks/topk_filter.cuh)、[实验脚本](benchmarks/topk_study.py)、[校验脚本](benchmarks/topk_check.py)和[独立参考测试](tests/test_topk_study.py)。
+见[自包含笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/topk_study/MushroomNet_TopK.ipynb)、[原始计时](results/topk_study/timing.json)、[CPU 分区统计](results/topk_study/cpu_filter_counts.json)、[筛选内核](benchmarks/topk_filter.cuh)、[实验脚本](benchmarks/topk_study.py)、[校验脚本](benchmarks/topk_check.py)和[独立参考测试](tests/test_topk_study.py)。
 
 ### 5.14 v0.9.5 默认自动选择 Top-K 算法
 
@@ -908,7 +908,7 @@ CPU 独立重算每类前 32 张图各 64 个完整分区，模拟灰度和正�
 
 **一致性与交付**　161 组自动及手动推理共核对 2,131,750 个候选编号，顺序完全相同。推理 42,635 行，加上写入前读出的 13,529 行，共 56,164 行分数逐项完全一致，53 份训练快照逐字节相同。各组核对最后一轮的结果，另做独立的候选核查。此次没有重测整个 Trainer 回放流程的速度。本机 C++ 测试通过，Python 298 项通过、49 项 CUDA 相关测试跳过。Colab T4 通过 138 项专项测试。固定和自适应 K 的归巢均保持已学 24/24、空记忆 0/24。Windows 安装包在未安装 PyTorch 的独立环境完成 CPU 训练。已从云端笔记本回读原始记录，核对 SHA-256 后释放运行时。
 
-见[交互报告](results/v0.9.5/dispatch.html)、[原始记录](results/v0.9.5/dispatch.json)、[复现笔记本](results/v0.9.5/MushroomNet_v0_9_5.ipynb)、[算法选择](python/mushroomnet/parallel.cu)、[筛选实现](python/mushroomnet/topk_filter.cuh)、[配对测试](benchmarks/dispatch.py)、[校验及报告](benchmarks/dispatch_report.py)和[回归测试](tests/test_dispatch.py)。
+见[交互报告](https://iamtian-zi.github.io/MushroomNet/results/v0.9.5/dispatch.html)、[原始记录](results/v0.9.5/dispatch.json)、[复现笔记本](https://github.com/IamTian-Zi/MushroomNet/blob/gh-pages/results/v0.9.5/MushroomNet_v0_9_5.ipynb)、[算法选择](python/mushroomnet/parallel.cu)、[筛选实现](python/mushroomnet/topk_filter.cuh)、[配对测试](benchmarks/dispatch.py)、[校验及报告](benchmarks/dispatch_report.py)和[回归测试](tests/test_dispatch.py)。
 
 ### 5.15 v1.0-preview 接口稳定与安装包验收
 
@@ -925,7 +925,7 @@ CPU 独立重算每类前 32 张图各 64 个完整分区，模拟灰度和正�
 | Windows x64 源码安装，CPython 3.14.8 | 1 | MinGW-w64 与 Ninja 编译通过 |
 | WSL2 Ubuntu 20.04 x86_64 源码安装，CPython 3.12.14 | 1 | 指定 GCC 9.4 编译通过 |
 
-最低组合在仅导入 NumPy 的 pytest 用例中也间歇出现 WinError 1114。新环境下关闭捕获运行通过，默认捕获连续两轮通过，另一次重定向日志的测试仍复现，根因未定。Windows 新环境推荐由 pip 选择兼容的新版 NumPy。计入复测后，每组均通过 pip check 和 131 项测试，跳过 1 项可选 PyTorch 接口测试。已安装 PyTorch 2.16.0+cpu 的 Windows 开发环境由 0.9.5 升级后，完整回归 303 项通过、49 项 CUDA 相关用例跳过。独立解压源码包重建 C++，CTest 1/1 通过。两份文档的 5 段示例全部运行成功。[自适应](results/v1.0-preview/adaptive/report.html)和[固定激活](results/v1.0-preview/fixed/report.html)训练后各 24/24 归巢，空白各 0/24，两组的逐帧与试验 CSV 均与 v0.9.5 逐字节相同。本版未重跑 GPU 性能测试。
+最低组合在仅导入 NumPy 的 pytest 用例中也间歇出现 WinError 1114。新环境下关闭捕获运行通过，默认捕获连续两轮通过，另一次重定向日志的测试仍复现，根因未定。Windows 新环境推荐由 pip 选择兼容的新版 NumPy。计入复测后，每组均通过 pip check 和 131 项测试，跳过 1 项可选 PyTorch 接口测试。已安装 PyTorch 2.16.0+cpu 的 Windows 开发环境由 0.9.5 升级后，完整回归 303 项通过、49 项 CUDA 相关用例跳过。独立解压源码包重建 C++，CTest 1/1 通过。两份文档的 5 段示例全部运行成功。[自适应](https://iamtian-zi.github.io/MushroomNet/results/v1.0-preview/adaptive/report.html)和[固定激活](https://iamtian-zi.github.io/MushroomNet/results/v1.0-preview/fixed/report.html)训练后各 24/24 归巢，空白各 0/24，两组的逐帧与试验 CSV 均与 v0.9.5 逐字节相同。本版未重跑 GPU 性能测试。
 
 **发行准备**　源码包限制文件清单，安装包检查原生扩展、CUDA 源文件、报告模板和依赖。全部 6 个发行物通过 Twine 严格检查。详见[测试记录](results/v1.0-preview/README.md)、[版本矩阵](results/v1.0-preview/matrix.json)、[SHA-256](results/v1.0-preview/SHA256SUMS.txt)、[发行物检查](tools/check_release.py)和[手动 CI](.github/workflows/preview.yml)。在本地可通过 pip 指定 wheel 路径安装。rc1 当时未上传 TestPyPI 或 PyPI。正式发布前需确认维护者和项目地址，执行远端多平台构建、CUDA 回归及测试索引安装。macOS、ARM、自由线程 Python 仍待验证。
 

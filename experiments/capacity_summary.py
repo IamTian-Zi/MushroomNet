@@ -127,7 +127,7 @@ def summarize(output, cfg, grid):
             writer.writerows(rows)
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False)+"\n",
                                          encoding="utf-8")
-    template = Path(__file__).with_name("capacity_report.html").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/capacity_report.html").read_text(encoding="utf-8")
     report = template.replace("__DATA__", json.dumps(summary, allow_nan=False))
     (output / "capacity.html").write_text(report, encoding="utf-8")
     print(output / "capacity.html")

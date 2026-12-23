@@ -166,7 +166,7 @@ def report(out, data, raw):
             examples[idx] = dict(index=idx, target=r["target"], pixels=digits[idx].astype(int).tolist(),
                                  methods={})
         examples[idx]["methods"][r["method"]] = [r["predicted"], r["tied"], r["selective"]]
-    template = Path(__file__).with_name("classification.html").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/classification.html").read_text(encoding="utf-8")
     payload = json.dumps(dict(summary=data, examples=list(examples.values())), separators=(",", ":"))
     (out / "classification.html").write_text(template.replace("__DATA__", payload), encoding="utf-8")
 

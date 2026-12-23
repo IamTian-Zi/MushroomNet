@@ -127,7 +127,7 @@ def summarize(rows, curves):
 
 
 def report(out):
-    template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
+    template = (Path(__file__).resolve().parents[1] / "docs/report-templates/training.html").read_text(encoding="utf-8")
     data = (out / "summary.json").read_text(encoding="utf-8")
     (out / "training.html").write_text(template.replace("__RESULTS__", data.replace("<", "\\u003c")),
                                        encoding="utf-8")
