@@ -71,7 +71,9 @@ std::string MushroomBody::serialize() const {
     out.real(c.decay);
     out.number(samples_seen_);
     out.real(written_k_);
-    std::visit([&](const auto& table) {
+    if (blocked_) {
+        for (auto v : wiring()) out.number(v, 2);
+    } else std::visit([&](const auto& table) {
         for (auto v : table) out.number(v, sizeof(v));
     }, wiring_);
     // Keep the dense read cache too. Rebuilding it would change rounding and

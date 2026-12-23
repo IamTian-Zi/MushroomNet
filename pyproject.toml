@@ -4,7 +4,7 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "mushroomnet"
-version = "1.0.0"
+version = "1.1.0"
 authors = [{ name = "IamTian-Zi" }]
 maintainers = [{ name = "IamTian-Zi" }]
 license = "Apache-2.0"
@@ -27,7 +27,7 @@ Homepage = "https://iamtian-zi.github.io/MushroomNet/"
 Repository = "https://github.com/IamTian-Zi/MushroomNet.git"
 Documentation = "https://github.com/IamTian-Zi/MushroomNet/blob/main/docs/API.en.md"
 Issues = "https://github.com/IamTian-Zi/MushroomNet/issues"
-Benchmarks = "https://github.com/IamTian-Zi/MushroomNet/blob/main/results/1.0.0/README.md"
+Benchmarks = "https://github.com/IamTian-Zi/MushroomNet/blob/main/results/v1.1/README.md"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
@@ -43,7 +43,7 @@ sdist.include = [
     "src/*.cpp", "include/mushroomnet/*.hpp", "bindings/module.cpp",
     "python/mushroomnet/*.py", "python/mushroomnet/*.cu",
     "python/mushroomnet/*.cuh", "python/mushroomnet/homing_report.html",
-    "tests/test_core.cpp", "tests/test_api.py", "tests/test_batch.py",
+    "tests/test_core.cpp", "tests/test_api.py", "tests/test_batch.py", "tests/test_cpu_v11.py",
     "tests/test_memory_rules.py", "tests/test_adaptive_k.py",
     "tests/test_checkpoint.py", "tests/test_public_api.py", "tests/compat/*.json",
 ]

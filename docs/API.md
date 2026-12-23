@@ -1,4 +1,4 @@
-# MushroomNet 1.0 API 与迁移指南
+# MushroomNet 1.1 API 与迁移指南
 
 [English API guide](API.en.md)
 
@@ -38,6 +38,12 @@ print(scores.argmax(axis=1).tolist())  # [0, 1, 0, 1]
 | `load(path)`、`MushroomBody.from_bytes(data)` | 读取 save 或 to_bytes 写出的模型，包括投影、记忆、分组和拒识阈值。不包含 Trainer 回放缓存、外部数据和调用者的随机数状态。 |
 
 二值分数表示熟悉度，计数和衰减分数为归一化占比。无证据返回全零，直接 argmax 会误报第 0 类。类型、形状或取值不合法通常引发 TypeError 或 ValueError。文件不存在时 load 引发 FileNotFoundError，损坏的存档引发 ValueError。仅加载可信来源的文件。
+
+### v1.1 的 CPU 推理
+
+使用原有的 `predict` 和 `predict_batch` 即可。对每个 KC 有 10 条连接的小型输入，CPU 可自动选择分块稀疏投影。只有所有特征都能用同一个二次幂精确缩放为范围内的整数时，才会用整数加法。其他输入保留双精度逐连接累加。无需改变输入、舍入、重新训练或转换存档。平分仍按较小的 KC 编号优先。
+
+支持 AVX-512F、BW 和 POPCNT 的 x86-64 GCC/Clang 构建可在输入维度 ≤ 64、KC 数 ≥ 512 时并行计算 32 个 KC。其他机器也可使用通用整数实现或原有浮点路径。`predict_batch(X, threads=1, simd=False)` 可用来核对单线程浮点结果。`simd_available()` 保留原有的 AVX2 批处理检测语义，无法用它判断某次输入是否走了整数路径。
 
 ## 持续学习与迁移
 

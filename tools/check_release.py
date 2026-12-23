@@ -18,7 +18,7 @@ def metadata(data, version):
     require(msg["Requires-Python"] == ">=3.10", "Python floor changed")
     require(msg["License-Expression"] == "Apache-2.0", "missing SPDX license")
     require(msg.get_all("License-File") == ["LICENSE"], "missing license metadata")
-    if version == "1.0.0":
+    if version in ("1.0.0", "1.1.0"):
         require(msg["Author"] == msg["Maintainer"] == "IamTian-Zi", "missing author")
         require("Development Status :: 5 - Production/Stable" in msg.get_all("Classifier", []),
                 "incorrect release classifier")

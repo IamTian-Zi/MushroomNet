@@ -64,6 +64,7 @@ MushroomBody::MushroomBody(Config c, const Indices* wiring) : config_(c) {
             }
         }
     }, wiring_);
+    if (block_projection(config_)) pack_projection();
     switch (c.rule) {
     case LearningRule::Binary:
         weights_.assign(n_weights, 1);
@@ -390,7 +391,29 @@ std::size_t MushroomBody::group_bytes() const {
 }
 
 Indices MushroomBody::wiring() const {
-    return std::visit([](const auto& table) { return Indices(table.begin(), table.end()); }, wiring_);
+    if (!blocked_)
+        return std::visit([](const auto& table) { return Indices(table.begin(), table.end()); }, wiring_);
+    const auto& table = std::get<std::vector<std::uint16_t>>(wiring_);
+    Indices rows(table.size());
+    std::size_t base = 0;
+    for (; base + 320 <= table.size(); base += 320)
+        for (unsigned i = 0; i < 32; ++i)
+            for (unsigned j = 0; j < 10; ++j)
+                rows[base + i*10 + j] = table[base + j*32 + i];
+    std::copy(table.begin() + base, table.end(), rows.begin() + base);
+    return rows;
+}
+
+void MushroomBody::pack_projection() {
+    auto& table = std::get<std::vector<std::uint16_t>>(wiring_);
+    std::uint16_t block[320];
+    for (std::size_t base = 0; base + 320 <= table.size(); base += 320) {
+        for (unsigned i = 0; i < 32; ++i)
+            for (unsigned j = 0; j < 10; ++j)
+                block[j*32 + i] = table[base + i*10 + j];
+        std::copy_n(block, 320, table.data() + base);
+    }
+    blocked_ = true;
 }
 
 const std::vector<std::uint8_t>& MushroomBody::weights() const {

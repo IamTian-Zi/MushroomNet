@@ -40,6 +40,10 @@ Let D be `input_dim`, C be `output_dim` and N the batch size. Use finite values 
 
 No automatic image normalization, channel reordering or resizing occurs. Use `threads=1, simd=False` for a serial CPU reference. Keep inputs and model state unchanged during concurrent read operations.
 
+In v1.1, CPU inference automatically selects a sparse integer projection for eligible small inputs with ten connections per KC. Every feature must scale exactly to a bounded integer using the same power of two. Other inputs retain the original ordered double sums. Keep your original features and checkpoints. Ties still favor lower KC IDs.
+
+On eligible x86-64 GCC/Clang builds with AVX-512F, BW and POPCNT, the implementation can process 32 KCs at once for up to 64 features and at least 512 KCs. Other CPUs can use the portable integer or floating-point kernels. `simd_available()` still reports AVX2 batch support. It does not identify the kernel chosen for an input.
+
 ```python
 batch = np.stack([left, right, query])
 images = batch.astype(np.uint8).reshape(3, 2, 4)

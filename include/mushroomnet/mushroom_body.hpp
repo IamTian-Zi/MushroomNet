@@ -89,6 +89,10 @@ private:
     void validate_active(const Indices& active) const;
     Index select_k(const Indices& candidates) const;
     void adapt(Indices& candidates) const;
+    // Internally, complete blocks may be stored by input slot, then KC.
+    // Public wiring and checkpoint order are always row-major.
+    static bool block_projection(const Config& config);
+    void pack_projection();
     void write_selected(const Indices& active, Index label, const std::string& group);
     Values read_selected(const Indices& active, bool normalized, Values* coverage = nullptr) const;
     double discounted(std::size_t index, std::uint64_t now) const;
@@ -113,6 +117,7 @@ private:
     std::vector<std::uint8_t> protected_;
 
     Config config_;
+    bool blocked_ = false;
     std::variant<std::vector<std::uint16_t>, Indices> wiring_;
     std::vector<std::uint8_t> weights_;
     std::vector<std::uint64_t> counts_;

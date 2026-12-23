@@ -14,13 +14,15 @@ A single binary memory with 5,000 Kenyon cells learns all ten digit labels in on
 
 | Measure | Result on scikit-learn Digits (8 × 8) |
 | --- | --- |
-| Model arrays | **146.5 KiB** before and after 1,437 training images. The whole Python worker used about 35 MiB of resident memory. |
-| CPU response | **42.5 µs median**, 74.5 µs at the 95th percentile, across 10,800 single-image calls on an Intel Core i7-1160G7 |
+| Model arrays | **146.5 KiB** before and after 1,437 training images. This excludes interpreter and temporary memory. |
+| CPU response | **14.0 µs median**, 27.1 µs at the 95th percentile, across 10,800 single-image calls on an Intel Core i7-1160G7 |
 | Held-out top-1 accuracy | **92.13%** across three stratified 80/20 splits, with 360 test images per split |
 
-Measured on Windows with 1.0.0rc2. The 1.0.0 release uses the same prediction and learning code. Timing starts with a prepared float32 vector. Top-1 uses argmax with the first label winning ties. Counting all ties as errors gives 84.72%. A 1-nearest-neighbor baseline scored 98.98% on the same splits. These results describe this dataset and machine.
+On Windows, single-image prediction was **3.18× faster**. Median latency fell from 44.5 µs in 1.0.0 to 14.0 µs in 1.1.0. Both versions selected the same ordered cells and returned identical scores. A single-threaded PyTorch MLP took 24.4 µs per image and achieved 90.65% accuracy. The MLP had higher throughput at batch sizes 32 and 256.
 
-[Reproduce the benchmark and inspect the raw timings](https://github.com/IamTian-Zi/MushroomNet/blob/main/results/1.0.0/README.md) or [compare trained and empty memory in the homing simulation](https://iamtian-zi.github.io/MushroomNet/#demo).
+Timing starts with a prepared float32 vector. The fast path benefits inputs such as Digits that can be scaled to integers exactly. Performance varies with CPU and input distribution. Top-1 uses argmax with the first label winning ties. Counting all ties as errors gives 84.72%. A 1-nearest-neighbor baseline scored 98.98% on the same splits.
+
+[Reproduce the benchmark and inspect the raw timings](https://github.com/IamTian-Zi/MushroomNet/blob/main/results/v1.1/README.md) or [compare trained and empty memory in the homing simulation](https://iamtian-zi.github.io/MushroomNet/#demo).
 
 ## Install
 
