@@ -23,12 +23,9 @@ HOOK = """
 def source():
     raw = (HERE.parent/"python/mushroomnet/parallel.cu").read_bytes()
     if hashlib.sha256(raw).hexdigest()!=SOURCE:
-        # Continue to reproduce the original study after the kernel evolves.
-        from .dispatch import archive094
-        from zipfile import ZipFile
-        import io
-        with ZipFile(io.BytesIO(archive094())) as z:
-            raw = z.read("python/mushroomnet/parallel.cu")
+        # The original kernel is a small test fixture. Shallow checkouts and
+        # source ZIPs can run this comparison without the full Colab archive.
+        raw = (HERE.parent/"tests/compat/parallel-0.9.4.cu").read_bytes()
     if hashlib.sha256(raw).hexdigest()!=SOURCE:
         raise ValueError("expected archived v0.9.4 kernel")
     code = raw.decode()
