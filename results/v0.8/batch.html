@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet · 批量推理实测</title>
+<style>
+body{max-width:1040px;margin:auto;padding:35px 18px;color:#163833;background:#f4f5ef;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{color:#176456;letter-spacing:.12em;font-size:14px;font-weight:700}h1{margin:8px 0;font-size:clamp(26px,4vw,42px)}h2{font-size:20px;margin:0 0 12px}
+p,footer{color:#48605f}section{background:white;border:1px solid #d9e2dc;padding:clamp(15px,3vw,28px);border-radius:16px;margin:20px 0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+th,td{padding:10px;border-bottom:1px solid #e4eae6}td:first-child,th:first-child{text-align:left}th{color:#526962;font-size:14px}
+.bar{display:inline-block;vertical-align:middle;margin-right:10px;width:clamp(90px,14vw,190px);background:#ecf1ee;border-radius:4px;text-align:left;overflow:hidden}
+.bar i{display:block;height:12px;background:#16806b}tr:first-child i{background:#8d9a99}tr:last-child{font-weight:700}
+select{font:inherit;color:inherit;background:#f5faf7;border:1px solid #a9c5ba;border-radius:7px;padding:5px 14px;margin-left:8px}
+small,footer{font-size:14px}a{color:#116454}.note{background:#edf5ef;border-radius:9px;padding:12px 16px;margin:14px 0}
+</style>
+<header>MUSHROOMNET　/　0.8.0　 ·　CPU 性能</header>
+<h1>一次预测多少帧合适？</h1>
+<p id="meta"></p>
+<section>
+<h2>5,000 个 KC，默认自适应 K</h2>
+<label>每批帧数<select id="batch" aria-label="每批帧数"></select></label>
+<div class="scroll"><table><thead><tr><th>执行方式</th><th>吞吐量（帧/秒）↑</th><th>整批耗时（ms）↓</th><th>峰值（MiB）</th><th>相对 v0.7</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note" id="best" aria-live="polite"></div>
+<small>逐帧组包含 Python 循环和结果堆叠。批量组包含输入转换、原生线程启动和回收。SIMD 每次处理四帧，尾部或不足四帧时使用标量。线程数为请求上限。自动模式每满 32 帧分配一个工作线程，至少一个，上限为可用硬件并发数和数据块数。</small>
+</section>
+<section>
+<h2>100 万个 KC，单帧内存对照</h2>
+<div class="scroll"><table><thead><tr><th>执行方式</th><th>推理前峰值（MiB）</th><th>进程峰值（MiB）</th><th>耗时（ms）</th></tr></thead><tbody id="memory"></tbody></table></div>
+<p>两组都用空记忆，避免训练先抬高内存峰值。v0.7 为所有 KC 保存分数和编号，v0.8 在扫描中只保留前 50 个候选。峰值覆盖解释器、模型、输入和推理临时数据。</p>
+</section>
+<footer>每种配置在独立进程测量内存。计时使用两个版本各自的常驻进程，每轮打乱顺序逐项测试。测量值会受系统负载和 CPU 频率影响。<br>
+<a href="timings.csv">逐轮计时</a>　·　<a href="batch.csv">配置对照</a>　·　<a href="summary.json">运行环境与汇总</a></footer>
+<script>
+const data={
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "avx2": true,
+  "rounds": 11,
+  "warmup": 2,
+  "feature_seed": 8001,
+  "model_seed": 123,
+  "modes": {
+    "v07": null,
+    "single": null,
+    "scalar": [
+      1,
+      false
+    ],
+    "simd1": [
+      1,
+      true
+    ],
+    "simd2": [
+      2,
+      true
+    ],
+    "simd4": [
+      4,
+      true
+    ],
+    "simd8": [
+      8,
+      true
+    ],
+    "auto": [
+      0,
+      true
+    ]
+  },
+  "results": [
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "v07",
+      "median_us": 49.144140625,
+      "fps": 20348.30576508835,
+      "peak_bytes": 40472576,
+      "pre_inference_peak_bytes": 40464384,
+      "speedup": 1.0
+    },
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "single",
+      "median_us": 35.603515625,
+      "fps": 28087.113939327446,
+      "peak_bytes": 40603648,
+      "pre_inference_peak_bytes": 40587264,
+      "speedup": 1.3803170771847058
+    },
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "scalar",
+      "median_us": 40.78984375,
+      "fps": 24515.90660971826,
+      "peak_bytes": 40542208,
+      "pre_inference_peak_bytes": 40517632,
+      "speedup": 1.204813161977361
+    },
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "simd1",
+      "median_us": 38.36953125,
+      "fps": 26062.34601836581,
+      "peak_bytes": 40730624,
+      "pre_inference_peak_bytes": 40701952,
+      "speedup": 1.280811597743978
+    },
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "simd2",
+      "median_us": 38.416796875,
+      "fps": 26030.280537281258,
+      "peak_bytes": 40525824,
+      "pre_inference_peak_bytes": 40501248,
+      "speedup": 1.2792357672323507
+    },
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "simd4",
+      "median_us": 39.402734375,
+      "fps": 25378.94935115147,
+      "peak_bytes": 40722432,
+      "pre_inference_peak_bytes": 40697856,
+      "speedup": 1.2472266558277403
+    },
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "simd8",
+      "median_us": 40.879296875,
+      "fps": 24462.260274627093,
+      "peak_bytes": 40566784,
+      "pre_inference_peak_bytes": 40538112,
+      "speedup": 1.202176758941625
+    },
+    {
+      "kc": 5000,
+      "batch": 1,
+      "mode": "auto",
+      "median_us": 42.26875,
+      "fps": 23658.139878752034,
+      "peak_bytes": 40427520,
+      "pre_inference_peak_bytes": 40398848,
+      "speedup": 1.1626589531273104
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "v07",
+      "median_us": 829.925,
+      "fps": 19278.850498539025,
+      "peak_bytes": 40726528,
+      "pre_inference_peak_bytes": 40722432,
+      "speedup": 1.0
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "single",
+      "median_us": 768.225,
+      "fps": 20827.23160532396,
+      "peak_bytes": 40677376,
+      "pre_inference_peak_bytes": 40665088,
+      "speedup": 1.0803150118780305
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "scalar",
+      "median_us": 599.8875,
+      "fps": 26671.667604342478,
+      "peak_bytes": 40742912,
+      "pre_inference_peak_bytes": 40718336,
+      "speedup": 1.3834677335333707
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "simd1",
+      "median_us": 467.0,
+      "fps": 34261.241970021416,
+      "peak_bytes": 40681472,
+      "pre_inference_peak_bytes": 40652800,
+      "speedup": 1.7771413276231263
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "simd2",
+      "median_us": 493.41875,
+      "fps": 32426.817991817297,
+      "peak_bytes": 40906752,
+      "pre_inference_peak_bytes": 40734720,
+      "speedup": 1.6819891826161855
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "simd4",
+      "median_us": 568.30625,
+      "fps": 28153.83431028605,
+      "peak_bytes": 40800256,
+      "pre_inference_peak_bytes": 40579072,
+      "speedup": 1.4603481837477592
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "simd8",
+      "median_us": 549.65,
+      "fps": 29109.433275720916,
+      "peak_bytes": 40914944,
+      "pre_inference_peak_bytes": 40570880,
+      "speedup": 1.5099154007095423
+    },
+    {
+      "kc": 5000,
+      "batch": 16,
+      "mode": "auto",
+      "median_us": 338.26875,
+      "fps": 47299.66927184376,
+      "peak_bytes": 40607744,
+      "pre_inference_peak_bytes": 40579072,
+      "speedup": 2.4534486262771833
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "v07",
+      "median_us": 3220.45,
+      "fps": 19872.99911503051,
+      "peak_bytes": 40742912,
+      "pre_inference_peak_bytes": 40726528,
+      "speedup": 1.0
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "single",
+      "median_us": 2848.275,
+      "fps": 22469.740456943236,
+      "peak_bytes": 40849408,
+      "pre_inference_peak_bytes": 40824832,
+      "speedup": 1.1306668071025445
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "scalar",
+      "median_us": 2348.725,
+      "fps": 27248.826490968506,
+      "peak_bytes": 40804352,
+      "pre_inference_peak_bytes": 40775680,
+      "speedup": 1.3711481761381175
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "simd1",
+      "median_us": 1577.175,
+      "fps": 40578.88312964636,
+      "peak_bytes": 40787968,
+      "pre_inference_peak_bytes": 40759296,
+      "speedup": 2.041910377732338
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "simd2",
+      "median_us": 1069.475,
+      "fps": 59842.44605998271,
+      "peak_bytes": 41164800,
+      "pre_inference_peak_bytes": 40992768,
+      "speedup": 3.011243834591739
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "simd4",
+      "median_us": 985.875,
+      "fps": 64916.951946240646,
+      "peak_bytes": 41041920,
+      "pre_inference_peak_bytes": 40792064,
+      "speedup": 3.2665905921136047
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "simd8",
+      "median_us": 1047.75,
+      "fps": 61083.273681698876,
+      "peak_bytes": 41353216,
+      "pre_inference_peak_bytes": 40570880,
+      "speedup": 3.073681698878549
+    },
+    {
+      "kc": 5000,
+      "batch": 64,
+      "mode": "auto",
+      "median_us": 1382.975,
+      "fps": 46277.0476689745,
+      "peak_bytes": 40878080,
+      "pre_inference_peak_bytes": 40706048,
+      "speedup": 2.328639346336702
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "v07",
+      "median_us": 14151.9,
+      "fps": 18089.443820264416,
+      "peak_bytes": 41345024,
+      "pre_inference_peak_bytes": 41291776,
+      "speedup": 1.0
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "single",
+      "median_us": 12388.2,
+      "fps": 20664.82620558273,
+      "peak_bytes": 41373696,
+      "pre_inference_peak_bytes": 41312256,
+      "speedup": 1.1423693514796338
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "scalar",
+      "median_us": 8890.1,
+      "fps": 28796.076534572163,
+      "peak_bytes": 41385984,
+      "pre_inference_peak_bytes": 41361408,
+      "speedup": 1.591871857459421
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "simd1",
+      "median_us": 6406.7,
+      "fps": 39958.16879204583,
+      "peak_bytes": 41422848,
+      "pre_inference_peak_bytes": 41394176,
+      "speedup": 2.208921909875599
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "simd2",
+      "median_us": 3603.6,
+      "fps": 71040.07104007104,
+      "peak_bytes": 41566208,
+      "pre_inference_peak_bytes": 41394176,
+      "speedup": 3.9271561771561774
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "simd4",
+      "median_us": 2881.5,
+      "fps": 88842.61669269478,
+      "peak_bytes": 41590784,
+      "pre_inference_peak_bytes": 41287680,
+      "speedup": 4.9112961998958875
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "simd8",
+      "median_us": 2776.8,
+      "fps": 92192.45174301353,
+      "peak_bytes": 42033152,
+      "pre_inference_peak_bytes": 41385984,
+      "speedup": 5.096477960242004
+    },
+    {
+      "kc": 5000,
+      "batch": 256,
+      "mode": "auto",
+      "median_us": 2602.5,
+      "fps": 98366.9548511047,
+      "peak_bytes": 41926656,
+      "pre_inference_peak_bytes": 41414656,
+      "speedup": 5.4378097982708935
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "v07",
+      "median_us": 57919.8,
+      "fps": 17679.619059458077,
+      "peak_bytes": 43855872,
+      "pre_inference_peak_bytes": 43569152,
+      "speedup": 1.0
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "single",
+      "median_us": 45488.4,
+      "fps": 22511.23363319,
+      "peak_bytes": 43991040,
+      "pre_inference_peak_bytes": 43757568,
+      "speedup": 1.2732872556519905
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "scalar",
+      "median_us": 40603.7,
+      "fps": 25219.37655927908,
+      "peak_bytes": 43802624,
+      "pre_inference_peak_bytes": 43778048,
+      "speedup": 1.4264660609747388
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "simd1",
+      "median_us": 28832.9,
+      "fps": 35514.98461826594,
+      "peak_bytes": 43560960,
+      "pre_inference_peak_bytes": 43532288,
+      "speedup": 2.008809380950234
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "simd2",
+      "median_us": 14801.4,
+      "fps": 69182.64488494332,
+      "peak_bytes": 43999232,
+      "pre_inference_peak_bytes": 43827200,
+      "speedup": 3.9131298390692777
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "simd4",
+      "median_us": 9184.9,
+      "fps": 111487.33246959685,
+      "peak_bytes": 43974656,
+      "pre_inference_peak_bytes": 43696128,
+      "speedup": 6.305980467941949
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "simd8",
+      "median_us": 7155.8,
+      "fps": 143100.70152882976,
+      "peak_bytes": 44261376,
+      "pre_inference_peak_bytes": 43626496,
+      "speedup": 8.094105480868667
+    },
+    {
+      "kc": 5000,
+      "batch": 1024,
+      "mode": "auto",
+      "median_us": 7538.1,
+      "fps": 135843.24962523713,
+      "peak_bytes": 44429312,
+      "pre_inference_peak_bytes": 43732992,
+      "speedup": 7.683607275042783
+    },
+    {
+      "kc": 1000000,
+      "batch": 1,
+      "mode": "v07",
+      "median_us": 10500.3,
+      "fps": 95.23537422740303,
+      "peak_bytes": 74260480,
+      "pre_inference_peak_bytes": 62234624,
+      "speedup": 1.0
+    },
+    {
+      "kc": 1000000,
+      "batch": 1,
+      "mode": "single",
+      "median_us": 5124.5,
+      "fps": 195.14098936481608,
+      "peak_bytes": 62205952,
+      "pre_inference_peak_bytes": 62148608,
+      "speedup": 2.049038930627378
+    }
+  ]
+}
+;
+const $=id=>document.getElementById(id), mib=b=>(b/1048576).toFixed(2);
+const modes={v07:'v0.7 逐帧',single:'v0.8 逐帧',scalar:'批量标量 · 1 线程',simd1:'SIMD · 1 线程',simd2:'SIMD · 2 线程',simd4:'SIMD · 4 线程',simd8:'SIMD · 8 线程',auto:'自动模式'};
+const small=data.results.filter(r=>r.kc===5000);
+$('meta').textContent=data.cpu+'　·　'+data.logical_cpus+' 个逻辑处理器　·　'+(data.avx2?'AVX2 可用':'标量回退')+'。每组预热 '+data.warmup+' 轮，取 '+data.rounds+' 轮耗时中位数。';
+$('batch').innerHTML=[...new Set(small.map(r=>r.batch))].map(n=>'<option>'+n+'</option>').join('');
+$('batch').value='256';
+function render(){
+  const rows=small.filter(r=>r.batch===+$('batch').value);
+  const best=rows.reduce((a,b)=>a.fps>b.fps?a:b);
+  $('rows').innerHTML=rows.map(r=>'<tr><td>'+modes[r.mode]+'</td><td><span class="bar"><i style="width:'+100*r.fps/best.fps+'%"></i></span>'+Math.round(r.fps).toLocaleString('zh-CN')+'</td><td>'+(r.median_us/1000).toFixed(3)+'</td><td>'+mib(r.peak_bytes)+'</td><td>'+r.speedup.toFixed(2)+'×</td></tr>').join('');
+  $('best').textContent='该批量下，实测最快的是 '+modes[best.mode]+'，平均每帧 '+(best.median_us/best.batch).toFixed(2)+' 微秒。';
+}
+$('memory').innerHTML=data.results.filter(r=>r.kc===1000000).map(r=>'<tr><td>'+modes[r.mode]+'</td><td>'+mib(r.pre_inference_peak_bytes)+'</td><td>'+mib(r.peak_bytes)+'</td><td>'+(r.median_us/1000).toFixed(3)+'</td></tr>').join('');
+$('batch').onchange=render;render();
+</script></html>
