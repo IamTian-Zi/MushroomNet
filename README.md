@@ -1,6 +1,6 @@
 # MushroomNet
 
-[简体中文](README.zh-CN.md) · [API guide](docs/API.en.md) · [Examples](examples/) · [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/) · [Contributing](CONTRIBUTING.md)
+[Project homepage](https://iamtian-zi.github.io/MushroomNet/) · [简体中文](README.zh-CN.md) · [API guide](docs/API.en.md) · [Examples](examples/) · [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/) · [Contributing](CONTRIBUTING.md)
 
 ![MushroomNet — 24 recorded trajectories from the visual homing simulation](docs/assets/homing.svg)
 
@@ -17,7 +17,7 @@ python -m pip install "numpy>=1.23"
 python -m pip install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps "mushroomnet==1.0.0rc2"
 ```
 
-For a source build from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in Colab, download [the notebook](examples/MushroomNet.ipynb) and run all cells in a new CPU runtime.
+For a source build from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in a browser, [open in Colab](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb) or download [the notebook](examples/MushroomNet.ipynb). Run all cells in a new CPU runtime and disconnect when finished.
 
 ## Learn, recall, update
 
@@ -61,7 +61,7 @@ python -m mushroomnet.visual_homing --output mn-demo
 
 Open `mn-demo/report.html` to inspect trajectories and training frames. The plot above uses real paths from this **simulation**. Across 12 starting points and two initial headings per point, the trained controller reached the nest in 24 of 24 runs after 192 learning frames. An empty memory with the same wiring reached it in 0 of 24. This experiment measures navigation in one simulated scene.
 
-Open [docs/index.html](docs/index.html) locally for an interactive comparison. The [trial records](results/1.0.0rc2/homing/trials.csv) include the number of steps and final distance for every run.
+Compare [trained and empty memory interactively](https://iamtian-zi.github.io/MushroomNet/#demo) or open [docs/index.html](docs/index.html) locally. The [trial records](results/1.0.0rc2/homing/trials.csv) include the number of steps and final distance for every run.
 
 ## Explore the project
 

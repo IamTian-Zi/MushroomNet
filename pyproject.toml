@@ -23,7 +23,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.23"]
 
 [project.urls]
-Homepage = "https://github.com/IamTian-Zi/MushroomNet"
+Homepage = "https://iamtian-zi.github.io/MushroomNet/"
 Repository = "https://github.com/IamTian-Zi/MushroomNet.git"
 Documentation = "https://github.com/IamTian-Zi/MushroomNet/blob/main/docs/API.en.md"
 Issues = "https://github.com/IamTian-Zi/MushroomNet/issues"

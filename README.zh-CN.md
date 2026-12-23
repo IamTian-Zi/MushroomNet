@@ -1,6 +1,6 @@
 # MushroomNet v1.0-preview
 
-[English](README.md) · [中文 API](docs/API.md) · [英文 API](docs/API.en.md) · [项目主页源文件](docs/index.html)
+[项目主页](https://iamtian-zi.github.io/MushroomNet/) · [English](README.md) · [中文 API](docs/API.md) · [英文 API](docs/API.en.md) · [在 Colab 体验](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)
 
 作者及维护者为 [IamTian-Zi](https://github.com/IamTian-Zi)。可在 [GitHub Issues](https://github.com/IamTian-Zi/MushroomNet/issues) 反馈问题。
 

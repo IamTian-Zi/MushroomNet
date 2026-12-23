@@ -2,7 +2,7 @@
 
 Created and maintained by [IamTian-Zi](https://github.com/IamTian-Zi).
 
-[Project home](https://github.com/IamTian-Zi/MushroomNet) · [API guide](https://github.com/IamTian-Zi/MushroomNet/blob/main/docs/API.en.md) · [Report an issue](https://github.com/IamTian-Zi/MushroomNet/issues)
+[Project home](https://iamtian-zi.github.io/MushroomNet/) · [Source](https://github.com/IamTian-Zi/MushroomNet) · [API guide](https://github.com/IamTian-Zi/MushroomNet/blob/main/docs/API.en.md) · [Report an issue](https://github.com/IamTian-Zi/MushroomNet/issues)
 
 Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0). A copy is included in the source archive and each wheel.
 
