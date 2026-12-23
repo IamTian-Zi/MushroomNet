@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 import venv
 
@@ -30,7 +31,42 @@ def check_trials(actual, expected):
             "empty_arrivals": sum(r["trained"] == "False" and r["arrived"] == "True" for r in a)}
 
 
+class IndexLag(RuntimeError):
+    """An incomplete release listing or an older stable wheel during publication."""
+
+
+def check_wheel(package, version, hashes):
+    actual = package["metadata"]["version"]
+    wheel = package["download_info"]
+    name = wheel["url"].rsplit("/", 1)[-1]
+    if actual != version:
+        msg = f"Unpinned pip install selected {actual}, expected {version} ({name})"
+        # Retry only older stable versions. A newer version or a malformed
+        # report indicates an incorrect target and should fail immediately.
+        if (all(part.isdecimal() for v in (actual, version) for part in v.split("."))
+                and tuple(map(int, actual.split("."))) < tuple(map(int, version.split(".")))):
+            raise IndexLag(msg)
+        raise ValueError(msg)
+    if not name.endswith(".whl") or name not in hashes:
+        raise ValueError(f"Unexpected distribution for {version}: {name}")
+    if wheel["archive_info"]["hashes"]["sha256"] != hashes[name]:
+        raise ValueError(f"SHA-256 mismatch for {name}")
+    return name
+
+
 def verify(version):
+    # Each attempt uses a fresh venv. Never pin or reuse a prior installation.
+    for delay in (15, 30, 60, 0):
+        try:
+            return verify_once(version)
+        except IndexLag as exc:
+            if not delay:
+                raise
+            print(f"{exc}. Retrying in {delay}s with a fresh environment.", flush=True)
+            time.sleep(delay)
+
+
+def verify_once(version):
     record = ROOT / "results" / version
     hashes = {name: digest for digest, name in
               (line.split() for line in (record / "SHA256SUMS.txt").read_text().splitlines())}
@@ -38,11 +74,12 @@ def verify(version):
     with urllib.request.urlopen(url, timeout=30) as response:
         release = json.load(response)
     files = {item["filename"]: item["digests"]["sha256"] for item in release["urls"]}
-    if not files or files != hashes:
-        raise ValueError(f"PyPI lists {len(files)} files. Check against the {len(hashes)} "
-                         "local digests and retry after index propagation.")
     assert release["info"]["license_expression"] == "Apache-2.0"
     assert not any(item["yanked"] for item in release["urls"])
+    if files.items() < hashes.items():
+        raise IndexLag(f"PyPI lists {len(files)} of {len(hashes)} expected files")
+    if not files or files != hashes:
+        raise ValueError("Unexpected PyPI files or SHA-256 mismatch against release manifest")
     print(f"Verified {len(files)} PyPI files against the release manifest.", flush=True)
     with tempfile.TemporaryDirectory() as work:
         folder = Path(work)
@@ -66,8 +103,7 @@ def verify(version):
         assert all(item["download_info"]["url"].startswith("https://files.pythonhosted.org/")
                    for item in packages)
         wheel = installed["mushroomnet"]["download_info"]
-        name = wheel["url"].rsplit("/", 1)[-1]
-        assert name.endswith(".whl") and wheel["archive_info"]["hashes"]["sha256"] == hashes[name]
+        name = check_wheel(installed["mushroomnet"], version, hashes)
         run(pip, "check")
         check = run(python, "-I", ROOT / "tools/smoke.py", version, capture_output=True, text=True)
         print(check.stdout, flush=True)
