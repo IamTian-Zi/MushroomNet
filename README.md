@@ -30,7 +30,7 @@ python -m pip install "numpy>=1.23"
 python -m pip install --index-url https://test.pypi.org/simple/ --only-binary=:all: --no-deps "mushroomnet==1.0.0rc2"
 ```
 
-For a source build from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in a browser, [open in Colab](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb) or download [the notebook](examples/MushroomNet.ipynb). Run all cells in a new CPU runtime and disconnect when finished.
+For a [tested 1.0.0 source build](results/1.0.0/README.md#release-checks) from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in a browser, [open in Colab](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb) or download [the notebook](examples/MushroomNet.ipynb). Run all cells in a new CPU runtime and disconnect when finished.
 
 ## Learn, recall, update
 

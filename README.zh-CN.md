@@ -1,4 +1,4 @@
-# MushroomNet v1.0-preview
+# MushroomNet
 
 [项目主页](https://iamtian-zi.github.io/MushroomNet/) · [English](README.md) · [中文 API](docs/API.md) · [英文 API](docs/API.en.md) · [在 Colab 体验](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)
 
@@ -23,6 +23,8 @@ MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码
 [查看原始计时和复现方法](results/1.0.0/README.md) · [复现实验脚本](benchmarks/cpu_profile.py) · [交互式归巢演示](https://iamtian-zi.github.io/MushroomNet/#demo)
 
 ## 安装与快速开始
+
+1.0.0 源码已通过[安装与兼容性检查](results/1.0.0/README.md#release-checks)。从仓库根目录执行 `python -m pip install .` 可安装该版本，需要 C++17 工具链。
 
 **从 [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/) 安装预览版**　适用于标准 CPython 3.10～3.14 的 Windows x64 或 Linux x86_64（glibc ≥ 2.31）。请在虚拟环境里先从常规索引安装 NumPy，再从测试站单独安装 MushroomNet。指定 wheel 可避免没有匹配包时意外触发源码编译。
 

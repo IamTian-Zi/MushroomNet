@@ -113,5 +113,5 @@ Models, layers and trainers support `.cpu()`, `.cuda()` and `.to(device)`. Proje
 
 - `adaptive_k=True` allows the active count to range from `min_k` (by default half of `top_k`, rounded up) to `top_k`. Set it to False for exactly `top_k` cells.
 - Fused CUDA accepts `topk_algorithm="auto"`, `"radix"` or `"filter"`. The filter path requires `top_k <= 64`. `last_topk_algorithm` may be `mixed` for a heterogeneous batch, or `None` before projection or outside the fused backend.
-- Keep a backup when upgrading. Version 0.9.5 checkpoints load directly into the 1.0 candidate on the CPU with the runtime preference reset to `auto`. Reapply device and algorithm preferences after loading.
+- Keep a backup when upgrading. Version 0.9.5 checkpoints load directly into the 1.0 release on the CPU with the runtime preference reset to `auto`. Reapply device and algorithm preferences after loading.
 - The public Python contract covers the eight names in `mn.__all__` and the optional `MushroomLayer`. The compatibility suite checks the 0.9.5 signatures, defaults and real checkpoint fixtures. Private modules, C++ binary compatibility, benchmark scripts and scheduling thresholds may change.

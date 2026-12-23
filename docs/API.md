@@ -1,10 +1,10 @@
-# MushroomNet 1.0 候选版 API 与迁移指南
+# MushroomNet 1.0 API 与迁移指南
 
 [English API guide](API.en.md)
 
 ## 第一个模型
 
-在装好预览包的虚拟环境中运行以下代码，或在源码包根目录执行 `python examples/quickstart.py`。
+在安装 MushroomNet的虚拟环境中运行以下代码，或在源码包根目录执行 `python examples/quickstart.py`。
 
 ```python
 import numpy as np
@@ -23,7 +23,7 @@ print(scores.argmax(axis=1).tolist())  # [0, 1, 0, 1]
 
 ## 稳定范围
 
-1.0 候选版沿用 0.9.5 的八个顶层导出，以及可选的 `mushroomnet.torch.MushroomLayer`。1.x 按向后兼容原则维护现有调用方式、默认值、输入输出形状和有序写入语义。新增可选参数须保留旧调用。移除或改变已有语义前先给出迁移说明和弃用警告，破坏性修改留到下一个主版本。精确签名见源码包 `tests/compat/api-0.9.5.json`，也可使用 `help(mn.MushroomBody)`。底层私有模块、C++ ABI、实验脚本、诊断字段与性能调度阈值不在此承诺内。
+1.0沿用 0.9.5 的八个顶层导出，以及可选的 `mushroomnet.torch.MushroomLayer`。1.x 按向后兼容原则维护现有调用方式、默认值、输入输出形状和有序写入语义。新增可选参数须保留旧调用。移除或改变已有语义前先给出迁移说明和弃用警告，破坏性修改留到下一个主版本。精确签名见源码包 `tests/compat/api-0.9.5.json`，也可使用 `help(mn.MushroomBody)`。底层私有模块、C++ ABI、实验脚本、诊断字段与性能调度阈值不在此承诺内。
 
 | 入口 | 输入与行为 |
 |---|---|

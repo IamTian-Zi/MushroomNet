@@ -158,7 +158,7 @@ def main():
     parser.add_argument("--frames", action="store_true", help="print each update as it happens")
     args = parser.parse_args()
     if args.output is None:
-        args.output = Path("results/v1.0-preview") / ("adaptive" if args.adaptive_k else "fixed")
+        args.output = Path("mn-demo") / ("adaptive" if args.adaptive_k else "fixed")
     model = MushroomBody(seed=123, adaptive_k=args.adaptive_k, top_k=args.top_k, min_k=args.min_k)
     frames = []
     for frame in learn_frames(model):

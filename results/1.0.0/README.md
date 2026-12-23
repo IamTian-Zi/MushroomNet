@@ -44,3 +44,11 @@ python -m mushroomnet.visual_homing --output build/homing-recheck
 ```
 
 The separate homing demonstration uses a two-label memory in a simulated landmark scene. It reached the target in 24 of 24 cases after 192 training frames. The empty control reached it in 0 of 24. The Digits timing and accuracy above belong to the ten-label classifier.
+
+## Release checks
+
+[Clean installation matrix](matrix.json) · [SHA-256 manifest](SHA256SUMS.txt)
+
+All ten x86-64 wheels passed dependency checks, smoke tests and the packaged suite in isolated environments. Each run had 131 passes and one optional PyTorch skip. This covers Windows and Linux (glibc 2.31+) with standard CPython 3.10–3.14. The Windows CPython 3.14 source installation passed the same checks. In a separate Windows environment with PyTorch, the 1.0.0 wheel passed 325 tests with 49 skips. No CUDA performance measurement was repeated for this release.
+
+The [1.0.0 homing records](homing/trials.csv) and [training frames](homing/frames.csv) match the rc2 CSV files byte for byte. The final source archive includes a wording update to the Chinese migration guide after the wheel builds. No compilation inputs or package files changed. The source archive and all wheels passed strict Twine and license checks.

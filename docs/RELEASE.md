@@ -1,6 +1,27 @@
-# 1.0 发布清单
+# MushroomNet 1.0.0 发布清单
 
-候选版本为 `1.0.0rc2`。本机的 `dist/pypi-1.0.0rc2` 只放本版发行物，校验清单保存在 [SHA256SUMS.txt](../results/1.0.0rc2/SHA256SUMS.txt)。[验证记录](../results/1.0.0rc2/README.md)区分本机通过的环境和未执行的平台。已发布至 [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/)，未上传正式 PyPI。
+版本 1.0.0 的 [CPU 实测](../results/1.0.0/README.md)覆盖模型内存、单张预测和留出准确率。安装包目录为 `dist/pypi-1.0.0`。发布以正式站文件与本地 SHA-256 清单的一致性为准。
+
+## 正式版验收和上传
+
+在新的空目录中构建版本 1.0.0，依次检查源码包和 Windows x64、Linux x86-64 的 CPython 3.10～3.14 wheel。每个 wheel 单独在干净环境安装，运行 pip check、tools/smoke.py 和包内测试。构建方法见下方候选版记录，替换为本版路径和版本号。正式站和 TestPyPI 令牌相互独立。首次创建项目时，在终端提示符中输入正式 PyPI 令牌。
+
+```powershell
+.\build\release-tools\Scripts\python.exe -m keyring set https://upload.pypi.org/legacy/ __token__
+```
+
+发布前核对目录仅有清单中的 11 个文件。首次发布成功即可把账号级令牌替换为项目专用令牌，并撤销旧令牌。已发布的版本不能覆盖，修订需使用新版本号。
+
+```powershell
+python -m twine check --strict "dist/pypi-1.0.0/*"
+python tools/check_release.py dist/pypi-1.0.0 1.0.0
+python -m twine upload --non-interactive --repository-url https://upload.pypi.org/legacy/ --username __token__ "dist/pypi-1.0.0/*"
+python tools/verify_testpypi.py 1.0.0 --production
+```
+
+## 历史记录 · TestPyPI 1.0.0rc2
+
+候选版本为 `1.0.0rc2`。本机的 `dist/pypi-1.0.0rc2` 只放本版发行物，校验清单保存在 [SHA256SUMS.txt](../results/1.0.0rc2/SHA256SUMS.txt)。[验证记录](../results/1.0.0rc2/README.md)区分本机通过的环境和未执行的平台。已发布至 [TestPyPI](https://test.pypi.org/project/mushroomnet/1.0.0rc2/)，rc2 仅用于测试。
 
 开源准备阶段补充的署名和英文示例只影响后续构建。此处校验清单对应已上传的 rc2 文件。禁止把本地重建的同版本文件混入原始发行目录。
 

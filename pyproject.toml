@@ -4,16 +4,16 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "mushroomnet"
-version = "1.0.0rc2"
+version = "1.0.0"
 authors = [{ name = "IamTian-Zi" }]
 maintainers = [{ name = "IamTian-Zi" }]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-description = "Sparse mushroom body encoding with binary, counting and decaying associative memory"
+description = "Compact online associative memory with a C++17 CPU core, NumPy API and optional PyTorch support"
 readme = "docs/PYPI.md"
 keywords = ["associative-memory", "continual-learning", "mushroom-body"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Programming Language :: C++",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: Implementation :: CPython",
@@ -27,7 +27,7 @@ Homepage = "https://iamtian-zi.github.io/MushroomNet/"
 Repository = "https://github.com/IamTian-Zi/MushroomNet.git"
 Documentation = "https://github.com/IamTian-Zi/MushroomNet/blob/main/docs/API.en.md"
 Issues = "https://github.com/IamTian-Zi/MushroomNet/issues"
-TestPyPI = "https://test.pypi.org/project/mushroomnet/"
+Benchmarks = "https://github.com/IamTian-Zi/MushroomNet/blob/main/results/1.0.0/README.md"
 
 [project.optional-dependencies]
 test = ["pytest>=7"]
