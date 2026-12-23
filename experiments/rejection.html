@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet · 陌生识别与拒绝预测</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:4vw 20px;background:#f4f5ef;color:#173836;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(26px,4vw,42px);margin:6px 0}h2{font-size:20px;margin:0 0 12px}
+small,p,footer{color:#506762}header small{letter-spacing:.13em;font-weight:bold}section{background:white;border:1px solid #d8e1db;border-radius:16px;padding:clamp(15px,3vw,30px);margin:20px 0}
+label,button,select{font:inherit;font-weight:600}button,select{border-radius:9px;padding:6px 14px;cursor:pointer;color:inherit;background:#ebf3f0;border:1px solid #bfd6ce}
+button:hover,select:hover{background:#cfe4dd}.row,.grid{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:22px;margin:24px 0}
+output{float:right}input{width:100%;accent-color:#006c5e;display:block;margin:12px 0}.bar{display:flex;overflow:hidden;border-radius:6px;background:#e7ece9;height:18px;margin:6px 0}
+.fill{background:#07836f}.loss{background:#ca592e}.stat{font-weight:700;font-size:30px;margin-right:8px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:10px;border-bottom:1px solid #e1e7e3}td:first-child,th:first-child{text-align:left}a{color:#006c5e}p{margin:10px 0}footer{font-size:14px}
+</style>
+<header><small>MUSHROOMNET　/　0.6.0　 ·　视觉归巢实验</small>
+<h1>什么时候应该拒绝预测？</h1>
+<p>模型在一张地图学习 192 帧。测试时，48 张新地图沿用原有地标的尺寸和半径，随机改变方位。每张地图从 12 个位置、两个方向和三种朝向偏移观察，使用三个独立投影种子。</p></header>
+<section>
+<h2>单帧判断</h2>
+<div class="row"><select id="rule" aria-label="学习规则"><option value="binary">二值记忆</option><option value="count">计数记忆</option><option value="decay">衰减记忆 · 0.95</option></select>
+<button id="reset">恢复默认阈值</button><button id="only">只用覆盖率阈值</button></div>
+<div class="grid">
+<label>最低熟悉度 <output id="fv"></output><input type="range" min="0" max="100" id="f"></label>
+<label>最低置信度 <output id="cv"></output><input type="range" min="0" max="100" id="c"></label>
+</div>
+<div id="cards" class="grid" aria-live="polite"></div>
+<p id="details"></p>
+<small>两项都达到阈值才接受，无证据或并列最高始终拒绝。熟悉度取各通道最大覆盖率，置信度结合获胜通道的覆盖率与领先幅度。滑块只对已保存的测试记录做探索，默认值由另一组地图和位姿选定。</small>
+</section>
+<section>
+<h2>固定策略对照</h2>
+<div class="scroll"><table><thead><tr><th>判断策略</th><th>陌生误接收 ↓</th><th>熟悉误拒 ↓</th><th>陌生拒绝 ↑</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>旧规则使用二值最高分 ≥ 0.5。四视角实验按同一地图、投影、切向和偏移，将相邻四个位置分为一组。至少两帧拒绝时拒绝整组。每组给出一个场景判断，不能直接用于单帧转向。</p>
+<small>表格固定使用校准结果，不随上方滑块变化。不同视角共享地标，所有熟悉视角来自同一张地图。测试结果仅适用于本模拟任务。</small>
+</section>
+<footer><a href="summary.json">汇总 JSON</a>　·　<a href="predictions.csv">逐帧 CSV</a>　·　<a href="adaptive/report.html">原始归巢对照</a></footer>
+<script>
+const {summary,bins}=__DATA__;
+const $=id=>document.getElementById(id), pct=x=>(100*x).toFixed(2)+'%';
+function stats(group){
+  let total=0,kept=0,correct=0;
+  for(const [f,c,hit,n] of bins[$('rule').value][group]){
+    total+=n;
+    if(f>=+$('f').value && c>=+$('c').value){kept+=n;correct+=hit*n}
+  }
+  return {total,kept,correct};
+}
+function card(title,n,total,color){
+  return '<div>'+title+'<div><span class="stat">'+pct(n/total)+'</span><small>'+n+' / '+total+
+    '</small></div><div class="bar"><div class="'+color+'" style="width:'+pct(n/total)+'"></div></div></div>';
+}
+function update(){
+  for(const id of ['f','c']) $(id+'v').textContent=($(id).value/100).toFixed(2);
+  const k=stats('known'), n=stats('novel'), s=stats('stress');
+  $('cards').innerHTML=card('陌生视角被拒绝',n.total-n.kept,n.total,'fill')+
+    card('陌生视角误接收',n.kept,n.total,'loss')+card('熟悉视角误拒',k.total-k.kept,k.total,'loss');
+  $('details').textContent='熟悉视角中接受了 '+k.kept+' 帧，方向正确 '+k.correct+' 帧。朝向偏移扩大到 ±30° 和 ±45° 时，接受 '+s.kept+' / '+s.total+' 帧，其中误判 '+(s.kept-s.correct)+' 帧。';
+}
+function preset(key){
+  const rule=summary.rules[$('rule').value], t=rule.test;
+  const p=key==='default'?rule.default:rule.policies[key];
+  $('f').value=Math.round(100*p.min_familiarity);$('c').value=Math.round(100*p.min_confidence);
+  const row=(title,n,k)=>'<tr><td>'+title+'</td><td>'+pct(1-n.reject_rate)+'</td><td>'+pct(k.reject_rate)+'</td><td>'+pct(n.reject_rate)+'</td></tr>';
+  const d=t.default, a=t.coverage_only;
+  $('rows').innerHTML=(t.legacy?row('旧规则',t.legacy.novel,t.legacy.known):'')+row('覆盖率阈值',a.novel,a.known)+
+    row('默认双阈值',d.novel,d.known)+row('四视角联合判断',d.novel.four_views,d.known.four_views);
+  update();
+}
+$('f').oninput=$('c').oninput=update;
+$('rule').onchange=$('reset').onclick=()=>preset('default');
+$('only').onclick=()=>preset('coverage_only');
+preset('default');
+</script></html>

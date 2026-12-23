@@ -1,0 +1,61 @@
+{
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "versions": [
+    "0.3.0",
+    "0.3.1"
+  ],
+  "seed": 123,
+  "frames": 192,
+  "warmup": 4,
+  "rounds": 30,
+  "results": {
+    "network": {
+      "old_median_ms": 42.2605,
+      "new_median_ms": 16.631149999999998,
+      "speedup": 2.5410449668243027,
+      "time_saved_percent": 60.64611161723123,
+      "old_iqr_ms": [
+        40.281975,
+        46.5749
+      ],
+      "new_iqr_ms": [
+        15.272124999999999,
+        18.675025
+      ],
+      "new_faster_pairs": 30
+    },
+    "camera_and_network": {
+      "old_median_ms": 105.64824999999999,
+      "new_median_ms": 73.1166,
+      "speedup": 1.4449283746782533,
+      "time_saved_percent": 30.792417290395235,
+      "old_iqr_ms": [
+        87.291775,
+        113.451575
+      ],
+      "new_iqr_ms": [
+        63.8295,
+        87.0036
+      ],
+      "new_faster_pairs": 29
+    },
+    "predict_only": {
+      "old_median_ms": 16.8572,
+      "new_median_ms": 16.34195,
+      "speedup": 1.0315292850608402,
+      "time_saved_percent": 3.0565574353985103,
+      "old_iqr_ms": [
+        14.453025,
+        17.3309
+      ],
+      "new_iqr_ms": [
+        14.7554,
+        17.091124999999998
+      ],
+      "new_faster_pairs": 19
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    123,
+    456,
+    789
+  ],
+  "modes": {
+    "fixed_50": {
+      "adaptive_k": false,
+      "top_k": 50
+    },
+    "adaptive": {
+      "adaptive_k": true,
+      "min_k": 25,
+      "top_k": 50
+    },
+    "fixed_32": {
+      "adaptive_k": false,
+      "top_k": 32
+    }
+  },
+  "trials_per_mode": 72,
+  "results": {
+    "fixed_50": {
+      "min_write": 50,
+      "max_write": 50,
+      "mean_write": 50.0,
+      "saturation": 0.22143333333333334,
+      "novel_map_score": 0.7735185185185185,
+      "novel_map_false": 1,
+      "arrivals": 71,
+      "mean_steps": 61.88888888888889,
+      "random_saturation_100": 0.6321333333333333,
+      "random_novel_100": 0.6457291666666666,
+      "rare_correct": 53
+    },
+    "adaptive": {
+      "min_write": 26,
+      "max_write": 50,
+      "mean_write": 31.99652777777778,
+      "saturation": 0.1687,
+      "novel_map_score": 0.7292732486008713,
+      "novel_map_false": 0.9814814814814815,
+      "arrivals": 72,
+      "mean_steps": 51.763888888888886,
+      "random_saturation_100": 0.5612,
+      "random_novel_100": 0.573733124978369,
+      "rare_correct": 66
+    },
+    "fixed_32": {
+      "min_write": 32,
+      "max_write": 32,
+      "mean_write": 32.0,
+      "saturation": 0.16753333333333334,
+      "novel_map_score": 0.7309027777777778,
+      "novel_map_false": 0.9907407407407407,
+      "arrivals": 71,
+      "mean_steps": 56.48611111111111,
+      "random_saturation_100": 0.47086666666666666,
+      "random_novel_100": 0.4833984375,
+      "rare_correct": 63
+    }
+  }
+}

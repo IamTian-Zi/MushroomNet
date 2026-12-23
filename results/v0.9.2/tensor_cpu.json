@@ -1,0 +1,149 @@
+{
+  "device": "cpu",
+  "rows": [
+    {
+      "rule": "binary",
+      "mode": "standard",
+      "same_training": true,
+      "max_abs": 0.0,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "binary",
+      "mode": "replay",
+      "same_training": true,
+      "max_abs": 0.0,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "binary",
+      "mode": "balanced",
+      "same_training": true,
+      "max_abs": 0.0,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "binary",
+      "mode": "hard",
+      "same_training": true,
+      "max_abs": 0.0,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "binary",
+      "mode": "novelty",
+      "same_training": true,
+      "max_abs": 0.0,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "binary",
+      "mode": "adaptive",
+      "same_training": true,
+      "max_abs": 0.0,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "count",
+      "mode": "standard",
+      "same_training": true,
+      "max_abs": 5.551115123125783e-17,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "count",
+      "mode": "replay",
+      "same_training": true,
+      "max_abs": 5.551115123125783e-17,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "count",
+      "mode": "balanced",
+      "same_training": true,
+      "max_abs": 5.551115123125783e-17,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "count",
+      "mode": "hard",
+      "same_training": true,
+      "max_abs": 5.551115123125783e-17,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "count",
+      "mode": "novelty",
+      "same_training": true,
+      "max_abs": 8.326672684688674e-17,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "count",
+      "mode": "adaptive",
+      "same_training": true,
+      "max_abs": 8.326672684688674e-17,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "decay",
+      "mode": "standard",
+      "same_training": true,
+      "max_abs": 1.6653345369377348e-16,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "decay",
+      "mode": "replay",
+      "same_training": true,
+      "max_abs": 1.6653345369377348e-16,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "decay",
+      "mode": "balanced",
+      "same_training": true,
+      "max_abs": 1.1102230246251565e-16,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "decay",
+      "mode": "hard",
+      "same_training": true,
+      "max_abs": 1.1102230246251565e-16,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "decay",
+      "mode": "novelty",
+      "same_training": true,
+      "max_abs": 1.6653345369377348e-16,
+      "label_changes": 0,
+      "scores_ok": true
+    },
+    {
+      "rule": "decay",
+      "mode": "adaptive",
+      "same_training": true,
+      "max_abs": 1.1102230246251565e-16,
+      "label_changes": 0,
+      "scores_ok": true
+    }
+  ]
+}

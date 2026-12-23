@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet · 逐帧学习与归巢对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5ee;color:#193f38;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:36px 24px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-1px}h2{font-size:19px}
+small,p{color:#546d65;font-size:13px}strong{font:700 12px monospace;color:#097964;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 14px}
+article{padding:24px;min-width:0;background:#fffef9;border:1px solid #d9e2d9;border-radius:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button,select{color:inherit;font:inherit;padding:6px 10px;border:1px solid #cbdad0;border-radius:8px;background:white;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}input{accent-color:#007864}
+.summary{display:flex;gap:22px}.summary b{display:block;font:700 26px monospace}
+.green{color:#007864}.amber{color:#a95513}
+#slider{width:100%;margin:18px 0 8px}#frame{font-weight:700}#label{margin:14px 0}
+.scores{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px 16px;align-items:center;margin:16px 0}
+.scores b{font-size:19px}.track{background:#e8eee8;border-radius:6px;overflow:hidden}
+i{display:block;height:8px;background:#007864}.amber i{background:#ca7228}
+#change{background:#eef5ee;border-radius:10px;padding:12px;margin-bottom:20px}
+svg{display:block;width:100%;height:auto}#map{background:#eff3ec;border-radius:12px;margin:14px 0}
+#timeline{margin:10px 0 2px;cursor:crosshair}.controls{margin-top:15px}
+@media(max-width:780px){main{padding:18px 12px}.grid{grid-template-columns:1fr}article{padding:18px}.summary{margin-top:8px}}
+</style>
+<main>
+  <header class="row">
+    <div><strong>MUSHROOMNET / 1.0.0rc2 · <span id="mode"></span></strong><h1>逐帧学习与归巢对照</h1>
+    <p>固定地图 · 192 帧绕巢学习 · 12 个起点 × 2 个切向朝向</p></div>
+    <div class="summary">
+      <div class="green">已学习到巢<b id="trained"></b></div>
+      <div class="amber">未学习到巢<b id="empty"></b></div>
+    </div>
+  </header>
+  <div class="grid">
+    <article>
+      <h2>01　这一帧改变了什么？</h2>
+      <input id="slider" type="range" min="1" value="1" aria-label="学习帧">
+      <div class="row"><button id="prev">上一帧</button><output id="frame"></output><button id="next">下一帧</button></div>
+      <div id="label"></div>
+      <div class="scores">
+        <small>熟悉度</small><small>写入前</small><small>写入后</small>
+        <b class="green">左</b><div id="lb"></div><div id="la"></div>
+        <b class="amber">右</b><div id="rb" class="amber"></div><div id="ra" class="amber"></div>
+      </div>
+      <div id="change"></div>
+      <b>写入前，目标侧有多熟悉？</b>
+      <svg id="timeline" viewBox="0 0 384 88" aria-label="各帧写入前的目标侧熟悉度"></svg>
+      <div class="row"><small>第 1 帧</small><small>第 97 帧 · 换到外圈</small><small>第 192 帧</small></div>
+      <p>每根柱表示当前标签对应的写入前分数。绿色为左，橙色为右。点选图中任意一帧查看变化。</p>
+    </article>
+    <article>
+      <h2>02　同一起点，两条路线</h2>
+      <div class="row controls">
+        <select id="start" aria-label="起点"></select>
+        <select id="direction" aria-label="初始朝向"><option value="1">顺时针切向</option><option value="-1">逆时针切向</option></select>
+        <label><input type="checkbox" id="full">全程</label>
+      </div>
+      <svg id="map" viewBox="0 0 440 300" aria-label="归巢轨迹与未学习对照"></svg>
+      <div class="row green"><b>━ 已学习</b><output id="result"></output></div>
+      <div class="row amber"><b>┄ 未学习</b><output id="baseline"></output></div>
+      <p id="hint"></p>
+    </article>
+  </div>
+  <p>两组使用相同连接表，归巢途中均不写入记忆。到巢距离 ≤ 0.43 判定成功，最多前进 220 步。结果仅适用于本地图、种子 123 和上述初始位姿。</p>
+</main>
+<script type="application/json" id="data">__EXPERIMENT_DATA__</script>
+<script>
+const el=id=>document.getElementById(id)
+const {frames,trials,landmarks,nestRadius,adaptiveK}=JSON.parse(el('data').textContent)
+el('mode').textContent=adaptiveK?'自适应 K':'固定 K'
+function total(trained){
+  const group=trials.filter(t=>t.trained===trained)
+  return group.filter(t=>t.arrived).length+' / '+group.length
+}
+el('trained').textContent=total(true)
+el('empty').textContent=total(false)
+
+const slider=el('slider')
+slider.max=frames.length
+const bars=frames.map((f,i)=>{
+  const height=80*(f.side?f.right_before:f.left_before)
+  return '<rect x="'+2*i+'" y="'+(84-height)+'" width="1.8" height="'+height+'" fill="'+(f.side?'#ca7228':'#007864')+'"/>'
+}).join('')
+function showFrame(){
+  const n=Number(slider.value), f=frames[n-1]
+  el('prev').disabled=n===1
+  el('next').disabled=n===frames.length
+  el('frame').textContent='第 '+n+' / '+frames.length+' 帧'
+  const side=f.side?'右':'左'
+  el('label').textContent='半径 '+f.radius+'　位置 '+f.position+' / 48　巢在'+side+'侧'
+  for(const [id,value] of Object.entries({lb:f.left_before,la:f.left_after,rb:f.right_before,ra:f.right_after})){
+    el(id).innerHTML='<b>'+value.toFixed(2)+'</b><div class="track"><i style="width:'+100*value+'%"></i></div>'
+  }
+  const hits=Math.round(f.k*(f.side?f.right_before:f.left_before))
+  el('change').textContent=side+'侧已命中 '+hits+' / '+f.k+' 个活跃 KC，本帧新增标记 '+(f.k-hits)+' 个。'
+  el('timeline').innerHTML=bars+'<path d="M192 0V88" stroke="#94a49a" stroke-dasharray="3 3"/>'+
+    '<path d="M'+(2*n-1)+' 0V88" stroke="#182f2a" stroke-width="2"/>'
+}
+slider.oninput=showFrame
+el('prev').onclick=()=>{slider.stepDown();showFrame()}
+el('next').onclick=()=>{slider.stepUp();showFrame()}
+el('timeline').onclick=e=>{
+  const box=el('timeline').getBoundingClientRect()
+  slider.value=1+Math.floor((e.clientX-box.left)/box.width*frames.length)
+  showFrame()
+}
+for(let i=1;i<=12;i++) el('start').add(new Option('起点 '+String(i).padStart(2,'0'),i))
+function showRoute(){
+  const pair=trials.filter(t=>t.start===Number(el('start').value)&&t.tangent===Number(el('direction').value))
+  const a=pair.find(t=>t.trained), b=pair.find(t=>!t.trained)
+  const full=el('full').checked
+  const points=[...a.path,...b.path]
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+  const x0=Math.min(-6,...xs),x1=Math.max(6,...xs),y0=Math.min(-6,...ys),y1=Math.max(6,...ys)
+  const scale=full?Math.min(416/(x1-x0),276/(y1-y0)):24
+  const cx=full?(x0+x1)/2:0,cy=full?(y0+y1)/2:0
+  const pos=([x,y])=>[220+(x-cx)*scale,150+(y-cy)*scale]
+  function dot(p,r,color){
+    const [x,y]=pos(p)
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
+  }
+  function line(t,color,dash){
+    return '<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+
+      '" points="'+t.path.map(pos).join(' ')+'"/>'+dot(t.path.at(-1),3,color)
+  }
+  el('map').innerHTML=landmarks.map(p=>dot(p,p[2]*scale/2,'#98aea0')).join('')+
+    dot([0,0],nestRadius*scale,'#f2c74e')+line(b,'#ca7228','6 4')+line(a,'#007864','none')+dot(a.path[0],4,'#173b37')
+  const describe=t=>t.steps+' 步 · '+(t.arrived?'到巢':'未到巢')+' · 距巢 '+t.final_distance.toFixed(2)
+  el('result').textContent=describe(a)
+  el('baseline').textContent=describe(b)
+  el('hint').textContent='黑点为起点，黄色为巢区，灰绿圆为地标。'+(full?'显示完整轨迹。':'勾选「全程」查看画面外的轨迹。')
+}
+for(const id of ['start','direction','full']) el(id).onchange=showRoute
+showFrame()
+showRoute()
+</script>
+</html>

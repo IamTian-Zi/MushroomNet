@@ -1,0 +1,154 @@
+{
+  "version": "1.0.0rc1",
+  "clean_installations": [
+    {
+      "python": "3.10.21",
+      "numpy": "1.23.0",
+      "os": "Windows",
+      "arch": "AMD64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "wheel",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1,
+      "first_attempt": "smoke passed, pytest collection failed at NumPy OpenBLAS DLL (WinError 1114)",
+      "standalone_numpy_import_test": "intermittent WinError 1114 under pytest without MushroomNet",
+      "retest": "new venv, pytest -s passed repeatedly, default pytest passed twice but failed again with redirected output"
+    },
+    {
+      "python": "3.10.21",
+      "numpy": "2.2.6",
+      "os": "Windows",
+      "arch": "AMD64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "wheel",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1
+    },
+    {
+      "python": "3.11.16",
+      "numpy": "2.4.6",
+      "os": "Windows",
+      "arch": "AMD64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "wheel",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1
+    },
+    {
+      "python": "3.12.14",
+      "numpy": "2.5.5",
+      "os": "Windows",
+      "arch": "AMD64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "wheel",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1
+    },
+    {
+      "python": "3.13.15",
+      "numpy": "2.5.5",
+      "os": "Windows",
+      "arch": "AMD64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "wheel",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1
+    },
+    {
+      "python": "3.14.8",
+      "numpy": "2.5.5",
+      "os": "Windows",
+      "arch": "AMD64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "wheel",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1
+    },
+    {
+      "python": "3.14.8",
+      "numpy": "2.5.5",
+      "os": "Windows",
+      "arch": "AMD64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "sdist",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1
+    },
+    {
+      "python": "3.12.14",
+      "numpy": "2.5.5",
+      "os": "Linux",
+      "arch": "x86_64",
+      "version": "1.0.0rc1",
+      "torch_installed": false,
+      "smoke": "passed",
+      "install": "sdist",
+      "pip_check": "passed",
+      "passed": 131,
+      "skipped": 1
+    }
+  ],
+  "development": {
+    "system": "Windows x64",
+    "python": "3.14.8",
+    "torch": "2.16.0+cpu",
+    "passed": 303,
+    "skipped_cuda": 49,
+    "ctest_passed": 1
+  },
+  "twine_check_strict": "passed",
+  "published": false,
+  "distributions": [
+    {
+      "name": "mushroomnet-1.0.0rc1-cp310-cp310-win_amd64.whl",
+      "bytes": 300741,
+      "sha256": "8a5f2a45a08877c91d9d39e5da440e295c55a9cab221194dd35d59f104e71168"
+    },
+    {
+      "name": "mushroomnet-1.0.0rc1-cp311-cp311-win_amd64.whl",
+      "bytes": 301318,
+      "sha256": "6a8e71c7515e5686edac5f1f2f12d2f6781d5776679a9c51e50de201adcf0cf5"
+    },
+    {
+      "name": "mushroomnet-1.0.0rc1-cp312-cp312-win_amd64.whl",
+      "bytes": 304642,
+      "sha256": "c4ab08b7bba772f7a26d4c9fcb47bc273a11d267eee3c02739b6d1a0514e14c6"
+    },
+    {
+      "name": "mushroomnet-1.0.0rc1-cp313-cp313-win_amd64.whl",
+      "bytes": 304729,
+      "sha256": "6891eb430026bb91288b3e9de05ccc243133f44f5b8ba00d3d84a04c3995b06c"
+    },
+    {
+      "name": "mushroomnet-1.0.0rc1-cp314-cp314-win_amd64.whl",
+      "bytes": 314228,
+      "sha256": "4257a39aa293f61c32dbe1784d726845e163b5ede1e7db39bf034b7dc47fa623"
+    },
+    {
+      "name": "mushroomnet-1.0.0rc1.tar.gz",
+      "bytes": 55231,
+      "sha256": "28db36e93d7d754b94a2f780b1c0fc5e2d5dd87c8cf55a5998d816ac14d2e964"
+    }
+  ]
+}

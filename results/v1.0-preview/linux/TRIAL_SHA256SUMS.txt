@@ -1,0 +1,2 @@
+4dd31ae55ddced7080e89b8274bc6caf67e7168f757ed146800e08e069f953d6  MushroomNet-1.0.0rc1-linux-x86_64.zip
+0cb1ba036e13ab53563578f6370efaa711b068a8338e94b6e0cc0e8b0048e26d  MushroomNet_1_0_0rc1_Colab.ipynb

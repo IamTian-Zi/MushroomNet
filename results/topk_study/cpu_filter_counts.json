@@ -1,0 +1,27 @@
+{
+  "image": {
+    "uniform": 0,
+    "full_sort": 0,
+    "small_sort": 2048
+  },
+  "signed": {
+    "uniform": 0,
+    "full_sort": 0,
+    "small_sort": 2048
+  },
+  "binary": {
+    "uniform": 0,
+    "full_sort": 330,
+    "small_sort": 1718
+  },
+  "sparse": {
+    "uniform": 0,
+    "full_sort": 619,
+    "small_sort": 1429
+  },
+  "zero": {
+    "uniform": 2048,
+    "full_sort": 0,
+    "small_sort": 0
+  }
+}

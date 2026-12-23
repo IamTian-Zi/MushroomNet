@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MushroomNet · 训练策略对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#172d34;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:34px 18px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(25px,4vw,34px)}h2{font-size:19px}
+small,.sub,footer{color:#50656b;font-size:13px}.tag{color:#086965;letter-spacing:2px;font-weight:700}
+section{margin:18px 0;border-radius:14px;padding:20px;background:white;border:1px solid #dbe4e2}
+nav,.heading{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+nav{justify-content:flex-start;margin-top:20px}select{padding:8px 14px;border:1px solid #afc6c2;background:white;border-radius:7px;color:#123f40;font:inherit}
+.scroll{overflow:auto}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{padding:10px 8px;border-bottom:1px solid #e4ecea;text-align:right}th{font-size:13px;color:#50656b}
+td:first-child,th:first-child{text-align:left}tr.active{background:#e6f6f1}td strong{color:#006e62}
+svg{width:100%;min-width:550px;display:block}svg text{font-size:13px;fill:#50656b}
+#summary{border-left:4px solid #13867a;padding-left:12px;margin:12px 0}.teal{color:#007266}.orange{color:#ab501c}
+a{color:#006e62}footer{margin:18px 2px}
+</style>
+<main>
+<div class="tag">MUSHROOMNET　/　v0.9.1</div>
+<h1>哪些样本值得再学一次？</h1>
+<p>先按原顺序学习一遍，再用相同的额外写入次数比较五种回放策略和顺序重读。每个组合使用相同的五组随机种子。</p>
+<nav>
+<label>任务　<select id="task"><option value="digits">手写数字</option><option value="digits_shift">先学 0–4，再学 5–9</option><option value="wine">葡萄酒分类</option></select></label>
+<label>记忆　<select id="rule"><option value="count">计数</option><option value="binary">二值</option><option value="decay">衰减 0.95</option></select></label>
+<label>跟踪策略　<select id="mode"><option value="adaptive">自适应</option><option value="balanced">类别均衡</option><option value="replay">随机回放</option><option value="hard">难例优先</option><option value="novelty">陌生优先</option></select></label>
+</nav>
+<section>
+<div class="heading"><h2>最终测试表现</h2><span class="sub" id="budget"></span></div>
+<p id="summary" aria-live="polite"></p>
+<div class="scroll"><table id="metrics"></table></div>
+<p class="sub" id="meaning"></p>
+<p class="sub">准确率按最高分统计，± 为五次准确率的样本标准差。并列取最小编号，严格准确率将并列判错。胜出次数按同一随机种子下严格高于顺序重读的准确率计。用时取 CPU 训练中位数，扣除测试推理和快照时间。</p>
+</section>
+<section>
+<div class="heading"><h2>写入次数与测试准确率</h2><span><b class="teal" id="chosen"></b>　<span class="orange">┄ 顺序重读</span></span></div>
+<div class="scroll"><svg viewBox="0 0 920 280" id="plot" role="img" aria-label="不同写入次数的测试准确率"></svg></div>
+<p class="sub">横轴按检查点等距展示，标签为累计写入次数。虚线竖标处为首遍结束。曲线只展示所有种子共有的检查点，重合表示平均值相同。</p>
+<p id="detail"></p>
+</section>
+<footer>每组仅训练一轮，回放池上限 2,048 条，不做数据增强。训练集决定回放，测试集只用于评估。五次划分有重叠，结果不代表其他数据集。<br>
+<a href="runs.csv">逐次结果</a>　<a href="curves.csv">检查点数据</a>　<a href="summary.json">完整汇总</a></footer>
+</main>
+<script>
+const data=__RESULTS__;
+const el=id=>document.getElementById(id);
+const labels={standard:'标准单遍',sequential:'顺序重读',replay:'随机回放',balanced:'类别均衡',hard:'难例优先',novelty:'陌生优先',adaptive:'自适应'};
+const tips={replay:'随机抽取样本，以随机顺序回放。',balanced:'每轮随机排列类别，依次从各类取一条，类内用完后重新抽取。',hard:'首遍结束后，优先选择正确类别相对竞争类别分数较低的样本。',novelty:'按照每条样本首次写入前的陌生度选择。',adaptive:'综合难度、陌生度、冲突和类别稀缺度，约 10% 名额随机探索。'};
+const pct=x=>(100*x).toFixed(2)+'%';
+const delta=x=>(x>0?'+':'')+(100*x).toFixed(2);
+function render(){
+ const task=el('task').value,rule=el('rule').value,mode=el('mode').value,shift=task==='digits_shift';
+ const rows=data.results[task][rule],a=rows[mode],b=rows.sequential,s=rows.standard;
+ el('budget').textContent='首遍 '+s.writes+' 次　额外 '+(b.writes-s.writes)+' 次　回放特征 '+(a.buffer_bytes/1024).toFixed(1)+' KiB';
+ el('summary').textContent=labels[mode]+'准确率 '+pct(a.accuracy)+'，比标准单遍变化 '+delta(a.accuracy-s.accuracy)+' 个百分点，比顺序重读变化 '+delta(a.accuracy-b.accuracy)+' 个百分点。';
+ const header=['训练方式','准确率 ± 标准差','严格准确率','并列率',...(shift?['旧类','新类']:[]),'保留率','胜出次数','用时 ms'];
+ el('metrics').innerHTML='<thead><tr>'+header.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+data.methods.map(k=>{
+  const r=rows[k],values=[labels[k],'<strong>'+pct(r.accuracy)+'</strong> ± '+pct(r.accuracy_sd),pct(r.strict),pct(r.tie),...(shift?[pct(r.old_accuracy),pct(r.new_accuracy)]:[]),pct(r.retention),['standard','sequential'].includes(k)?'—':r.wins_vs_sequential+'/5',r.train_ms.toFixed(1)];
+  return '<tr class="'+(mode===k?'active':'')+'">'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+ }).join('')+'</tbody>';
+ el('meaning').textContent=shift?'旧类为 0–4，新类为 5–9。保留率统计学完旧类时答对的旧类样本中，最终仍答对的比例。顺序重读只重读旧类。':'保留率统计首遍答对的测试样本中，最终仍答对的比例。';
+ el('chosen').textContent='━ '+labels[mode];
+ el('detail').textContent=tips[mode]+(['hard','novelty','adaptive'].includes(mode)?'选定后按首次出现顺序写入。':'');
+ const all=[...a.curve,...b.curve].map(p=>p[1]),lo=Math.max(0,Math.floor(Math.min(...all)*10-0.2)/10),hi=Math.min(1,Math.ceil(Math.max(...all)*10+0.2)/10);
+ const x=i=>72+i*116,y=v=>234-204*(v-lo)/(hi-lo);
+ let svg='';
+ for(let i=0;i<=4;i++){
+  const v=lo+i*(hi-lo)/4;
+  svg+='<path d="M62 '+y(v)+'H900" stroke="#dce6e5"/><text x="54" y="'+(y(v)+4)+'" text-anchor="end">'+(100*v).toFixed(1)+'%</text>';
+ }
+ svg+='<path d="M'+x(s.curve.length-1)+' 20V239" stroke="#647980" stroke-dasharray="3 4"/>';
+ a.curve.forEach(([step],i)=>svg+='<text x="'+x(i)+'" y="258" text-anchor="middle">'+step+'</text>');
+ for(const [r,color,dash] of [[a,'#00796b',''],[b,'#c96424','7 6']]){
+  svg+='<polyline points="'+r.curve.map(([,v],i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'"/>';
+  r.curve.forEach(([step,v],i)=>svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(dash?3:5)+'" fill="'+color+'"><title>'+step+' 次　'+pct(v)+'</title></circle>');
+ }
+ el('plot').innerHTML=svg;
+}
+for(const id of ['task','rule','mode']) el(id).addEventListener('change',render);
+render();
+</script>
+</html>

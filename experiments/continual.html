@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet · 持续学习与选择性遗忘</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:36px 18px;background:#f6f6f0;color:#182f35;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header small{font-size:13px;letter-spacing:.14em;color:#176355;font-weight:bold}
+h1{font-size:clamp(26px,4vw,44px);margin:8px 0}h2{margin:0 0 10px;font-size:21px}h3{margin:0;font-size:16px}
+p,footer{color:#4f6567;margin:10px 0}a{color:#116453}
+section{background:white;border:1px solid #d8dfdc;border-radius:16px;margin:18px 0;padding:clamp(15px,2.8vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+select{font:inherit;color:inherit;padding:7px 13px;border:1px solid #b8c9c2;background:#fff;border-radius:8px;cursor:pointer}
+.twins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:22px;margin:20px 0}
+svg{display:block;width:100%;height:auto}svg text{font:13px system-ui;fill:#51696a}
+input{flex:1;min-width:120px;accent-color:#08745f}output{font-weight:bold;min-width:8em}
+.legend{font-size:14px}.legend span:before{content:'';display:inline-block;width:18px;height:4px;background:currentColor;margin:0 5px 4px 0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;margin:8px 0}
+td,th{border-bottom:1px solid #e5ebe7;padding:9px 10px}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#536865}
+.note{background:#edf5ef;padding:13px 16px;border-radius:9px;margin-top:15px}
+small,footer{font-size:14px}.caption{font-size:14px;color:#526463}
+</style>
+<header><small>MUSHROOMNET　 /　0.7.0　 ·　视觉归巢</small>
+<h1>学会新地图后，还记得旧路吗？</h1>
+<p>先在原地图 A 学习 192 帧，再在新地图 B 学习 192 帧，最后回到 A 重学 192 帧。C 始终陌生。每种策略使用相同的 6 对 B、C 地图和 3 个投影种子。模型只在写入时得到分组信息。</p>
+<div class="row"><label for="rule">学习规则</label><select id="rule"><option value="binary">二值记忆</option><option value="count">计数记忆</option><option value="decay">衰减记忆 · 0.95</option></select>
+<div class="row legend"><span style="color:#596a80">从零学 B</span><span style="color:#b44a24">连续写入</span><span style="color:#08735f">巩固 A</span></div></div></header>
+<section>
+<h2>学习与保留</h2>
+<div class="twins"><div><h3>B 有效正确率 ↑</h3><div id="b"></div></div>
+<div><h3>A 旧视角保留率 ↑</h3><div id="a"></div></div></div>
+<div class="row"><label for="step">观察时点</label><input id="step" type="range" min="0" max="9" value="6" step="1"><output id="moment"></output></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>A 保留率 ↑</th><th>B 有效正确 ↑</th><th>B 方向正确 ↑</th><th>C 误接收 ↓</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="caption">横轴为切换到 B 后的累计写入帧数，虚线后回到 A。有效正确率按全部视角计算，拒绝不给分。方向正确率直接比较原始分数，并列不给分。保留率只跟踪最初已接受且方向正确的 A 视角。从零对照只在 B 阶段运行。</p>
+<div class="note" id="speed"></div>
+</section>
+<section><h2>定向删除 B 的影响</h2>
+<p>在学完 B 时单独分出一条实验路径，删除 B，保留 A 与已过去的时间。对照删除前后两张地图的有效正确率。</p>
+<div class="scroll"><table><thead><tr><th>策略</th><th>A 删除前</th><th>A 删除后</th><th>B 学习前</th><th>B 删除前</th><th>B 删除后</th></tr></thead><tbody id="forget"></tbody></table></div>
+<h3>独立随机向量对照</h3>
+<p class="caption">每个种子为 A 和 B 各生成 32 条独立向量，按原输入查询记忆。下表为 3 个种子合计的正确且被接受条数，每组 96 条。</p>
+<div class="scroll"><table><thead><tr><th>策略</th><th>A 删除前</th><th>A 删除后</th><th>B 学习前</th><th>B 删除前</th><th>B 删除后</th></tr></thead><tbody id="vectors"></tbody></table></div>
+<p class="note">删除 B 的突触贡献后，视觉模型仍可利用 A 的共同特征判断部分 B 视角。未巩固的衰减记忆会保留经过时间折扣的 A 权重，删除 B 不会使 A 恢复到过去的强度。</p>
+</section>
+<footer>各地图每个时点测试 72 个视角，A 只有一张原图，跨配对重复。沿用 v0.6 阈值，未在新地图上重新校准。<br>
+<a href="runs.csv">逐配对数据</a>　·　<a href="vectors.csv">向量对照</a>　·　<a href="summary.json">汇总 JSON</a></footer>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), pct=x=>x==null?'—':(100*x).toFixed(2)+'%';
+const names={cold:'从零学 B',online:'连续写入',protected:'巩固 A'};
+const colors={cold:'#596a80',online:'#b44a24',protected:'#08735f'};
+const stages=[...data.b_steps.map(v=>'B_'+v),...data.return_steps.map(v=>'return_'+v)];
+const times=[...data.b_steps,...data.return_steps.map(v=>v+192)];
+function plot(r,field,i){
+  const x=t=>45+t*370/384, y=v=>200-177*v;
+  let s='<svg viewBox="0 0 440 240" role="img" aria-label="'+(field==='A_retention'?'旧视角保留率':'B 有效正确率')+'">';
+  for(const v of [0,.25,.5,.75,1]){
+    s+='<path stroke="#e2e9e7" d="M45 '+y(v)+'h370"/><text x="38" y="'+(y(v)+5)+'" text-anchor="end">'+v*100+'%</text>';
+  }
+  for(const t of [0,96,192,288,384])s+='<text x="'+x(t)+'" y="222" text-anchor="middle">'+t+'</text>';
+  s+='<path stroke="#78938b" stroke-dasharray="4 4" d="M230 20V200"/><path stroke="#253f3f" d="M'+x(times[i])+' 20V200"/>';
+  for(const key in names){
+    const points=[];
+    stages.forEach((tag,j)=>{
+      const v=r[key][tag]?.[field];
+      if(v==null)return;
+      points.push([x(times[j]),y(v)].join(','));
+      s+='<circle cx="'+x(times[j])+'" cy="'+y(v)+'" r="'+(j===i?5:2.8)+'" fill="'+colors[key]+'"/>';
+    });
+    if(points.length)s+='<polyline fill="none" stroke="'+colors[key]+'" stroke-width="2.5" points="'+points.join(' ')+'"/>';
+  }
+  return s+'</svg>';
+}
+const row=(key,values,fmt)=>'<tr><td>'+names[key]+'</td>'+values.map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>';
+function update(){
+  const rule=$('rule').value,r=data.rules[rule],i=+$('step').value,tag=stages[i];
+  $('moment').textContent=(i<7?'B 已学 ':'回到 A 重学 ')+tag.split('_')[1]+' 帧';
+  $('b').innerHTML=plot(r,'B_correct',i);$('a').innerHTML=plot(r,'A_retention',i);
+  let metrics='',forget='',vectors='';
+  for(const key in names){
+    const m=r[key][tag];
+    if(m)metrics+=row(key,[m.A_retention,m.B_correct,m.B_direction,m.C_false_accept],pct);
+    if(key==='cold')continue;
+    const d=r[key].forget_B_0, b=r[key].B_192, v=data.vector_control[rule][key];
+    forget+=row(key,[b.A_correct,d.A_correct,r[key].B_0.B_correct,b.B_correct,d.B_correct],pct);
+    vectors+=row(key,[v.A_B.A_correct,v.forget_B.A_correct,v.A_only.B_correct,v.A_B.B_correct,v.forget_B.B_correct],z=>Math.round(z*data.vectors_per_group*data.seeds.length));
+  }
+  $('metrics').innerHTML=metrics;$('forget').innerHTML=forget;$('vectors').innerHTML=vectors;
+  const a=data.adaptation[rule];
+  $('speed').textContent='B 学习阶段的平均有效正确率为 '+Object.keys(names).map(k=>names[k]+' '+pct(a[k])).join('，')+'。按相邻测量时点间的写入帧数加权，包含从 A 迁移的初始能力。';
+}
+$('rule').onchange=$('step').oninput=update;update();
+</script></html>

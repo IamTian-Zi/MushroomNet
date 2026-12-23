@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet · 批量推理实测</title>
+<style>
+body{max-width:1040px;margin:auto;padding:35px 18px;color:#163833;background:#f4f5ef;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{color:#176456;letter-spacing:.12em;font-size:14px;font-weight:700}h1{margin:8px 0;font-size:clamp(26px,4vw,42px)}h2{font-size:20px;margin:0 0 12px}
+p,footer{color:#48605f}section{background:white;border:1px solid #d9e2dc;padding:clamp(15px,3vw,28px);border-radius:16px;margin:20px 0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+th,td{padding:10px;border-bottom:1px solid #e4eae6}td:first-child,th:first-child{text-align:left}th{color:#526962;font-size:14px}
+.bar{display:inline-block;vertical-align:middle;margin-right:10px;width:clamp(90px,14vw,190px);background:#ecf1ee;border-radius:4px;text-align:left;overflow:hidden}
+.bar i{display:block;height:12px;background:#16806b}tr:first-child i{background:#8d9a99}tr:last-child{font-weight:700}
+select{font:inherit;color:inherit;background:#f5faf7;border:1px solid #a9c5ba;border-radius:7px;padding:5px 14px;margin-left:8px}
+small,footer{font-size:14px}a{color:#116454}.note{background:#edf5ef;border-radius:9px;padding:12px 16px;margin:14px 0}
+</style>
+<header>MUSHROOMNET　/　0.8.0　 ·　CPU 性能</header>
+<h1>一次预测多少帧合适？</h1>
+<p id="meta"></p>
+<section>
+<h2>5,000 个 KC，默认自适应 K</h2>
+<label>每批帧数<select id="batch" aria-label="每批帧数"></select></label>
+<div class="scroll"><table><thead><tr><th>执行方式</th><th>吞吐量（帧/秒）↑</th><th>整批耗时（ms）↓</th><th>峰值（MiB）</th><th>相对 v0.7</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note" id="best" aria-live="polite"></div>
+<small>逐帧组包含 Python 循环和结果堆叠。批量组包含输入转换、原生线程启动和回收。SIMD 每次处理四帧，尾部或不足四帧时使用标量。线程数为请求上限。自动模式每满 32 帧分配一个工作线程，至少一个，上限为可用硬件并发数和数据块数。</small>
+</section>
+<section>
+<h2>100 万个 KC，单帧内存对照</h2>
+<div class="scroll"><table><thead><tr><th>执行方式</th><th>推理前峰值（MiB）</th><th>进程峰值（MiB）</th><th>耗时（ms）</th></tr></thead><tbody id="memory"></tbody></table></div>
+<p>两组都用空记忆，避免训练先抬高内存峰值。v0.7 为所有 KC 保存分数和编号，v0.8 在扫描中只保留前 50 个候选。峰值覆盖解释器、模型、输入和推理临时数据。</p>
+</section>
+<footer>每种配置在独立进程测量内存。计时使用两个版本各自的常驻进程，每轮打乱顺序逐项测试。测量值会受系统负载和 CPU 频率影响。<br>
+<a href="timings.csv">逐轮计时</a>　·　<a href="batch.csv">配置对照</a>　·　<a href="summary.json">运行环境与汇总</a></footer>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), mib=b=>(b/1048576).toFixed(2);
+const modes={v07:'v0.7 逐帧',single:'v0.8 逐帧',scalar:'批量标量 · 1 线程',simd1:'SIMD · 1 线程',simd2:'SIMD · 2 线程',simd4:'SIMD · 4 线程',simd8:'SIMD · 8 线程',auto:'自动模式'};
+const small=data.results.filter(r=>r.kc===5000);
+$('meta').textContent=data.cpu+'　·　'+data.logical_cpus+' 个逻辑处理器　·　'+(data.avx2?'AVX2 可用':'标量回退')+'。每组预热 '+data.warmup+' 轮，取 '+data.rounds+' 轮耗时中位数。';
+$('batch').innerHTML=[...new Set(small.map(r=>r.batch))].map(n=>'<option>'+n+'</option>').join('');
+$('batch').value='256';
+function render(){
+  const rows=small.filter(r=>r.batch===+$('batch').value);
+  const best=rows.reduce((a,b)=>a.fps>b.fps?a:b);
+  $('rows').innerHTML=rows.map(r=>'<tr><td>'+modes[r.mode]+'</td><td><span class="bar"><i style="width:'+100*r.fps/best.fps+'%"></i></span>'+Math.round(r.fps).toLocaleString('zh-CN')+'</td><td>'+(r.median_us/1000).toFixed(3)+'</td><td>'+mib(r.peak_bytes)+'</td><td>'+r.speedup.toFixed(2)+'×</td></tr>').join('');
+  $('best').textContent='该批量下，实测最快的是 '+modes[best.mode]+'，平均每帧 '+(best.median_us/best.batch).toFixed(2)+' 微秒。';
+}
+$('memory').innerHTML=data.results.filter(r=>r.kc===1000000).map(r=>'<tr><td>'+modes[r.mode]+'</td><td>'+mib(r.pre_inference_peak_bytes)+'</td><td>'+mib(r.peak_bytes)+'</td><td>'+(r.median_us/1000).toFixed(3)+'</td></tr>').join('');
+$('batch').onchange=render;render();
+</script></html>

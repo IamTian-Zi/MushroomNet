@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet 0.5 · 记忆容量与串扰</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153e36;background:#f3f5ef;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:30px 20px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,36px)}h2{font-size:18px}strong{color:#007764;font:700 12px monospace;letter-spacing:2px}
+p,small{font-size:13px;color:#4d695f}p{margin-top:10px}
+header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+select{font:inherit;color:inherit;border-radius:8px;border:1px solid #bccdc3;padding:7px;background:#fff}
+article{padding:20px;border:1px solid #d9e4d8;border-radius:16px;background:#fffefa;margin-top:16px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{padding:9px 7px;text-align:right;border-bottom:1px solid #e2e9e1}th:first-child,td:first-child{text-align:left}
+th{font-weight:600}tr.on{background:#e7f3ea}
+svg{display:block;width:100%;font:12px system-ui}#legend{display:flex;flex-wrap:wrap;gap:16px;font-weight:650;margin-top:16px}
+.stat{color:#006b57;font-size:20px;font-weight:650}
+@media(max-width:850px){main{padding:16px 10px}.grid{grid-template-columns:1fr;gap:0}article{padding:14px}}
+</style>
+<main>
+<header><div><strong>MUSHROOMNET / 0.5</strong><h1>扩容和稀疏化能减少串扰吗？</h1>
+<small id="info"></small></div>
+<label>对照方式 <select id="group"><option value="fixed">固定 K = 50</option><option value="one">固定比例 1%</option><option value="low">固定比例 0.2%</option><option value="5000">固定 N = 5,000</option><option value="100000">固定 N = 100,000</option><option value="1000000">固定 N = 1,000,000</option></select></label></header>
+<div id="legend"></div>
+<div class="grid">
+<article>
+<div class="row"><h2>01　陌生输入被记住了多少？</h2>
+<select id="metric" aria-label="容量指标"><option value="novel_score">平均误命中</option><option value="false_rate">熟悉度 ≥ 0.5 的占比</option><option value="saturation">实测饱和率</option><option value="theoretical">独立均匀理论值</option></select></div>
+<svg id="curve" viewBox="0 0 480 244" aria-label="写入次数与容量指标"></svg>
+<small>横轴为单通道写入次数，对数刻度。每个检查点查询同一批 64 个独立高斯向量。相同比例的曲线可能重合。</small>
+</article>
+<article>
+<h2>02　高频输入怎样影响低频输入？</h2>
+<p>对初始视图和旋转 10° 的视图，分别强制写入相反标签，次数比为 4∶1。条形长度表示低频视图读出中的错误证据占比。</p>
+<svg id="pairs" viewBox="0 0 480 168" aria-label="不同配置下的错误证据占比"></svg>
+<small>灰线为 50% 的方向翻转边界。上方实验使用人为冲突标签。下表的少数侧准确率使用真实切向标签，两侧轮流增加写入次数。</small>
+</article>
+</div>
+<article>
+<div class="row"><h2>03　方向判断和归巢</h2><select id="condition" aria-label="视觉扰动"><option value="clean">原图</option><option value="displaced">起点外移 0.2</option><option value="rotated">初始朝向 +10°</option><option value="noise">特征噪声 σ=0.1</option><option value="landmark">移除一个地标</option></select></div>
+<div class="scroll"><table id="visual"></table></div>
+<p>重叠率比较扰动前后的活跃编号。方向准确率按每个种子 24 个起始视图计算，平局算错。原图归巢每种子 24 次，扰动组和配对原图每种子 4 次。路径长度包含超时。少数侧准确率来自计数版原图的 4∶1 实验，其余列使用二值记忆。</p>
+</article>
+<article>
+<h2>04　八组配置的成本与误命中</h2>
+<div class="scroll"><table id="cost"></table></div>
+<p>新地图误报指三个随机地标布局上任一侧熟悉度达到 0.5 的比例。延迟仅含单帧 predict，吞吐量按总预测耗时换算。常驻数据为投影和二值权重，峰值为独立 Python 测试进程的最大工作集，含解释器、NumPy 和临时数组。</p>
+</article>
+<p>三组投影共用输入、地图、噪声与初始位姿。样本存在相关性，结果不能直接外推到其他地图或真实相机。详见同目录的 settings.csv、runs.csv 和 raw 文件夹。</p>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id)
+const {settings,config,capacity,transfer}=JSON.parse(el('data').textContent)
+const pct=x=>(100*x).toFixed(x>0&&x<.0001?3:2)+'%',colors=['#087962','#b85918','#5952ac']
+const same=(a,b)=>a.n===b.n&&a.k===b.k
+const label=r=>r.n.toLocaleString('en-US')+' / '+r.k.toLocaleString('en-US')
+const txt=(x,y,t,fill='#536a60',anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="'+anchor+'">'+t+'</text>'
+const line=(d,color='#dce4db',w=1)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'
+function table(id,head,rows){
+  const tr=(cells,tag,on=false)=>'<tr class="'+(on?'on':'')+'">'+cells.map(c=>'<'+tag+'>'+c+'</'+tag+'>').join('')+'</tr>'
+  el(id).innerHTML=tr(head,'th')+rows.map(([cells,on])=>tr(cells,'td',on)).join('')
+}
+function draw(){
+  const g=el('group').value,key=el('metric').value,cond=el('condition').value
+  const selected=settings.filter(r=>g==='fixed'?r.k===config.fixed_k:g==='one'?r.fraction===.01:g==='low'?r.fraction===.002:r.n===Number(g))
+  el('legend').innerHTML=selected.map((r,i)=>'<span style="color:'+colors[i]+'">━ '+label(r)+'　'+pct(r.fraction)+'</span>').join('')
+  let chart='',bars=line('M337 6V162','#8f9b95',1.5)
+  for(let i=0;i<=4;i++)chart+=line('M46 '+(212-i*48)+'H460')+txt(40,216-i*48,i*25+'%',undefined,'end')
+  for(let i=0;i<=3;i++)chart+=txt(46+i*138,234,10**i)
+  selected.forEach((r,i)=>{
+    const points=capacity.filter(c=>same(c,r)).map(c=>[46+138*Math.log10(c.writes),212-192*c[key]])
+    chart+=line('M'+points.map(p=>p.join(' ')).join('L'),colors[i],3)
+    for(const [x,y] of points)chart+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+colors[i]+'"/>'
+    const y=i*54+9,w=r.pair_wrong_share*400
+    bars+=txt(128,y+16,label(r),colors[i],'end')+'<rect x="137" y="'+y+'" width="'+w+'" height="21" rx="3" fill="'+colors[i]+'"/>'+txt(144+w,y+16,pct(r.pair_wrong_share),colors[i],'start')
+  })
+  el('curve').innerHTML=chart
+  el('pairs').innerHTML=bars
+  table('visual',['KC / K','重叠率','方向准确率','到巢','配对原图到巢','平均路径','原图少数侧准确率'],selected.map(r=>{
+    const t=transfer.find(t=>same(t,r)&&t.condition===cond)
+    return [[label(r),pct(t.overlap),pct(t.accuracy),t.arrivals+'/'+t.trials,t.reference_arrivals+'/'+t.trials,t.path_length.toFixed(2),pct(r.count_rare)]]
+  }))
+  table('cost',['KC / K','激活率','新地图误报','中位 ms','P95 ms','帧/秒','常驻 MiB','峰值 MiB'],settings.map(r=>[
+    [label(r),r.fraction<.0001?(100*r.fraction).toFixed(3)+'%':pct(r.fraction),pct(r.novel_map_false),r.median_ms.toFixed(3),r.p95_ms.toFixed(3),r.predictions_per_s.toFixed(0),(r.storage_bytes/1048576).toFixed(2),(r.peak_rss_bytes/1048576).toFixed(1)],selected.includes(r)]))
+}
+el('info').textContent='每行编号为 KC 总数 / 活跃数 K　·　投影种子 '+config.seeds.join('、')
+for(const id of ['metric','condition','group'])el(id).onchange=draw
+draw()
+</script>
+</html>

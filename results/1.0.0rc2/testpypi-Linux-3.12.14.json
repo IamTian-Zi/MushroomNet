@@ -1,0 +1,17 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "os": "Linux",
+  "arch": "x86_64",
+  "version": "1.0.0rc2",
+  "torch_installed": false,
+  "smoke": "passed",
+  "rows_checked": 48,
+  "distance_differences": 1,
+  "max_distance_delta": 3.885780586188048e-16,
+  "method": "Windows pip download from TestPyPI, WSL offline install",
+  "sha256": "841772029858b1b7b2694effadfa52eb9c1fbfab0296102f8e949e70362b8701",
+  "pip_check": "passed",
+  "homing": "24/24 trained, 0/24 untrained",
+  "testpypi": "https://test.pypi.org/project/mushroomnet/1.0.0rc2/"
+}

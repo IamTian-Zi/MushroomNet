@@ -1,0 +1,14 @@
+{
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "os": "Windows",
+  "arch": "AMD64",
+  "version": "1.0.0rc2",
+  "torch_installed": false,
+  "smoke": "passed",
+  "testpypi": "https://test.pypi.org/pypi/mushroomnet/1.0.0rc2/json",
+  "wheel_url": "https://test-files.pythonhosted.org/packages/b6/73/fa74903ef23bfba32565202e41815c410bc6b109e08da59e5f6d00a3f6f3/mushroomnet-1.0.0rc2-cp314-cp314-win_amd64.whl",
+  "verified_files": 11,
+  "sha256": "f7af3614f520ea0aa96ab7ab36303c6b931271e3be2dc30eb07f67b06f6fc3de",
+  "pip_check": "passed"
+}

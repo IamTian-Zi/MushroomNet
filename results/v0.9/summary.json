@@ -1,0 +1,159 @@
+{
+  "version": "0.9.0",
+  "torch": "2.16.0+cpu",
+  "sklearn": "1.10.0",
+  "numpy": "2.5.5",
+  "device": "cpu",
+  "seeds": [
+    123,
+    456,
+    789
+  ],
+  "batches": [
+    1,
+    3,
+    4,
+    17,
+    64,
+    256,
+    360
+  ],
+  "batch_cases": 336,
+  "batch_rows": 120960,
+  "max_abs_error": 0.0,
+  "checkpoint_cases": 24,
+  "results": {
+    "digits": {
+      "1nn": {
+        "accuracy": 0.9898148148148148,
+        "strict_accuracy": 0.9898148148148148,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9833333333333333,
+        "max_accuracy": 1.0
+      },
+      "logistic": {
+        "accuracy": 0.9759259259259259,
+        "strict_accuracy": 0.9759259259259259,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9666666666666667,
+        "max_accuracy": 0.9805555555555555
+      },
+      "binary": {
+        "accuracy": 0.9212962962962963,
+        "strict_accuracy": 0.8472222222222222,
+        "tie_rate": 0.10740740740740741,
+        "coverage": 0.017592592592592594,
+        "effective_accuracy": 0.017592592592592594,
+        "min_accuracy": 0.9138888888888889,
+        "max_accuracy": 0.9277777777777778
+      },
+      "count": {
+        "accuracy": 0.8787037037037037,
+        "strict_accuracy": 0.8787037037037037,
+        "tie_rate": 0.0,
+        "coverage": 0.16018518518518518,
+        "effective_accuracy": 0.16018518518518518,
+        "min_accuracy": 0.8583333333333333,
+        "max_accuracy": 0.9055555555555556
+      },
+      "decay95": {
+        "accuracy": 0.5824074074074075,
+        "strict_accuracy": 0.5824074074074075,
+        "tie_rate": 0.0,
+        "coverage": 0.11944444444444445,
+        "effective_accuracy": 0.11388888888888889,
+        "min_accuracy": 0.3861111111111111,
+        "max_accuracy": 0.6833333333333333
+      },
+      "decay999": {
+        "accuracy": 0.8611111111111112,
+        "strict_accuracy": 0.8611111111111112,
+        "tie_rate": 0.0,
+        "coverage": 0.4898148148148148,
+        "effective_accuracy": 0.47962962962962963,
+        "min_accuracy": 0.8388888888888889,
+        "max_accuracy": 0.9
+      },
+      "torch_mlp": {
+        "accuracy": 0.9824074074074074,
+        "strict_accuracy": 0.9824074074074074,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9722222222222222,
+        "max_accuracy": 0.9888888888888889
+      },
+      "torch_count": {
+        "accuracy": 0.9333333333333333,
+        "strict_accuracy": 0.9333333333333333,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9277777777777778,
+        "max_accuracy": 0.9444444444444444
+      }
+    },
+    "wine": {
+      "1nn": {
+        "accuracy": 0.9537037037037037,
+        "strict_accuracy": 0.9537037037037037,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9166666666666666,
+        "max_accuracy": 0.9722222222222222
+      },
+      "logistic": {
+        "accuracy": 0.9907407407407407,
+        "strict_accuracy": 0.9907407407407407,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9722222222222222,
+        "max_accuracy": 1.0
+      },
+      "binary": {
+        "accuracy": 0.9351851851851851,
+        "strict_accuracy": 0.9351851851851851,
+        "tie_rate": 0.009259259259259259,
+        "coverage": 0.6759259259259259,
+        "effective_accuracy": 0.6759259259259259,
+        "min_accuracy": 0.9166666666666666,
+        "max_accuracy": 0.9722222222222222
+      },
+      "count": {
+        "accuracy": 0.9351851851851851,
+        "strict_accuracy": 0.9351851851851851,
+        "tie_rate": 0.0,
+        "coverage": 0.6388888888888888,
+        "effective_accuracy": 0.6388888888888888,
+        "min_accuracy": 0.8888888888888888,
+        "max_accuracy": 0.9722222222222222
+      },
+      "decay95": {
+        "accuracy": 0.9537037037037037,
+        "strict_accuracy": 0.9537037037037037,
+        "tie_rate": 0.0,
+        "coverage": 0.5,
+        "effective_accuracy": 0.5,
+        "min_accuracy": 0.9166666666666666,
+        "max_accuracy": 0.9722222222222222
+      },
+      "decay999": {
+        "accuracy": 0.9351851851851851,
+        "strict_accuracy": 0.9351851851851851,
+        "tie_rate": 0.0,
+        "coverage": 0.7685185185185185,
+        "effective_accuracy": 0.7685185185185185,
+        "min_accuracy": 0.8888888888888888,
+        "max_accuracy": 0.9722222222222222
+      },
+      "torch_mlp": {
+        "accuracy": 0.9907407407407407,
+        "strict_accuracy": 0.9907407407407407,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9722222222222222,
+        "max_accuracy": 1.0
+      },
+      "torch_count": {
+        "accuracy": 0.9722222222222222,
+        "strict_accuracy": 0.9722222222222222,
+        "tie_rate": 0.0,
+        "min_accuracy": 0.9444444444444444,
+        "max_accuracy": 1.0
+      }
+    }
+  }
+}

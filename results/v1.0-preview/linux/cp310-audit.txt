@@ -1,0 +1,20 @@
+INFO:auditwheel.wheel_abi:setting libc to glibc
+
+mushroomnet-1.0.0rc1-cp310-cp310-linux_x86_64.whl is consistent with
+the following platform tag: "manylinux_2_31_x86_64".
+
+The wheel references external versioned symbols in these
+system-provided shared libraries: libgcc_s.so.1 with versions
+{'GCC_3.0'}, libpthread.so.0 with versions {'GLIBC_2.2.5'}, libm.so.6
+with versions {'GLIBC_2.2.5', 'GLIBC_2.29'}, libc.so.6 with versions
+{'GLIBC_2.4', 'GLIBC_2.3.4', 'GLIBC_2.2.5', 'GLIBC_2.14'},
+libstdc++.so.6 with versions {'CXXABI_1.3.5', 'GLIBCXX_3.4.14',
+'CXXABI_1.3.3', 'GLIBCXX_3.4.21', 'CXXABI_1.3.9', 'GLIBCXX_3.4.22',
+'CXXABI_1.3.11', 'GLIBCXX_3.4.18', 'CXXABI_1.3', 'GLIBCXX_3.4.20',
+'GLIBCXX_3.4.11', 'CXXABI_1.3.2', 'GLIBCXX_3.4', 'GLIBCXX_3.4.17',
+'GLIBCXX_3.4.15'}
+
+This constrains the platform tag to "manylinux_2_31_x86_64". In order
+to achieve a more compatible tag, you would need to recompile a new
+wheel from source on a system with earlier versions of these
+libraries, such as a recent manylinux image.

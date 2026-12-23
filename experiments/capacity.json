@@ -1,0 +1,21 @@
+{
+  "sizes": [5000, 100000, 1000000],
+  "ratios": [0.01, 0.002],
+  "fixed_k": 50,
+  "seeds": [123, 456, 789],
+  "features_seed": 20261222,
+  "map_seed": 7241,
+  "noise_seed": 3817,
+  "checkpoints": [1, 10, 25, 50, 70, 100, 200, 350, 500, 700, 1000],
+  "novel_vectors": 64,
+  "novel_maps": 3,
+  "false_threshold": 0.5,
+  "count_ratio": 4,
+  "displacement": 0.2,
+  "rotation_degrees": 10,
+  "noise_std": 0.1,
+  "removed_landmark_index": 2,
+  "perturbed_starts": [[1, 1], [4, -1], [7, 1], [10, -1]],
+  "timing_warmup": 8,
+  "timing_repeats": 48
+}

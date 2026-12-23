@@ -1,0 +1,43 @@
+MushroomNet 1.0.0rc2 ｜ Linux 与 Google Colab 体验指南
+
+适用范围
+
+标准 64 位 CPython 3.10～3.14，Linux x86_64，glibc 2.31 或更新版本。
+包含 5 个预编译 wheel，安装时自动选择。使用 pip 20.3 或更新版本。
+CPU 版需要 NumPy，缺少时 pip 会下载。无需在本机安装 C++ 编译器。
+不适用于 ARM、Alpine musl、32 位或自由线程 Python。
+
+一、Linux 本地体验
+
+在 ZIP 所在目录打开终端，不用解压。建议使用新虚拟环境。
+
+python3 -m venv .venv-mn
+source .venv-mn/bin/activate
+python -m pip install ./MushroomNet-1.0.0rc2-linux-x86_64.zip
+python -m pip check
+python -c "import mushroomnet as mn; print(mn.__version__)"
+python -m mushroomnet.visual_homing --output ./mn-demo
+
+浏览器打开 mn-demo/report.html 可以查看归巢过程。重复运行请更改输出目录以保留旧结果。
+需要短示例时解压 ZIP，在 README.txt 所在目录运行 python examples/quickstart.py。
+预期打印 [0, 1, 0, 1]，这是训练集回忆检查。也可阅读 docs/API.md 了解如何换成自己的数据。
+
+二、Google Colab
+
+最简方式是上传配套的 MushroomNet_1_0_0rc2_Colab.ipynb，使用新的 CPU 运行时，
+点击“全部运行”。该笔记本已内嵌同一份 ZIP，无需额外上传或挂载 Google 云端硬盘。
+
+也可在自己的 Colab 笔记本左侧“文件”面板上传本 ZIP 到 /content，再执行以下两行。
+
+%pip install /content/MushroomNet-1.0.0rc2-linux-x86_64.zip
+import mushroomnet as mn
+
+新建运行时后要重新安装。切换已导入的其他版本需重启 Python 会话。
+本包的 PyTorch 适配器按需导入。GPU 加速还需要 CUDA 版 PyTorch 及匹配的 GPU 运行时。
+
+三、排查与反馈
+
+检查环境可运行 python -V、uname -m、ldd --version 和 python -m pip --version。
+若安装成功但导入失败，确认终端与编辑器选择同一个 Python 解释器。反馈时附上系统版本、
+Python 和 NumPy 版本、运行命令与报错信息，请移除个人路径和私有数据。
+需要卸载时在同一环境执行 python -m pip uninstall mushroomnet。

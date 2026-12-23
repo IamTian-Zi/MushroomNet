@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet · 通用分类与批量验证</title>
+<style>
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:34px 18px;background:#f5f6f1;color:#173734;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{letter-spacing:.13em;font-size:14px;color:#176354;font-weight:700}h1{font-size:clamp(25px,4vw,42px);margin:8px 0}h2{font-size:21px;margin:0 0 12px}
+section{padding:clamp(14px,3vw,26px);background:white;border:1px solid #d9e2db;border-radius:16px;margin:18px 0}
+p,footer,small{color:#496664}small,footer{font-size:14px}a{color:#106455}button,select{font:inherit;color:inherit;padding:6px 12px;border:1px solid #a9c5ba;border-radius:8px;background:#f2f9f6;cursor:pointer}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}input{accent-color:#11705f;flex:1;min-width:120px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{border-bottom:1px solid #e4eae6;padding:8px}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#526962}
+.bar{display:inline-block;margin-right:8px;vertical-align:middle;background:#ecf1ee;width:clamp(80px,14vw,180px)}
+.bar i{display:block;height:11px;background:#13745f}.mistake{color:#ae481e;font-weight:bold}
+.pair{display:grid;grid-template-columns:minmax(170px,1fr) 2.6fr;gap:22px;margin-top:16px;align-items:center}
+canvas{width:min(100%,216px);image-rendering:pixelated;border-radius:9px;display:block;margin:0 auto 10px}
+.note{padding:12px 16px;background:#edf5ef;border-radius:10px}#label{text-align:center}
+@media(max-width:690px){.pair{grid-template-columns:1fr}}
+</style>
+<header>MUSHROOMNET　/　0.9.0　·　CPU</header>
+<h1>记忆网络能分清手写数字吗？</h1>
+<p>比较两项分类任务，核对模型续学、PyTorch 张量和逐张推理结果。每种方法使用相同的三次分层随机划分。表中显示测试集准确率均值。</p>
+<section><div class="row"><h2>分类对照</h2><select id="task" aria-label="数据集"><option value="digits">手写数字 · 10 类</option><option value="wine">葡萄酒 · 3 类</option></select></div>
+<div class="scroll"><table><thead><tr><th>方法</th><th>最高分准确率</th><th>最高分唯一且正确</th><th>并列率</th><th>默认策略接受率</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p id="note" class="note"></p>
+<small>最高分并列时取编号最小的类别。严格指标把并列记为未答对。拒绝策略沿用视觉归巢的阈值，未为这两项任务重新校准。横线表示未运行该策略。PyTorch 特征由训练集标签监督学习。</small></section>
+<section><h2>逐张核对手写数字</h2>
+<div class="row"><label for="sample">测试图像</label><input id="sample" type="range" min="0" value="0"><output id="pos"></output><button id="next">下一个二值误判</button></div>
+<div class="pair"><div><canvas id="digit" width="8" height="8" aria-label="8 × 8 手写数字"></canvas><div id="label"></div></div>
+<div class="scroll"><table><thead><tr><th>方法</th><th>最高分类别</th><th>按默认阈值判断</th></tr></thead><tbody id="answers"></tbody></table></div></div>
+<small>这里展示种子 123 的留出图像，放大显示原始 8 × 8 像素。红色表示最高分预测与真实标签不同。此处没有使用其他两次划分的预测。</small>
+</section>
+<section><h2>保存与批量验证</h2><p id="parity"></p>
+<p>依次写入与按 64 条分块写入的每一步预测一致。固定记忆批量推理时，所有输入读取相同的记忆。逐张学习时，后续输入能看到已写入的标签。</p></section>
+<footer><a href="runs.csv">各次划分</a>　·　<a href="predictions.csv">逐条预测</a>　·　<a href="checkpoints.csv">模型文件与续学</a>　·　<a href="batch.csv">批量对照</a>　·　<a href="summary.json">汇总</a></footer>
+<script>
+const {summary,examples}=__DATA__;
+const names={binary:'二值',count:'计数',decay95:'衰减 0.95',decay999:'衰减 0.999',torch_count:'PyTorch 特征 + 计数',torch_mlp:'PyTorch 多层感知机','1nn':'1 近邻',logistic:'逻辑回归'};
+const $=id=>document.getElementById(id),pct=v=>v==null?'—':(v*100).toFixed(2)+'%';
+function methods(){
+ const task=$('task').value, data=summary.results[task];
+ $('methods').innerHTML=Object.keys(names).map(k=>{
+  const v=data[k];
+  return '<tr><td>'+names[k]+'</td><td><span class="bar"><i style="width:'+pct(v.accuracy)+'"></i></span>'+pct(v.accuracy)+'</td><td>'+pct(v.strict_accuracy)+'</td><td>'+pct(v.tie_rate)+'</td><td>'+pct(v.coverage)+'</td></tr>';
+ }).join('');
+ $('note').textContent=(task==='digits'?'每次训练 1,437 张、测试 360 张，像素除以 16。':'每次训练 142 条、测试 36 条，标准化参数只用训练集拟合。')+'二值记忆按最高分判断的准确率为 '+pct(data.binary.accuracy)+'，默认阈值下接受并答对的比例为 '+pct(data.binary.effective_accuracy)+'。';
+}
+function show(){
+ const i=+$('sample').value,ex=examples[i],ctx=$('digit').getContext('2d');
+ ex.pixels.forEach((row,y)=>row.forEach((v,x)=>{const c=Math.round(v*255/16);ctx.fillStyle='rgb('+c+','+c+','+c+')';ctx.fillRect(x,y,1,1)}));
+ $('label').textContent='原始编号 '+ex.index+'　真实标签 '+ex.target;
+ $('pos').textContent=(i+1)+' / '+examples.length;
+ $('answers').innerHTML=Object.keys(names).map(k=>{
+   const [y,tie,label]=ex.methods[k];
+   return '<tr><td>'+names[k]+'</td><td class="'+(y===ex.target?'':'mistake')+'">'+y+(tie?'（并列）':'')+'</td><td>'+(label==null?'—':label<0?'拒绝':label)+'</td></tr>';
+ }).join('');
+}
+$('next').onclick=()=>{
+ for(let n=1;n<=examples.length;n++){
+  const j=(+$('sample').value+n)%examples.length,ex=examples[j];
+  if(ex.methods.binary[0]!==ex.target){$('sample').value=j;show();break}
+ }
+};
+$('parity').textContent=summary.checkpoint_cases+' 组模型完成保存、重载、继续写入及 PyTorch state_dict 对照。'+summary.batch_cases+' 组图像批量对照共重复核对 '+summary.batch_rows.toLocaleString('zh-CN')+' 行输出，最大绝对误差为 '+summary.max_abs_error+'。';
+$('sample').max=examples.length-1;$('sample').oninput=show;$('task').onchange=methods;methods();show();
+</script></html>

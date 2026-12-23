@@ -1,0 +1,1818 @@
+{
+  "version": "0.6.0",
+  "splits": {
+    "validation": {
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "map_seed": 61001,
+      "maps": 24,
+      "phase": 0.5
+    },
+    "test": {
+      "seeds": [
+        123,
+        456,
+        789
+      ],
+      "map_seed": 62001,
+      "maps": 48,
+      "phase": 0
+    }
+  },
+  "offsets": [
+    -10,
+    0,
+    10
+  ],
+  "max_validation_false_reject": 0.05,
+  "rules": {
+    "binary": {
+      "default": {
+        "min_familiarity": 0.69,
+        "min_confidence": 0.33
+      },
+      "policies": {
+        "coverage_only": {
+          "min_familiarity": 0.7,
+          "min_confidence": 0.0
+        },
+        "joint": {
+          "min_familiarity": 0.69,
+          "min_confidence": 0.33
+        }
+      },
+      "validation": {
+        "novelty_auc": 0.8205875628715135,
+        "legacy": {
+          "known": {
+            "n": 216,
+            "accepted": 216,
+            "rejected": 0,
+            "accept_rate": 1.0,
+            "reject_rate": 0.0,
+            "reasons": {
+              "accepted": 216
+            },
+            "correct": 216,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 5014,
+            "rejected": 170,
+            "accept_rate": 0.9672067901234568,
+            "reject_rate": 0.03279320987654321,
+            "reasons": {
+              "accepted": 5014,
+              "novel": 170
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 14,
+              "reject_rate": 0.010802469135802469
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 72,
+            "rejected": 0,
+            "accept_rate": 1.0,
+            "reject_rate": 0.0,
+            "reasons": {
+              "accepted": 72
+            },
+            "correct": 72,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "default": {
+          "known": {
+            "n": 216,
+            "accepted": 206,
+            "rejected": 10,
+            "accept_rate": 0.9537037037037037,
+            "reject_rate": 0.046296296296296294,
+            "reasons": {
+              "accepted": 206,
+              "novel": 6,
+              "low_confidence": 4
+            },
+            "correct": 206,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2216,
+            "rejected": 2968,
+            "accept_rate": 0.42746913580246915,
+            "reject_rate": 0.5725308641975309,
+            "reasons": {
+              "accepted": 2216,
+              "novel": 2036,
+              "low_confidence": 863,
+              "tie": 69
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 985,
+              "reject_rate": 0.7600308641975309
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "low_confidence": 1,
+              "novel": 1
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "coverage_only": {
+          "known": {
+            "n": 216,
+            "accepted": 209,
+            "rejected": 7,
+            "accept_rate": 0.9675925925925926,
+            "reject_rate": 0.032407407407407406,
+            "reasons": {
+              "accepted": 209,
+              "novel": 7
+            },
+            "correct": 209,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2879,
+            "rejected": 2305,
+            "accept_rate": 0.5553626543209876,
+            "reject_rate": 0.44463734567901236,
+            "reasons": {
+              "accepted": 2879,
+              "novel": 2236,
+              "tie": 69
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 758,
+              "reject_rate": 0.5848765432098766
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 71,
+            "rejected": 1,
+            "accept_rate": 0.9861111111111112,
+            "reject_rate": 0.013888888888888888,
+            "reasons": {
+              "accepted": 71,
+              "novel": 1
+            },
+            "correct": 71,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "joint": {
+          "known": {
+            "n": 216,
+            "accepted": 206,
+            "rejected": 10,
+            "accept_rate": 0.9537037037037037,
+            "reject_rate": 0.046296296296296294,
+            "reasons": {
+              "accepted": 206,
+              "novel": 6,
+              "low_confidence": 4
+            },
+            "correct": 206,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2216,
+            "rejected": 2968,
+            "accept_rate": 0.42746913580246915,
+            "reject_rate": 0.5725308641975309,
+            "reasons": {
+              "accepted": 2216,
+              "novel": 2036,
+              "low_confidence": 863,
+              "tie": 69
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 985,
+              "reject_rate": 0.7600308641975309
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "low_confidence": 1,
+              "novel": 1
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "test": {
+        "novelty_auc": 0.7739201996170553,
+        "legacy": {
+          "known": {
+            "n": 216,
+            "accepted": 216,
+            "rejected": 0,
+            "accept_rate": 1.0,
+            "reject_rate": 0.0,
+            "reasons": {
+              "accepted": 216
+            },
+            "correct": 216,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 10049,
+            "rejected": 319,
+            "accept_rate": 0.9692322530864198,
+            "reject_rate": 0.030767746913580248,
+            "reasons": {
+              "accepted": 10049,
+              "novel": 319
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 24,
+              "reject_rate": 0.009259259259259259
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 212,
+            "rejected": 4,
+            "accept_rate": 0.9814814814814815,
+            "reject_rate": 0.018518518518518517,
+            "reasons": {
+              "accepted": 212,
+              "novel": 4
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 286,
+            "rejected": 2,
+            "accept_rate": 0.9930555555555556,
+            "reject_rate": 0.006944444444444444,
+            "reasons": {
+              "accepted": 286,
+              "novel": 2
+            },
+            "correct": 282,
+            "wrong": 4,
+            "accuracy": 0.986013986013986,
+            "four_views": {
+              "n": 72,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 72,
+            "rejected": 0,
+            "accept_rate": 1.0,
+            "reject_rate": 0.0,
+            "reasons": {
+              "accepted": 72
+            },
+            "correct": 72,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "default": {
+          "known": {
+            "n": 216,
+            "accepted": 200,
+            "rejected": 16,
+            "accept_rate": 0.9259259259259259,
+            "reject_rate": 0.07407407407407407,
+            "reasons": {
+              "accepted": 200,
+              "low_confidence": 9,
+              "novel": 7
+            },
+            "correct": 200,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 2,
+              "reject_rate": 0.037037037037037035
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 4990,
+            "rejected": 5378,
+            "accept_rate": 0.48128858024691357,
+            "reject_rate": 0.5187114197530864,
+            "reasons": {
+              "low_confidence": 1432,
+              "novel": 3800,
+              "accepted": 4990,
+              "tie": 146
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1805,
+              "reject_rate": 0.6963734567901234
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 108,
+            "rejected": 108,
+            "accept_rate": 0.5,
+            "reject_rate": 0.5,
+            "reasons": {
+              "accepted": 108,
+              "novel": 79,
+              "low_confidence": 29
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 36,
+              "reject_rate": 0.6666666666666666
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 190,
+            "rejected": 98,
+            "accept_rate": 0.6597222222222222,
+            "reject_rate": 0.3402777777777778,
+            "reasons": {
+              "accepted": 190,
+              "novel": 66,
+              "low_confidence": 30,
+              "tie": 2
+            },
+            "correct": 190,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 29,
+              "reject_rate": 0.4027777777777778
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 66,
+            "rejected": 6,
+            "accept_rate": 0.9166666666666666,
+            "reject_rate": 0.08333333333333333,
+            "reasons": {
+              "accepted": 66,
+              "low_confidence": 4,
+              "novel": 2
+            },
+            "correct": 66,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "coverage_only": {
+          "known": {
+            "n": 216,
+            "accepted": 208,
+            "rejected": 8,
+            "accept_rate": 0.9629629629629629,
+            "reject_rate": 0.037037037037037035,
+            "reasons": {
+              "accepted": 208,
+              "novel": 8
+            },
+            "correct": 208,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 6098,
+            "rejected": 4270,
+            "accept_rate": 0.5881558641975309,
+            "reject_rate": 0.41184413580246915,
+            "reasons": {
+              "accepted": 6098,
+              "novel": 4124,
+              "tie": 146
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1396,
+              "reject_rate": 0.5385802469135802
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 131,
+            "rejected": 85,
+            "accept_rate": 0.6064814814814815,
+            "reject_rate": 0.39351851851851855,
+            "reasons": {
+              "accepted": 131,
+              "novel": 85
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 29,
+              "reject_rate": 0.5370370370370371
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 210,
+            "rejected": 78,
+            "accept_rate": 0.7291666666666666,
+            "reject_rate": 0.2708333333333333,
+            "reasons": {
+              "accepted": 210,
+              "novel": 76,
+              "tie": 2
+            },
+            "correct": 210,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 22,
+              "reject_rate": 0.3055555555555556
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "novel": 2
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "joint": {
+          "known": {
+            "n": 216,
+            "accepted": 200,
+            "rejected": 16,
+            "accept_rate": 0.9259259259259259,
+            "reject_rate": 0.07407407407407407,
+            "reasons": {
+              "accepted": 200,
+              "low_confidence": 9,
+              "novel": 7
+            },
+            "correct": 200,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 2,
+              "reject_rate": 0.037037037037037035
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 4990,
+            "rejected": 5378,
+            "accept_rate": 0.48128858024691357,
+            "reject_rate": 0.5187114197530864,
+            "reasons": {
+              "low_confidence": 1432,
+              "novel": 3800,
+              "accepted": 4990,
+              "tie": 146
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1805,
+              "reject_rate": 0.6963734567901234
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 108,
+            "rejected": 108,
+            "accept_rate": 0.5,
+            "reject_rate": 0.5,
+            "reasons": {
+              "accepted": 108,
+              "novel": 79,
+              "low_confidence": 29
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 36,
+              "reject_rate": 0.6666666666666666
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 190,
+            "rejected": 98,
+            "accept_rate": 0.6597222222222222,
+            "reject_rate": 0.3402777777777778,
+            "reasons": {
+              "accepted": 190,
+              "novel": 66,
+              "low_confidence": 30,
+              "tie": 2
+            },
+            "correct": 190,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 29,
+              "reject_rate": 0.4027777777777778
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 66,
+            "rejected": 6,
+            "accept_rate": 0.9166666666666666,
+            "reject_rate": 0.08333333333333333,
+            "reasons": {
+              "accepted": 66,
+              "low_confidence": 4,
+              "novel": 2
+            },
+            "correct": 66,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    "count": {
+      "default": {
+        "min_familiarity": 0.7,
+        "min_confidence": 0.55
+      },
+      "policies": {
+        "coverage_only": {
+          "min_familiarity": 0.7,
+          "min_confidence": 0.0
+        },
+        "joint": {
+          "min_familiarity": 0.7,
+          "min_confidence": 0.55
+        },
+        "binary_thresholds": {
+          "min_familiarity": 0.69,
+          "min_confidence": 0.33
+        }
+      },
+      "validation": {
+        "novelty_auc": 0.8205875628715135,
+        "default": {
+          "known": {
+            "n": 216,
+            "accepted": 206,
+            "rejected": 10,
+            "accept_rate": 0.9537037037037037,
+            "reject_rate": 0.046296296296296294,
+            "reasons": {
+              "accepted": 206,
+              "novel": 7,
+              "low_confidence": 3
+            },
+            "correct": 206,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 1,
+              "reject_rate": 0.018518518518518517
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 1945,
+            "rejected": 3239,
+            "accept_rate": 0.3751929012345679,
+            "reject_rate": 0.6248070987654321,
+            "reasons": {
+              "accepted": 1945,
+              "novel": 2296,
+              "low_confidence": 940,
+              "tie": 3
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 1058,
+              "reject_rate": 0.816358024691358
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 69,
+            "rejected": 3,
+            "accept_rate": 0.9583333333333334,
+            "reject_rate": 0.041666666666666664,
+            "reasons": {
+              "accepted": 69,
+              "low_confidence": 2,
+              "novel": 1
+            },
+            "correct": 69,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "coverage_only": {
+          "known": {
+            "n": 216,
+            "accepted": 209,
+            "rejected": 7,
+            "accept_rate": 0.9675925925925926,
+            "reject_rate": 0.032407407407407406,
+            "reasons": {
+              "accepted": 209,
+              "novel": 7
+            },
+            "correct": 209,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2885,
+            "rejected": 2299,
+            "accept_rate": 0.5565200617283951,
+            "reject_rate": 0.4434799382716049,
+            "reasons": {
+              "accepted": 2885,
+              "novel": 2296,
+              "tie": 3
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 756,
+              "reject_rate": 0.5833333333333334
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 71,
+            "rejected": 1,
+            "accept_rate": 0.9861111111111112,
+            "reject_rate": 0.013888888888888888,
+            "reasons": {
+              "accepted": 71,
+              "novel": 1
+            },
+            "correct": 71,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "joint": {
+          "known": {
+            "n": 216,
+            "accepted": 206,
+            "rejected": 10,
+            "accept_rate": 0.9537037037037037,
+            "reject_rate": 0.046296296296296294,
+            "reasons": {
+              "accepted": 206,
+              "novel": 7,
+              "low_confidence": 3
+            },
+            "correct": 206,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 1,
+              "reject_rate": 0.018518518518518517
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 1945,
+            "rejected": 3239,
+            "accept_rate": 0.3751929012345679,
+            "reject_rate": 0.6248070987654321,
+            "reasons": {
+              "accepted": 1945,
+              "novel": 2296,
+              "low_confidence": 940,
+              "tie": 3
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 1058,
+              "reject_rate": 0.816358024691358
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 69,
+            "rejected": 3,
+            "accept_rate": 0.9583333333333334,
+            "reject_rate": 0.041666666666666664,
+            "reasons": {
+              "accepted": 69,
+              "low_confidence": 2,
+              "novel": 1
+            },
+            "correct": 69,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "binary_thresholds": {
+          "known": {
+            "n": 216,
+            "accepted": 210,
+            "rejected": 6,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 210,
+              "novel": 6
+            },
+            "correct": 210,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2739,
+            "rejected": 2445,
+            "accept_rate": 0.5283564814814815,
+            "reject_rate": 0.47164351851851855,
+            "reasons": {
+              "accepted": 2739,
+              "novel": 2093,
+              "low_confidence": 349,
+              "tie": 3
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 814,
+              "reject_rate": 0.6280864197530864
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 71,
+            "rejected": 1,
+            "accept_rate": 0.9861111111111112,
+            "reject_rate": 0.013888888888888888,
+            "reasons": {
+              "accepted": 71,
+              "novel": 1
+            },
+            "correct": 71,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "test": {
+        "novelty_auc": 0.7739201996170553,
+        "default": {
+          "known": {
+            "n": 216,
+            "accepted": 196,
+            "rejected": 20,
+            "accept_rate": 0.9074074074074074,
+            "reject_rate": 0.09259259259259259,
+            "reasons": {
+              "accepted": 196,
+              "novel": 8,
+              "low_confidence": 12
+            },
+            "correct": 196,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 4363,
+            "rejected": 6005,
+            "accept_rate": 0.42081404320987653,
+            "reject_rate": 0.5791859567901234,
+            "reasons": {
+              "low_confidence": 1738,
+              "novel": 4253,
+              "accepted": 4363,
+              "tie": 14
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 2020,
+              "reject_rate": 0.779320987654321
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 91,
+            "rejected": 125,
+            "accept_rate": 0.4212962962962963,
+            "reject_rate": 0.5787037037037037,
+            "reasons": {
+              "accepted": 91,
+              "novel": 85,
+              "low_confidence": 39,
+              "tie": 1
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 48,
+              "reject_rate": 0.8888888888888888
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 157,
+            "rejected": 131,
+            "accept_rate": 0.5451388888888888,
+            "reject_rate": 0.4548611111111111,
+            "reasons": {
+              "accepted": 157,
+              "novel": 78,
+              "low_confidence": 53
+            },
+            "correct": 157,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 41,
+              "reject_rate": 0.5694444444444444
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 67,
+            "rejected": 5,
+            "accept_rate": 0.9305555555555556,
+            "reject_rate": 0.06944444444444445,
+            "reasons": {
+              "accepted": 67,
+              "low_confidence": 3,
+              "novel": 2
+            },
+            "correct": 67,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "coverage_only": {
+          "known": {
+            "n": 216,
+            "accepted": 208,
+            "rejected": 8,
+            "accept_rate": 0.9629629629629629,
+            "reject_rate": 0.037037037037037035,
+            "reasons": {
+              "accepted": 208,
+              "novel": 8
+            },
+            "correct": 208,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 6101,
+            "rejected": 4267,
+            "accept_rate": 0.5884452160493827,
+            "reject_rate": 0.4115547839506173,
+            "reasons": {
+              "accepted": 6101,
+              "novel": 4253,
+              "tie": 14
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1394,
+              "reject_rate": 0.5378086419753086
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 130,
+            "rejected": 86,
+            "accept_rate": 0.6018518518518519,
+            "reject_rate": 0.39814814814814814,
+            "reasons": {
+              "accepted": 130,
+              "novel": 85,
+              "tie": 1
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 30,
+              "reject_rate": 0.5555555555555556
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 210,
+            "rejected": 78,
+            "accept_rate": 0.7291666666666666,
+            "reject_rate": 0.2708333333333333,
+            "reasons": {
+              "accepted": 210,
+              "novel": 78
+            },
+            "correct": 210,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 22,
+              "reject_rate": 0.3055555555555556
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "novel": 2
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "joint": {
+          "known": {
+            "n": 216,
+            "accepted": 196,
+            "rejected": 20,
+            "accept_rate": 0.9074074074074074,
+            "reject_rate": 0.09259259259259259,
+            "reasons": {
+              "accepted": 196,
+              "novel": 8,
+              "low_confidence": 12
+            },
+            "correct": 196,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 4363,
+            "rejected": 6005,
+            "accept_rate": 0.42081404320987653,
+            "reject_rate": 0.5791859567901234,
+            "reasons": {
+              "low_confidence": 1738,
+              "novel": 4253,
+              "accepted": 4363,
+              "tie": 14
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 2020,
+              "reject_rate": 0.779320987654321
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 91,
+            "rejected": 125,
+            "accept_rate": 0.4212962962962963,
+            "reject_rate": 0.5787037037037037,
+            "reasons": {
+              "accepted": 91,
+              "novel": 85,
+              "low_confidence": 39,
+              "tie": 1
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 48,
+              "reject_rate": 0.8888888888888888
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 157,
+            "rejected": 131,
+            "accept_rate": 0.5451388888888888,
+            "reject_rate": 0.4548611111111111,
+            "reasons": {
+              "accepted": 157,
+              "novel": 78,
+              "low_confidence": 53
+            },
+            "correct": 157,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 41,
+              "reject_rate": 0.5694444444444444
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 67,
+            "rejected": 5,
+            "accept_rate": 0.9305555555555556,
+            "reject_rate": 0.06944444444444445,
+            "reasons": {
+              "accepted": 67,
+              "low_confidence": 3,
+              "novel": 2
+            },
+            "correct": 67,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "binary_thresholds": {
+          "known": {
+            "n": 216,
+            "accepted": 209,
+            "rejected": 7,
+            "accept_rate": 0.9675925925925926,
+            "reject_rate": 0.032407407407407406,
+            "reasons": {
+              "accepted": 209,
+              "novel": 7
+            },
+            "correct": 209,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 0,
+              "reject_rate": 0.0
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 5831,
+            "rejected": 4537,
+            "accept_rate": 0.5624035493827161,
+            "reject_rate": 0.43759645061728397,
+            "reasons": {
+              "accepted": 5831,
+              "low_confidence": 597,
+              "novel": 3926,
+              "tie": 14
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1515,
+              "reject_rate": 0.5844907407407407
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 125,
+            "rejected": 91,
+            "accept_rate": 0.5787037037037037,
+            "reject_rate": 0.4212962962962963,
+            "reasons": {
+              "accepted": 125,
+              "novel": 79,
+              "low_confidence": 11,
+              "tie": 1
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 33,
+              "reject_rate": 0.6111111111111112
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 211,
+            "rejected": 77,
+            "accept_rate": 0.7326388888888888,
+            "reject_rate": 0.2673611111111111,
+            "reasons": {
+              "accepted": 211,
+              "novel": 68,
+              "low_confidence": 9
+            },
+            "correct": 211,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 22,
+              "reject_rate": 0.3055555555555556
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "novel": 2
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    "decay": {
+      "default": {
+        "min_familiarity": 0.39,
+        "min_confidence": 0.36
+      },
+      "policies": {
+        "coverage_only": {
+          "min_familiarity": 0.4,
+          "min_confidence": 0.0
+        },
+        "joint": {
+          "min_familiarity": 0.39,
+          "min_confidence": 0.36
+        },
+        "binary_thresholds": {
+          "min_familiarity": 0.69,
+          "min_confidence": 0.33
+        }
+      },
+      "validation": {
+        "novelty_auc": 0.8587686113968908,
+        "default": {
+          "known": {
+            "n": 216,
+            "accepted": 206,
+            "rejected": 10,
+            "accept_rate": 0.9537037037037037,
+            "reject_rate": 0.046296296296296294,
+            "reasons": {
+              "accepted": 206,
+              "novel": 6,
+              "low_confidence": 4
+            },
+            "correct": 206,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 1,
+              "reject_rate": 0.018518518518518517
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2351,
+            "rejected": 2833,
+            "accept_rate": 0.4535108024691358,
+            "reject_rate": 0.5464891975308642,
+            "reasons": {
+              "accepted": 2351,
+              "novel": 2437,
+              "low_confidence": 396
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 950,
+              "reject_rate": 0.7330246913580247
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "novel": 2
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "coverage_only": {
+          "known": {
+            "n": 216,
+            "accepted": 207,
+            "rejected": 9,
+            "accept_rate": 0.9583333333333334,
+            "reject_rate": 0.041666666666666664,
+            "reasons": {
+              "accepted": 207,
+              "novel": 9
+            },
+            "correct": 207,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 1,
+              "reject_rate": 0.018518518518518517
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2576,
+            "rejected": 2608,
+            "accept_rate": 0.49691358024691357,
+            "reject_rate": 0.5030864197530864,
+            "reasons": {
+              "accepted": 2576,
+              "novel": 2608
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 881,
+              "reject_rate": 0.6797839506172839
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "novel": 2
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "joint": {
+          "known": {
+            "n": 216,
+            "accepted": 206,
+            "rejected": 10,
+            "accept_rate": 0.9537037037037037,
+            "reject_rate": 0.046296296296296294,
+            "reasons": {
+              "accepted": 206,
+              "novel": 6,
+              "low_confidence": 4
+            },
+            "correct": 206,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 1,
+              "reject_rate": 0.018518518518518517
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 2351,
+            "rejected": 2833,
+            "accept_rate": 0.4535108024691358,
+            "reject_rate": 0.5464891975308642,
+            "reasons": {
+              "accepted": 2351,
+              "novel": 2437,
+              "low_confidence": 396
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 950,
+              "reject_rate": 0.7330246913580247
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 70,
+            "rejected": 2,
+            "accept_rate": 0.9722222222222222,
+            "reject_rate": 0.027777777777777776,
+            "reasons": {
+              "accepted": 70,
+              "novel": 2
+            },
+            "correct": 70,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "binary_thresholds": {
+          "known": {
+            "n": 216,
+            "accepted": 11,
+            "rejected": 205,
+            "accept_rate": 0.05092592592592592,
+            "reject_rate": 0.9490740740740741,
+            "reasons": {
+              "novel": 205,
+              "accepted": 11
+            },
+            "correct": 11,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 54,
+              "reject_rate": 1.0
+            }
+          },
+          "novel": {
+            "n": 5184,
+            "accepted": 28,
+            "rejected": 5156,
+            "accept_rate": 0.005401234567901234,
+            "reject_rate": 0.9945987654320988,
+            "reasons": {
+              "novel": 5156,
+              "accepted": 28
+            },
+            "four_views": {
+              "n": 1296,
+              "rejected": 1296,
+              "reject_rate": 1.0
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 5,
+            "rejected": 67,
+            "accept_rate": 0.06944444444444445,
+            "reject_rate": 0.9305555555555556,
+            "reasons": {
+              "novel": 67,
+              "accepted": 5
+            },
+            "correct": 5,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "test": {
+        "novelty_auc": 0.7824842106767261,
+        "default": {
+          "known": {
+            "n": 216,
+            "accepted": 200,
+            "rejected": 16,
+            "accept_rate": 0.9259259259259259,
+            "reject_rate": 0.07407407407407407,
+            "reasons": {
+              "accepted": 200,
+              "low_confidence": 5,
+              "novel": 11
+            },
+            "correct": 200,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 3,
+              "reject_rate": 0.05555555555555555
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 5047,
+            "rejected": 5321,
+            "accept_rate": 0.48678626543209874,
+            "reject_rate": 0.5132137345679012,
+            "reasons": {
+              "novel": 4614,
+              "accepted": 5047,
+              "low_confidence": 707
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1815,
+              "reject_rate": 0.7002314814814815
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 99,
+            "rejected": 117,
+            "accept_rate": 0.4583333333333333,
+            "reject_rate": 0.5416666666666666,
+            "reasons": {
+              "accepted": 99,
+              "low_confidence": 10,
+              "novel": 107
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 43,
+              "reject_rate": 0.7962962962962963
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 170,
+            "rejected": 118,
+            "accept_rate": 0.5902777777777778,
+            "reject_rate": 0.4097222222222222,
+            "reasons": {
+              "accepted": 170,
+              "novel": 96,
+              "low_confidence": 22
+            },
+            "correct": 170,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 33,
+              "reject_rate": 0.4583333333333333
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 66,
+            "rejected": 6,
+            "accept_rate": 0.9166666666666666,
+            "reject_rate": 0.08333333333333333,
+            "reasons": {
+              "accepted": 66,
+              "novel": 3,
+              "low_confidence": 3
+            },
+            "correct": 66,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "coverage_only": {
+          "known": {
+            "n": 216,
+            "accepted": 203,
+            "rejected": 13,
+            "accept_rate": 0.9398148148148148,
+            "reject_rate": 0.06018518518518518,
+            "reasons": {
+              "accepted": 203,
+              "novel": 13
+            },
+            "correct": 203,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 2,
+              "reject_rate": 0.037037037037037035
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 5454,
+            "rejected": 4914,
+            "accept_rate": 0.5260416666666666,
+            "reject_rate": 0.4739583333333333,
+            "reasons": {
+              "novel": 4914,
+              "accepted": 5454
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1680,
+              "reject_rate": 0.6481481481481481
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 104,
+            "rejected": 112,
+            "accept_rate": 0.48148148148148145,
+            "reject_rate": 0.5185185185185185,
+            "reasons": {
+              "accepted": 104,
+              "novel": 112
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 41,
+              "reject_rate": 0.7592592592592593
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 185,
+            "rejected": 103,
+            "accept_rate": 0.6423611111111112,
+            "reject_rate": 0.3576388888888889,
+            "reasons": {
+              "accepted": 185,
+              "novel": 103
+            },
+            "correct": 185,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 26,
+              "reject_rate": 0.3611111111111111
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 68,
+            "rejected": 4,
+            "accept_rate": 0.9444444444444444,
+            "reject_rate": 0.05555555555555555,
+            "reasons": {
+              "accepted": 68,
+              "novel": 4
+            },
+            "correct": 68,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "joint": {
+          "known": {
+            "n": 216,
+            "accepted": 200,
+            "rejected": 16,
+            "accept_rate": 0.9259259259259259,
+            "reject_rate": 0.07407407407407407,
+            "reasons": {
+              "accepted": 200,
+              "low_confidence": 5,
+              "novel": 11
+            },
+            "correct": 200,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 3,
+              "reject_rate": 0.05555555555555555
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 5047,
+            "rejected": 5321,
+            "accept_rate": 0.48678626543209874,
+            "reject_rate": 0.5132137345679012,
+            "reasons": {
+              "novel": 4614,
+              "accepted": 5047,
+              "low_confidence": 707
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 1815,
+              "reject_rate": 0.7002314814814815
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 99,
+            "rejected": 117,
+            "accept_rate": 0.4583333333333333,
+            "reject_rate": 0.5416666666666666,
+            "reasons": {
+              "accepted": 99,
+              "low_confidence": 10,
+              "novel": 107
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 43,
+              "reject_rate": 0.7962962962962963
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 170,
+            "rejected": 118,
+            "accept_rate": 0.5902777777777778,
+            "reject_rate": 0.4097222222222222,
+            "reasons": {
+              "accepted": 170,
+              "novel": 96,
+              "low_confidence": 22
+            },
+            "correct": 170,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 33,
+              "reject_rate": 0.4583333333333333
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 66,
+            "rejected": 6,
+            "accept_rate": 0.9166666666666666,
+            "reject_rate": 0.08333333333333333,
+            "reasons": {
+              "accepted": 66,
+              "novel": 3,
+              "low_confidence": 3
+            },
+            "correct": 66,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        },
+        "binary_thresholds": {
+          "known": {
+            "n": 216,
+            "accepted": 8,
+            "rejected": 208,
+            "accept_rate": 0.037037037037037035,
+            "reject_rate": 0.9629629629629629,
+            "reasons": {
+              "novel": 208,
+              "accepted": 8
+            },
+            "correct": 8,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 54,
+              "rejected": 54,
+              "reject_rate": 1.0
+            }
+          },
+          "novel": {
+            "n": 10368,
+            "accepted": 111,
+            "rejected": 10257,
+            "accept_rate": 0.01070601851851852,
+            "reject_rate": 0.9892939814814815,
+            "reasons": {
+              "novel": 10257,
+              "accepted": 111
+            },
+            "four_views": {
+              "n": 2592,
+              "rejected": 2591,
+              "reject_rate": 0.9996141975308642
+            }
+          },
+          "historical": {
+            "n": 216,
+            "accepted": 1,
+            "rejected": 215,
+            "accept_rate": 0.004629629629629629,
+            "reject_rate": 0.9953703703703703,
+            "reasons": {
+              "novel": 215,
+              "accepted": 1
+            },
+            "four_views": {
+              "n": 54,
+              "rejected": 54,
+              "reject_rate": 1.0
+            }
+          },
+          "stress": {
+            "n": 288,
+            "accepted": 2,
+            "rejected": 286,
+            "accept_rate": 0.006944444444444444,
+            "reject_rate": 0.9930555555555556,
+            "reasons": {
+              "novel": 286,
+              "accepted": 2
+            },
+            "correct": 2,
+            "wrong": 0,
+            "accuracy": 1.0,
+            "four_views": {
+              "n": 72,
+              "rejected": 72,
+              "reject_rate": 1.0
+            }
+          },
+          "clean": {
+            "n": 72,
+            "accepted": 1,
+            "rejected": 71,
+            "accept_rate": 0.013888888888888888,
+            "reject_rate": 0.9861111111111112,
+            "reasons": {
+              "novel": 71,
+              "accepted": 1
+            },
+            "correct": 1,
+            "wrong": 0,
+            "accuracy": 1.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+LICENSE text eol=lf
+*.mnet binary
+*.csv -text whitespace=cr-at-eol
+*.ipynb -text whitespace=cr-at-eol

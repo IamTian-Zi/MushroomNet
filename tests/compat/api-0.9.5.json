@@ -1,0 +1,98 @@
+{
+  "MushroomBody": {
+    "__init__": "(input_dim=750, kc_dim=5000, fan_in=10, top_k=50, output_dim=2, learning_rule='binary', seed=123, *, wiring=None, decay=None, adaptive_k=True, min_k=None, policy=None, topk_algorithm='auto')",
+    "topk_algorithm": "read/write",
+    "last_topk_algorithm": "read",
+    "device": "read",
+    "cpu": "(self)",
+    "cuda": "(self, device=None)",
+    "to": "(self, device)",
+    "input_dim": "read",
+    "output_dim": "read",
+    "to_bytes": "(self)",
+    "from_bytes": "classmethod(data)",
+    "save": "(self, path)",
+    "adaptive_k": "read/write",
+    "min_k": "read",
+    "top_k": "read",
+    "learning_rule": "read",
+    "decay": "read",
+    "encode": "(self, x)",
+    "forward": "(self, x)",
+    "policy": "read",
+    "predict_label": "(self, x)",
+    "predict": "(self, x)",
+    "simd_available": "staticmethod()",
+    "predict_batch": "(self, x, *, threads=0, simd=True)",
+    "predict_images": "(self, images, *, threads=0, simd=True)",
+    "fit": "(self, x, y, *, group=None)",
+    "learn_batch": "(self, x, y, *, group=None)",
+    "evidence": "(self, x)",
+    "learn": "(self, x, y, *, group=None)",
+    "groups": "read",
+    "consolidate": "(self, group)",
+    "release": "(self, group)",
+    "forget": "(self, group)",
+    "clear_memory": "(self)",
+    "wiring": "read",
+    "weights": "read",
+    "stats": "(self)"
+  },
+  "ForwardState": {
+    "coverage": "read",
+    "decide": "(self, policy=None)",
+    "novelty": "read",
+    "conflict": "read",
+    "confidence": "read",
+    "unknown": "read",
+    "label": "read",
+    "reason": "read",
+    "k": "read",
+    "active": "read",
+    "output": "read",
+    "evidence": "read",
+    "read_evidence": "(self)",
+    "learn": "(self, y, *, group=None)",
+    "read": "(self)"
+  },
+  "Decision": {
+    "__init__": "(label, reason, novelty, conflict, confidence)",
+    "unknown": "read"
+  },
+  "RejectionPolicy": {
+    "__init__": "(min_familiarity=0.69, min_confidence=0.33)"
+  },
+  "load": "(path)",
+  "Trainer": {
+    "__init__": "(model, strategy='standard', *, replay_size=1000, replay_ratio=0.25, seed=123, exploration=0.1, weights=(0.5, 0.2, 0.2, 0.1), augment=None)",
+    "STRATEGIES": [
+      "standard",
+      "replay",
+      "balanced",
+      "hard",
+      "novelty",
+      "adaptive"
+    ],
+    "memory": "read",
+    "device": "read",
+    "to": "(self, device)",
+    "cpu": "(self)",
+    "cuda": "(self, device=None)",
+    "fit": "(self, data, *, epochs=1, batch_size=64, group=None, max_batches=None, on_step=None)"
+  },
+  "ReplayInfo": {
+    "__init__": "(index, label, error, novelty, conflict, rarity)"
+  },
+  "EpochStats": {
+    "__init__": "(observed, replayed, buffer_size, buffer_bytes, replay_counts)"
+  },
+  "MushroomLayer": {
+    "__init__": "(memory)",
+    "device": "read",
+    "forward": "(self, x, *, threads=0, simd=True)",
+    "fit": "(self, x, y, *, group=None)",
+    "learn_batch": "(self, x, y, *, group=None)",
+    "get_extra_state": "(self)",
+    "set_extra_state": "(self, state)"
+  }
+}

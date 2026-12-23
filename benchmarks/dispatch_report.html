@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MushroomNet 0.9.5 · Top-K 同卡对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#18334a;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:clamp(12px,3vw,38px)}header{border-top:4px solid #118079;padding:22px 0 8px}
+h1{font-size:clamp(24px,3vw,40px);line-height:1.25;margin:8px 0}h2{font-size:18px;margin:0 0 8px}
+small,.muted,p{color:#556978}small{font-size:13px;letter-spacing:.05em}p{margin:8px 0}
+section{padding:clamp(12px,2vw,24px);margin:16px 0;background:white;border:1px solid #d9e2e6;border-radius:12px}
+nav,.flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between}
+select{padding:6px;font:inherit;background:white;border:1px solid #93acb5;color:inherit;border-radius:5px;margin-left:6px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:20px 0}
+strong{display:block;font-size:27px;color:#066861}table{width:100%;border-spacing:4px;white-space:nowrap}
+.scroll{overflow:auto}th{font-weight:600;text-align:center;font-size:14px;padding:7px}th:first-child{text-align:left}
+td{padding:0;min-width:114px}button{font:inherit;line-height:1.4;cursor:pointer;display:block;border:2px solid transparent;background:#def1eb;color:#0e625c;border-radius:6px;width:100%;padding:8px}
+button b{font-size:18px}button span{display:block;font-size:12px}button.slow{background:#ffede0;color:#944327}
+button.near{background:#f0f4f6;color:#415965}button.fast{background:#a9e1d2;color:#104d47}
+button[aria-pressed=true],button:focus-visible{border-color:#1a3e57;outline:none}button:hover{border-color:#58798b}
+.detail{padding:16px;background:#f6f8fa;border-radius:8px;margin:12px 0 0}#values{color:#3d5563;overflow-wrap:anywhere}
+footer{font-size:14px;color:#4a6175}a{color:#006e6a}
+</style>
+<main>
+<header><small>MUSHROOMNET　/　GPU　/　0.9.5</small>
+<h1>自动 Top-K 在哪些输入上更快？</h1>
+<p id="platform"></p></header>
+<section>
+<nav><div class="flex">
+<label>任务<select id="task"><option value="predict">批量推理</option><option value="learn">有序在线学习</option><option value="manual">手动与自动推理</option></select></label>
+<label>KC 数量<select id="kc"><option value="1000000">1,000,000</option><option value="100000">100,000</option><option value="5000">5,000</option></select></label>
+<label>记忆<select id="rule"><option value="count">计数</option><option value="binary">二值</option><option value="decay">衰减</option></select></label></div>
+<small>基线 v0.9.4</small></nav>
+<div id="numbers" class="metrics"></div>
+<p id="scope"></p>
+<div class="scroll"><table><thead id="head"></thead><tbody id="grid"></tbody></table></div>
+<p class="muted">绿色表示提速，橙色表示变慢，灰色表示差异在 3% 以内。点选单元格查看六轮时间。</p>
+<div class="detail"><h2 id="caption"></h2><div id="values"></div></div>
+</section>
+<section><h2>如何看这份数据</h2>
+<p>倍数等于同组 v0.9.4 耗时中位数除以 v0.9.5 耗时中位数。各组先配对，再取加速比的中位数。六轮交替计时包含调度、主机传输和同步，排除编译与下载。</p>
+<p>算法名称表示第一轮为各行选择的路径。筛选遇到边界桶过大时仍会在分区内使用完整排序。混合表示批内两条路径都被选中。这里的二值输入与二值记忆相互独立。</p>
+<p>两个图像集使用固定抽样的 1,024 张训练图，按各批量截取前缀。推理前学习相同的 64 张，在线学习计时含清空记忆和逐行写入前读出。此处检验实现一致性与速度，不衡量泛化准确率。</p>
+</section>
+<footer id="footer"></footer>
+</main>
+<script>
+const data=__RESULTS__, el=id=>document.getElementById(id), task=el("task"),kc=el("kc"),rule=el("rule")
+const names={gray:"随机灰度",signed:"正负高斯",binary:"二值输入",sparse:"1% 稀疏",zero:"全零",four:"四级灰度",mixed:"交替混合",MNIST:"MNIST",FashionMNIST:"Fashion-MNIST"}
+const routes={mixed:"混合",filter:"筛选",radix:"基数排序",auto:"自动"}
+const median=arr=>{const a=arr.slice().sort((a,b)=>a-b);return (a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2}
+el("platform").textContent=data.gpu+"　·　PyTorch "+data.torch+"　·　CUDA "+data.cuda+"　·　"+data.rows.length+" 组配对"
+function draw(){
+ const manual=task.value==="manual"
+ if(manual)rule.value="count"
+ rule.disabled=manual
+ kc.disabled=task.value!=="predict"||rule.value!=="count"
+ if(kc.disabled)kc.value="1000000"
+ const cells=data.rows.filter(r=>r.kc===Number(kc.value)&&r.rule===rule.value&&(manual?(r.batch===256&&r.task!=="learn"):r.task===task.value))
+ const cols=manual?["auto","radix","filter"]:rule.value==="count"?[1,16,64,256,1024]:[64,256]
+ const speeds=cells.map(r=>r.speedup)
+ el("scope").textContent=manual?"固定批量 256，每列均与本组 v0.9.4 比较。各列独立计时，包含自动选择的开销。":"列为批量大小，每格显示默认模式的速度倍数和实际选择的路径。"
+ el("numbers").innerHTML=[["中位加速",median(speeds).toFixed(2)+"×"],["更快组数",speeds.filter(x=>x>1).length+" / "+cells.length],["分数完全相同",cells.filter(r=>r.exact).length+" / "+cells.length],["最慢至最快",Math.min(...speeds).toFixed(2)+"–"+Math.max(...speeds).toFixed(2)+"×"]].map(([s,v])=>"<div>"+s+"<strong>"+v+"</strong></div>").join("")
+ el("head").innerHTML="<tr><th>输入</th>"+cols.map(c=>"<th>"+(manual?routes[c]:c)+"</th>").join("")+"</tr>"
+ const body=el("grid")
+ body.innerHTML=""
+ let previous
+ for(const source of Object.keys(names)){
+  const part=cells.filter(r=>r.source===source)
+  if(!part.length)continue
+  const tr=body.insertRow()
+  tr.innerHTML="<th>"+names[source]+"</th>"
+  for(const col of cols){
+   const r=part.find(x=>(manual?x.policy:x.batch)===col)
+   const b=document.createElement("button")
+   const v=r.speedup
+   b.className=Math.abs(v-1)<.03?"near":v<1?"slow":v>=1.5?"fast":""
+   b.innerHTML="<b>"+v.toFixed(2)+"×</b><span>"+routes[r.route]+"</span>"
+   b.onclick=()=>{
+    if(previous)previous.setAttribute("aria-pressed","false")
+    b.setAttribute("aria-pressed","true")
+    previous=b
+    el("caption").textContent=names[source]+"　·　批量 "+r.batch+"　·　"+routes[r.policy]+"　·　"+r.old_ms.toFixed(3)+" → "+r.new_ms.toFixed(3)+" ms"
+    el("values").innerHTML=r.trials_ms.map((t,i)=>"v0.9."+(4+i)+"　"+t.map(n=>n.toFixed(3)).join("　")+" ms").join("<br>")+"<br>"+(r.task==="learn"?"写入前分数和训练快照一致":"有序候选编号和预测分数一致")
+   }
+   tr.insertCell().appendChild(b)
+   if(!previous)b.click()
+  }
+ }
+}
+el("footer").textContent="输入维度 784　·　每个 KC 连接 10 个特征　·　Top-K 上限 50　·　输出 10 类"
+for(const c of [task,kc,rule])c.onchange=draw
+draw()
+</script></html>
