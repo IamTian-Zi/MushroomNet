@@ -6,16 +6,32 @@
 
 **Learn one labeled example at a time on a CPU.** MushroomNet’s [C++17 core](src/) updates a small set of associations immediately, without backpropagation or a growing collection of past inputs. Use the [Python API](python/mushroomnet/) or [C++ API](include/mushroomnet/mushroom_body.hpp) to learn after a prediction, save the model or forget a named group of observations.
 
-## What can a small CPU model do?
+## Online learning on a CPU vs. a PyTorch MLP
 
-| Model arrays | Single-image CPU prediction | Held-out digit accuracy |
-| :--- | :--- | :--- |
-| **146.5 KiB** | **42.5 µs median** | **92.13% top-1** |
-| Same size after 1,437 training images | 74.5 µs at p95, 10,800 calls | Three stratified 80/20 splits |
+On scikit-learn Digits, MushroomNet trained **6.9× as fast** as a small PyTorch MLP and used **89% less process memory**. Both models saw the same 1,437 images in the same order, once, updating after every image. MushroomNet scored **1.48 percentage points higher** on the held-out images.
 
-All three numbers come from the **same binary classifier** on scikit-learn Digits. It selects about 28 of 5,000 Kenyon cells per training image. A prepared 8 × 8 image goes in, ten scores come out. Measurements used a laptop Core i7-1160G7 with no GPU. The whole Python worker occupied about 35 MiB. Counting ties as errors gives 84.72%. A 1-NN classifier scored 98.98% on the same splits.
+| Metric | MushroomNet 1.0.0 | PyTorch 2.16.0 CPU MLP |
+| :--- | ---: | ---: |
+| Training time for one pass | **55.3 ms** | 382.3 ms |
+| Process working set after prediction | **33.3 MiB** | 303.7 MiB |
+| Held-out top-1 accuracy | **92.13%** | 90.65% |
+| Median prediction time per image | 30.6 µs | **20.2 µs** |
+| Model arrays or weights and biases | 146.5 KiB | **37.5 KiB** |
 
-[Read the benchmark, raw data and limitations](results/1.0.0/README.md) · [Reproduce it](benchmarks/cpu_profile.py)
+MushroomNet writes directly to the active cells, with no backward pass or optimizer. Its CPU path needs only NumPy and the native core. The MLP predicted faster and had smaller weights. The process figures include the runtime, libraries and data.
+
+[Explore all five metrics](https://iamtian-zi.github.io/MushroomNet/?lang=en#compare) · [Run the comparison](https://github.com/IamTian-Zi/MushroomNet/blob/2baf2d0e3b1ef6062e70617bc26d5738664a5d87/evidence/compare.py) · [Raw measurements](https://iamtian-zi.github.io/MushroomNet/evidence/comparison.json)
+
+<details>
+<summary>Test setup, trade-offs and the separate release benchmark</summary>
+
+We used a laptop Core i7-1160G7 on Windows 11. Each model ran in a fresh process for each of three stratified 80/20 splits (seeds 123, 456, 789). Training time and working set are medians across runs. We timed 10,800 predictions per model on prepared 8 × 8 images, using inference mode for PyTorch. Top-1 picked the lowest index on ties. Across the three 360-image tests, MushroomNet got 995 predictions right and the MLP got 979. Test sets can overlap.
+
+The binary memory selects about 28 of 5,000 Kenyon cells per write. Its 150,000 bytes of wiring and associations stay fixed during ungrouped learning without replay. The single-threaded PyTorch MLP used 64 → 128 → 10 layers, ReLU, cross-entropy and SGD at 0.05. Results apply to this batch-size-one setup. Different batch sizes and training schedules can change the ranking.
+
+The [separate release profile](results/1.0.0/README.md) measured 42.5 µs median prediction time, 74.5 µs at p95 and about 35 MiB for the worker. Counting all ties as errors gave 84.72% accuracy. A 1-NN classifier scored 98.98% on the same splits. [Reproduce the release profile](benchmarks/cpu_profile.py)
+
+</details>
 
 In the [visual homing simulation](https://iamtian-zi.github.io/MushroomNet/#demo), learning 192 frames changed the outcome from **0/24 to 24/24** successful returns in the same scene.
 

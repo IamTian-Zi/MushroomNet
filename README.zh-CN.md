@@ -8,19 +8,34 @@ MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码
 
 MushroomNet 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。[C++17 核心](src/)可单独构建，应用可直接使用 [C++ 接口](include/mushroomnet/mushroom_body.hpp)。[Python 包](python/mushroomnet/)通过 [pybind11](bindings/module.cpp) 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](https://iamtian-zi.github.io/MushroomNet/results/v0.5/capacity.html)和[三种规则对照](https://iamtian-zi.github.io/MushroomNet/results/v0.4/comparison.html)。
 
-## 一台普通笔记本能跑到什么水平？
+## MushroomNet 与 PyTorch 小型全连接网络的 CPU 在线学习对比
 
-在同一套 5,000 个 KC 的二值模型上，每张训练图片平均只选中约 28 个 KC。收到标签就能更新关联，无需反向传播。未分组的二值学习无需保存历史图片。
+在 scikit-learn Digits 手写数字任务中，MushroomNet 的**训练速度是对照模型的 6.9 倍，进程内存低 89%**。两个模型按相同顺序学习 1,437 张图，每张只看一次，每看一张就更新一次。MushroomNet 的测试准确率**高出 1.48 个百分点**。
 
-| 关注点 | 实测结果 | 测量条件 |
-| --- | --- | --- |
-| 模型内存 | **146.5 KiB** | 投影表和关联表合计 150,000 字节，学习 1,437 张图前后不变。含 Python、NumPy 和测试数据的进程约 35 MiB |
-| CPU 单张响应 | **中位数 42.5 微秒**，P95 为 74.5 微秒 | i7-1160G7，10,800 次单张预测，从准备好的 64 维向量到十类分数，不含采图和预处理 |
-| 数字分类 | **平均准确率 92.13%** | scikit-learn Digits 的 8×8 灰度图，三次分层 8:2 划分，每次测试 360 张 |
+| 指标 | MushroomNet 1.0.0 | PyTorch 2.16.0 CPU MLP |
+| :--- | ---: | ---: |
+| 单轮训练耗时 | **55.3 ms** | 382.3 ms |
+| 预测结束后的进程工作集 | **33.3 MiB** | 303.7 MiB |
+| 测试集 Top-1 准确率 | **92.13%** | 90.65% |
+| 单张预测中位耗时 | 30.6 µs | **20.2 µs** |
+| 模型数组或权重与偏置 | 146.5 KiB | **37.5 KiB** |
 
-分类采用最高分标签，平分时取编号较小者。平分全部判错时为 84.72%，同一划分下 1-NN 为 98.98%。适合希望内存可控、能在 CPU 上边运行边学习的场景。计数、衰减、分组和回放会增加内存开销。
+MushroomNet 直接更新活跃细胞的关联，无需反向传播和优化器，CPU 路径只需 NumPy 和原生核心。对照网络单张预测更快，参数也更小。进程工作集还包括运行时、依赖库和数据。
 
-[查看原始计时和复现方法](results/1.0.0/README.md) · [复现实验脚本](benchmarks/cpu_profile.py) · [交互式归巢演示](https://iamtian-zi.github.io/MushroomNet/#demo)
+[交互对比五项指标](https://iamtian-zi.github.io/MushroomNet/?lang=zh#compare) · [复现实验脚本](https://github.com/IamTian-Zi/MushroomNet/blob/2baf2d0e3b1ef6062e70617bc26d5738664a5d87/evidence/compare.py) · [原始测量数据](https://iamtian-zi.github.io/MushroomNet/evidence/comparison.json)
+
+<details>
+<summary>测试条件、适用范围与独立的发布版基准</summary>
+
+测试使用 Windows 11 笔记本和 Core i7-1160G7。按类别分层做三次 8:2 划分，种子为 123、456、789。每个模型、每次划分都使用独立进程，训练耗时和进程工作集取三次运行的中位数。每个模型计时 10,800 次单张预测，输入为预处理好的 8 × 8 图像，PyTorch 开启推理模式。最高分并列时取最小类别编号。每次测试 360 张，三次合计分别答对 995 和 979 次，测试集之间可能重叠。
+
+二值记忆每次写入平均选中 5,000 个 KC 中的约 28 个。不分组、不回放时，无需保存历史图片，投影表与关联表合计固定为 150,000 字节。PyTorch 对照网络为 64 → 128 → 10 的单线程 MLP，采用 ReLU、交叉熵和学习率 0.05 的 SGD。上述结论限于这组逐样本在线学习实验，改变批量大小或训练策略可能改变排名。
+
+[独立的发布版测试](results/1.0.0/README.md)测得单张预测中位耗时 42.5 µs、P95 为 74.5 µs，进程约占 35 MiB。并列全部判错时准确率为 84.72%，同一划分下 1-NN 为 98.98%。[复现发布版测试](benchmarks/cpu_profile.py)
+
+</details>
+
+在[视觉归巢仿真](https://iamtian-zi.github.io/MushroomNet/?lang=zh#demo)中，学习 192 帧后，同一场景下成功归巢的次数从 **0/24 提升到 24/24**。
 
 ## 安装与快速开始
 
