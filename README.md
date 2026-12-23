@@ -2,9 +2,11 @@
 
 [Project homepage](https://iamtian-zi.github.io/MushroomNet/) · [简体中文](README.zh-CN.md) · [API guide](docs/API.en.md) · [Examples](examples/) · [PyPI](https://pypi.org/project/mushroomnet/) · [Contributing](CONTRIBUTING.md)
 
-![MushroomNet — 24 recorded trajectories from the visual homing simulation](docs/assets/homing.svg)
-
 **Learn one labeled example at a time on a CPU.** MushroomNet’s [C++17 core](src/) updates a small set of associations immediately, without backpropagation or a growing collection of past inputs. Use the [Python API](python/mushroomnet/) or [C++ API](include/mushroomnet/mushroom_body.hpp) to learn after a prediction, save the model or forget a named group of observations.
+
+![MushroomNet projects 64 pixels onto 5,000 Kenyon cells. Of the 27 selected cells, 26 match class 7.](docs/assets/architecture.svg)
+
+Each Kenyon cell sums ten fixed input connections. The model ranks the top 50, then adjusts how many to keep based on memory coverage. In this [Digits example](results/v1.1/README.md#diagram), 26 of 27 active cells match class 7. The score is a fraction of matches. Calling `learn(x, 7)` fills the one missing association in the highlighted row.
 
 ## Single-image inference in 1.1.0
 
@@ -47,6 +49,8 @@ The [separate release profile](results/1.0.0/README.md) measured 42.5 µs median
 
 </details>
 
+![MushroomNet — 24 recorded trajectories from the visual homing simulation](docs/assets/homing.svg)
+
 In the [visual homing simulation](https://iamtian-zi.github.io/MushroomNet/#demo), learning 192 frames changed the outcome from **0/24 to 24/24** successful returns in the same scene.
 
 The Python package uses [pybind11](bindings/module.cpp) to call the same CPU core. It requires NumPy and loads the optional PyTorch integration on demand.
@@ -58,6 +62,23 @@ python -m pip install mushroomnet
 ```
 
 [Version 1.1.0 on PyPI](https://pypi.org/project/mushroomnet/1.1.0/) provides wheels for standard CPython 3.10–3.14 on Windows x64 and Linux x86-64 with glibc 2.31 or later.
+
+<details>
+<summary>Linux installation and version checks</summary>
+
+Use an available CPython 3.10–3.14 interpreter with venv support. This example uses Python 3.12 and leaves system Python unchanged.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install -U mushroomnet
+python -c "import mushroomnet as mn; print(mn.__version__)"
+```
+
+If a mirror still serves 1.0.0, request the release directly with `python -m pip install --no-cache-dir --index-url https://pypi.org/simple mushroomnet==1.1.0`. If pip reports no matching distribution, check the Python version, `uname -m`, `getconf GNU_LIBC_VERSION` and any connection errors above that message. [Ubuntu and Windows install checks](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51464924742)
+
+</details>
 
 To build from this checkout, run `python -m pip install .` with a C++17 toolchain. See [build and test instructions](CONTRIBUTING.md). To try the library in a browser, [open in Colab](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb) or download [the notebook](examples/MushroomNet.ipynb). Run all cells in a new CPU runtime and disconnect when finished.
 

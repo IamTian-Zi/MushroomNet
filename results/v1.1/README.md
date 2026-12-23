@@ -57,3 +57,20 @@ python benchmarks/cpu_v11.py build/cpu-old build/cpu-new build/comparison.json
 74446ce583a642aa8ad7cb5d37ad48027ae90ded907142a5849ba411f6be0475  mushroomnet-1.0.0-cp314-cp314-win_amd64.whl
 87b4623cf56578eedf5681999f9c5cc1fa56b8b9b2a35113902f5c7ff0418532  mushroomnet-1.1.0-cp314-cp314-win_amd64.whl
 ```
+
+## Diagram
+
+[English](../../docs/assets/architecture.svg) · [中文](../../docs/assets/architecture.zh-CN.svg)
+
+原理图来自上述 Digits 基准的 seed 123，使用训练完 1,437 张图像的模型和测试集的第 192 张图像（`test[191]`）。像素和激活位置来自实测。图中仅画出 4 个活跃细胞的部分投影连线，5,000 个点按 KC 编号每行 100 个排列。亮点是 `model.encode(x)` 返回的 27 个细胞。记忆矩阵的列按激活顺序排列，行按类别 0～9 排列。亮格表示该关联的二值权重已写为 0。
+
+```python
+x = test[191]
+active = model.encode(x)
+hits = (model.weights[:, active] == 0).sum(axis=1)
+assert len(active) == 27
+assert hits.tolist() == [5, 10, 11, 19, 15, 15, 5, 26, 15, 19]
+assert model.predict(x).argmax() == 7
+```
+
+类别 7 的第 23 列（KC 编号 187）是唯一未命中的位置。橙框表示如果随后提供标签 7，学习会新建立的关联。这个演示没有把测试标签写回基准模型。

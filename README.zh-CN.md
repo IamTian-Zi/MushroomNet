@@ -8,6 +8,10 @@ MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码
 
 MushroomNet 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。[C++17 核心](src/)可单独构建，应用可直接使用 [C++ 接口](include/mushroomnet/mushroom_body.hpp)。[Python 包](python/mushroomnet/)通过 [pybind11](bindings/module.cpp) 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](https://iamtian-zi.github.io/MushroomNet/results/v0.5/capacity.html)和[三种规则对照](https://iamtian-zi.github.io/MushroomNet/results/v0.4/comparison.html)。
 
+![MushroomNet 将 64 个像素投影到 5,000 个肯扬细胞，选出的 27 个细胞中有 26 个命中类别 7。](docs/assets/architecture.zh-CN.svg)
+
+每个肯扬细胞对 10 条固定输入连接求和。模型先选出得分最高的 50 个细胞，再根据记忆覆盖率调整激活数量。[图中这张手写数字](results/v1.1/README.md#diagram)激活了 27 个细胞，其中 26 个已经关联到类别 7。熟悉度为 26/27，约 0.96。调用 `learn(x, 7)` 后，橙框标出的空缺会被补上。
+
 ## v1.1.0 单张 CPU 推理
 
 在 Digits 手写数字任务中，单张推理中位耗时从 44.5 降至 **14.0 微秒**。在本次单张测试中，速度是 **v1.0.0 的 3.18 倍、PyTorch 小型 MLP 的 1.74 倍**。两个 MushroomNet 版本选中的 KC 顺序和各类别得分完全一致。
@@ -60,6 +64,23 @@ python -m pip install mushroomnet
 python -c "import mushroomnet as mn; print(mn.__version__)"
 python -m mushroomnet.visual_homing --output mn-demo
 ~~~
+
+<details>
+<summary>Linux 安装与版本排查</summary>
+
+选择已安装且支持 venv 的 CPython 3.10～3.14。下面以 Python 3.12 为例，保留系统自带的 Python。
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install -U mushroomnet
+python -c "import mushroomnet as mn; print(mn.__version__)"
+```
+
+如果镜像仍返回 1.0.0，可从官方源指定安装 `python -m pip install --no-cache-dir --index-url https://pypi.org/simple mushroomnet==1.1.0`。如果提示找不到匹配版本，先看上方是否有网络超时，再用 `python -V`、`uname -m`、`getconf GNU_LIBC_VERSION` 核对环境。[Ubuntu 与 Windows 在线安装验收](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51464924742)
+
+</details>
 
 打开 `mn-demo/report.html` 查看归巢实验。在 Colab 新建 CPU 运行时执行 `%pip install mushroomnet`，也可以[打开示例](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)。用完后请断开并删除运行时。
 
