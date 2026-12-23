@@ -4,7 +4,7 @@
 
 ![MushroomNet — 24 recorded trajectories from the visual homing simulation](docs/assets/homing.svg)
 
-**Learn one labeled example at a time on a CPU.** MushroomNet updates a small set of associations immediately, without backpropagation or a growing collection of past inputs. It can learn after a prediction, save its memory or forget a named group of observations.
+**Learn one labeled example at a time on a CPU.** MushroomNet’s [C++17 core](src/) updates a small set of associations immediately, without backpropagation or a growing collection of past inputs. Use the [Python API](python/mushroomnet/) or [C++ API](include/mushroomnet/mushroom_body.hpp) to learn after a prediction, save the model or forget a named group of observations.
 
 ## What can a small CPU model do?
 
@@ -19,7 +19,7 @@ All three numbers come from the **same binary classifier** on scikit-learn Digit
 
 In the [visual homing simulation](https://iamtian-zi.github.io/MushroomNet/#demo), learning 192 frames changed the outcome from **0/24 to 24/24** successful returns in the same scene.
 
-The C++17 core runs on the CPU. Python needs NumPy. PyTorch integration is optional and loads on demand.
+The Python package uses [pybind11](bindings/module.cpp) to call the same CPU core. It requires NumPy and loads the optional PyTorch integration on demand.
 
 ## Install
 

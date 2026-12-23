@@ -6,7 +6,7 @@
 
 MushroomNet 按 [Apache License 2.0](LICENSE) 发布。从 1.0.0rc2 起，源码发行包和每个 wheel 均附许可证原文。
 
-用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。C++17 核心可单独构建，Python 包通过 pybind11 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](results/v0.5/capacity.html)和[三种规则对照](results/v0.4/comparison.html)。
+MushroomNet 用固定稀疏投影把一帧特征编码为 K 个活跃肯扬细胞（KC），再按标签写入二值、计数或指数衰减记忆。[C++17 核心](src/)可单独构建，应用可直接使用 [C++ 接口](include/mushroomnet/mushroom_body.hpp)。[Python 包](python/mushroomnet/)通过 [pybind11](bindings/module.cpp) 调用同一套实现。见[项目计划](PROJECT_PLAN.md)、[容量与串扰报告](results/v0.5/capacity.html)和[三种规则对照](results/v0.4/comparison.html)。
 
 ## 一台普通笔记本能跑到什么水平？
 
