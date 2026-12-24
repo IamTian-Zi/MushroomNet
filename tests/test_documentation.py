@@ -1,4 +1,5 @@
 """Run the published examples against the installed package."""
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import re
@@ -17,6 +18,10 @@ def test_python_snippets(filename, tmp_path, monkeypatch):
     assert blocks
     namespace = {}
     for block in blocks:
+        # Constructing a processor with local landmarks loads the video extra
+        # even when the snippet does not import cv2 directly.
+        if ("LocalPolicy(" in block or "import cv2" in block) and find_spec("cv2") is None:
+            continue
         if "import torch" in block:
             try:
                 import torch
