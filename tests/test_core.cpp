@@ -198,6 +198,10 @@ void batch_test() {
     }
     CHECK(m.predict_batch(input, 4) == expected);
     CHECK(m.predict_batch(input, 3, false) == expected);
+    Values scores(expected.size()), coverage(expected.size());
+    m.predict_batch_with_coverage_into(input.data(), 19, scores.data(), coverage.data(), 3);
+    CHECK(scores == expected);
+    CHECK(coverage == expected);
     CHECK(m.predict_batch({}).empty());
     CHECK(m.samples_seen() == 2);
     invalid([&] { m.predict_batch({1.0}); });
@@ -232,13 +236,100 @@ void checkpoint_test() {
     }
 }
 
+// Observe the actual batch winner order through the public readout. Channel b
+// records every KC whose ID has bit b set. Subtracting the bit counts for
+// prefixes K and K-1 recovers the exact ID at rank K, including tied scores.
+void batch_order_test() {
+    // Four grid rows, two groups of eight including ordinary floating-point
+    // rows, then four and two rows exercise the different SIMD tails.
+    constexpr Index rows = 26;
+    for (Index n : {577u, 5000u, 8192u}) {
+        Config c{64, n, 10, 64, 13};
+        c.adaptive_k = false;
+        MushroomBody reference(c);
+        Values x;
+        std::vector<Indices> expected;
+        for (Index row = 0; row < rows; ++row) {
+            Values input(64);
+            for (Index i = 0; i < 64; ++i) {
+                if (row == 1) input[i] = -1;
+                if (row == 2) input[i] = i % 2;
+                if (row == 3) input[i] = (int(i % 17) - 8) / 16.;
+                if (row == 4) input[i] = int(i * 53 % 2048) - 1024;
+                if (row == 5) input[i] = (i == 63 ? 2047 : -2047);
+                if (row >= 6) input[i] = (int((i * 113 + row * 59) % 197) - 98) / (13.0 + row);
+                if (row == 8 || row == 21) input[i] = i % 2 ? 0.1 : -0.7;
+                if (row == 9) input[i] = i == 63 ? 0.3 : 0.1;
+                if (row == 10) input[i] = i % 3 ? 1.e80 : -1.e80;
+            }
+            expected.push_back(reference.encode(input));
+            x.insert(x.end(), input.begin(), input.end());
+        }
+        std::vector<long> previous(rows * c.output_dim);
+        for (Index k = 1; k <= 64; ++k) {
+            c.top_k = k;
+            MushroomBody model(c);
+            for (Index bit = 0; bit < c.output_dim; ++bit) {
+                Indices set;
+                for (Index id = 0; id < n; ++id)
+                    if (id & (1u << bit)) set.push_back(id);
+                if (set.empty()) continue;
+                CHECK(set.size() >= k);
+                // Pad a short final group with distinct earlier IDs.
+                for (Index start = 0; start < set.size(); start += k) {
+                    Indices group;
+                    for (Index j = 0; j < k; ++j)
+                        group.push_back(set[(start+j) % set.size()]);
+                    model.remember(group, bit);
+                }
+            }
+            const auto scores = model.predict_batch(x, 1, true);
+            CHECK(scores == model.predict_batch(x, 1, false));
+            for (Index row = 0; row < rows; ++row) {
+                for (Index bit = 0; bit < c.output_dim; ++bit) {
+                    const auto i = row * c.output_dim + bit;
+                    const auto count = std::lround(k * scores[i]);
+                    CHECK(count - previous[i] == long((expected[row][k-1] >> bit) & 1u));
+                    previous[i] = count;
+                }
+            }
+        }
+    }
+}
+
+void decay_clock_test() {
+    Config c{2, 2, 1, 1, 2};
+    c.rule = LearningRule::Decay;
+    c.decay = 0.25;
+    c.decay_mode = DecayMode::Time;
+    MushroomBody model(c, Indices{0, 1});
+    model.remember({0}, 0, "a");
+    model.advance_decay(500000000);
+    CHECK(model.read_evidence({0}) == Values({0.5, 0}));
+    auto clone = MushroomBody::deserialize(model.serialize());
+    CHECK(clone.samples_seen() == 1 && clone.decay_ticks() == 500000000);
+    clone.advance_decay(500000000);
+    CHECK(clone.decayed_weights()[0] == 0.25);
+    clone.clear_memory();
+    CHECK(!clone.decay_ticks() && !clone.samples_seen());
+    c.decay_mode = DecayMode::Frames;
+    MushroomBody frames(c, Indices{0, 1});
+    frames.remember({1}, 1);
+    frames.advance_decay(2);
+    CHECK(frames.read_evidence({1}) == Values({0, 0.0625}));
+    c.rule = LearningRule::Binary;
+    invalid([&] { MushroomBody invalid_clock(c); });
+}
+
 int main() {
+    decay_clock_test();
     memory_test();
     forward_test();
     rule_test();
     adaptive_test();
     group_test();
     batch_test();
+    batch_order_test();
     checkpoint_test();
     projection_test();
     std::cout << "Binary memory, forward state and projection tests passed\n";

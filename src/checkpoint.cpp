@@ -62,14 +62,19 @@ struct Reader {
 std::string MushroomBody::serialize() const {
     Writer out;
     out.data = "MNET";
-    out.number(1, 4);
     const auto& c = config_;
+    const bool external = c.decay_mode != DecayMode::Writes;
+    out.number(external ? 2 : 1, 4);
     for (auto v : {c.input_dim, c.kc_dim, c.fan_in, c.top_k, c.output_dim, c.seed, c.min_k})
         out.number(v, 4);
     out.number(static_cast<Index>(c.rule), 1);
     out.number(c.adaptive_k, 1);
     out.real(c.decay);
     out.number(samples_seen_);
+    if (external) {
+        out.number(static_cast<Index>(c.decay_mode), 1);
+        out.number(elapsed_);
+    }
     out.real(written_k_);
     if (blocked_) {
         for (auto v : wiring()) out.number(v, 2);
@@ -109,7 +114,8 @@ std::string MushroomBody::serialize() const {
 MushroomBody MushroomBody::deserialize(std::string_view bytes) {
     Reader in{bytes};
     check(in.take(4) == "MNET");
-    if (in.number(4) != 1) throw std::invalid_argument("unsupported checkpoint version");
+    const auto version = in.number(4);
+    if (version != 1 && version != 2) throw std::invalid_argument("unsupported checkpoint version");
     Config c;
     for (Index* p : {&c.input_dim, &c.kc_dim, &c.fan_in, &c.top_k, &c.output_dim, &c.seed, &c.min_k})
         *p = static_cast<Index>(in.number(4));
@@ -119,6 +125,13 @@ MushroomBody MushroomBody::deserialize(std::string_view bytes) {
     c.adaptive_k = in.flag();
     c.decay = in.real();
     const auto clock = in.number();
+    U64 elapsed = 0;
+    if (version == 2) {
+        const auto mode = in.number(1);
+        check(c.rule == LearningRule::Decay && (mode == 1 || mode == 2));
+        c.decay_mode = static_cast<DecayMode>(mode);
+        elapsed = in.number();
+    }
     const auto written = in.real();
     check(c.min_k && written >= 0 && written <= double(clock)*c.top_k);
     const auto width = c.input_dim <= 65536 ? 2u : 4u;
@@ -132,6 +145,7 @@ MushroomBody MushroomBody::deserialize(std::string_view bytes) {
     for (auto& id : wiring) id = static_cast<Index>(in.number(width));
     MushroomBody m(c, wiring);
     m.samples_seen_ = clock;
+    m.elapsed_ = elapsed;
     m.written_k_ = written;
     for (auto& v : m.weights_) v = in.flag();
     for (auto& v : m.counts_) {
@@ -144,7 +158,7 @@ MushroomBody MushroomBody::deserialize(std::string_view bytes) {
     }
     for (auto& v : m.last_write_) {
         v = in.number();
-        check(v <= clock);
+        check(v <= m.decay_ticks());
     }
     const auto groups = in.number();
     check(groups <= in.data.size()/25);
@@ -174,7 +188,7 @@ MushroomBody MushroomBody::deserialize(std::string_view bytes) {
             if (c.rule == LearningRule::Decay) {
                 trace.mass = in.real();
                 trace.last = in.number();
-                check(trace.mass > 0 && trace.mass <= double(clock) && trace.last <= clock);
+                check(trace.mass > 0 && trace.mass <= double(clock) && trace.last <= m.decay_ticks());
             }
             check(group.traces.emplace(id, trace).second);
             if (group.consolidated) m.protected_[id % c.kc_dim] = 1;

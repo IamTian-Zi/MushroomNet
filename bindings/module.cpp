@@ -30,8 +30,8 @@ py::array_t<T> to_array(const std::vector<T>& v) {
     std::memcpy(result.mutable_data(), v.data(), v.size() * sizeof(T));
     return result;
 }
-template <typename Feature>
-py::array_t<double> predict_batch(const MushroomBody& self, const Array<Feature>& x,
+template <typename Feature, bool WithCoverage = false>
+auto predict_batch(const MushroomBody& self, const Array<Feature>& x,
                                   Index threads, bool simd) {
     const auto& c = self.config();
     if (x.ndim() != 2 || x.shape(1) != c.input_dim ||
@@ -40,8 +40,15 @@ py::array_t<double> predict_batch(const MushroomBody& self, const Array<Feature>
     py::array_t<double> out({x.shape(0), static_cast<py::ssize_t>(c.output_dim)});
     // Keep the GIL so Python writers cannot change the model mid-batch.
     // Native workers touch only the disjoint output rows assigned to them.
-    self.predict_batch_into(x.data(), x.shape(0), out.mutable_data(), threads, simd);
-    return out;
+    if constexpr (WithCoverage) {
+        py::array_t<double> coverage({x.shape(0), static_cast<py::ssize_t>(c.output_dim)});
+        self.predict_batch_with_coverage_into(x.data(), x.shape(0), out.mutable_data(),
+                                              coverage.mutable_data(), threads, simd);
+        return py::make_tuple(out, coverage);
+    } else {
+        self.predict_batch_into(x.data(), x.shape(0), out.mutable_data(), threads, simd);
+        return out;
+    }
 }
 }  // namespace
 
@@ -69,18 +76,27 @@ PYBIND11_MODULE(_core, m) {
     py::class_<MushroomBody, std::shared_ptr<MushroomBody>>(m, "MushroomBody")
         .def(py::init([](Index d, Index n, Index f, Index k, Index outputs,
                          Index seed, py::object wiring, const std::string& rule, double decay,
-                         bool adaptive_k, Index min_k) {
+                         bool adaptive_k, Index min_k, const std::string& mode) {
             Config config{d, n, f, k, outputs, seed};
             if (rule == "count") config.rule = LearningRule::Count;
             else if (rule == "decay") config.rule = LearningRule::Decay;
             else if (rule != "binary") throw py::value_error("unknown learning_rule");
             config.decay = decay;
+            if (mode == "frames") config.decay_mode = DecayMode::Frames;
+            else if (mode == "time") config.decay_mode = DecayMode::Time;
+            else if (mode != "writes") throw py::value_error("unknown decay mode");
             config.adaptive_k = adaptive_k;
             config.min_k = min_k;
             if (wiring.is_none())
                 return MushroomBody(config);
             return MushroomBody(config, to_vector(wiring.cast<Array<Index>>()));
         }))
+        .def("advance_decay", &MushroomBody::advance_decay)
+        .def_property_readonly("decay_ticks", &MushroomBody::decay_ticks)
+        .def_property_readonly("decay_mode", [](const MushroomBody& self) {
+            const auto mode = self.config().decay_mode;
+            return mode == DecayMode::Time ? "time" : mode == DecayMode::Frames ? "frames" : "writes";
+        })
         .def("serialize", [](const MushroomBody& self) { return py::bytes(self.serialize()); })
         .def_static("deserialize", [](std::string_view data) {
             auto model = std::make_shared<MushroomBody>(MushroomBody::deserialize(data));
@@ -138,6 +154,10 @@ PYBIND11_MODULE(_core, m) {
         .def("predict_batch", &predict_batch<float>, py::arg("x").noconvert(),
              py::arg("threads"), py::arg("simd"))
         .def("predict_batch", &predict_batch<double>, py::arg("x").noconvert(),
+             py::arg("threads"), py::arg("simd"))
+        .def("decision_inputs", &predict_batch<float, true>, py::arg("x").noconvert(),
+             py::arg("threads"), py::arg("simd"))
+        .def("decision_inputs", &predict_batch<double, true>, py::arg("x").noconvert(),
              py::arg("threads"), py::arg("simd"))
         .def_static("simd_available", &MushroomBody::simd_available)
         .def("evidence", [](const MushroomBody& self, const Array<double>& x) {

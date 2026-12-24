@@ -39,6 +39,18 @@ def contract(obj):
 
 def test_public_api():
     api = json.loads((DATA / "api-0.9.5.json").read_text())
+    # v1.3.1 adds one trailing keyword-only argument and two clock accessors.
+    body = api["MushroomBody"]
+    body["__init__"] = body["__init__"][:-1] + ", decay_mode='writes')"
+    body.update(decay_mode="read", advance_decay="(self, *, frames=None, seconds=None)")
+    body.update(partial_fit="(self, x, y, *, group=None)",
+                predict_labels="(self, x, *, reject=True, threads=0, simd=True)",
+                score="(self, x, y, *, reject=True, threads=0, simd=True)",
+                decide_batch="(self, x, *, policy=None, threads=0, simd=True)",
+                calibrate="(self, x, y, *, unknown_data, target_fpr=0.01, apply=True, threads=0, simd=True)")
+    api["CalibrationResult"] = dict(
+        __init__="(policy, target_fpr, known_count, unknown_count, correct, wrong, false_accepts, applied)",
+        accuracy="read", rejection_rate="read", fpr="read")
     assert set(mn.__all__) == set(api) - {"MushroomLayer"}
     for name in mn.__all__:
         assert contract(getattr(mn, name)) == api[name], name

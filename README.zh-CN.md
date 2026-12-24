@@ -1,6 +1,58 @@
-# MushroomNet 1.1.0
+# MushroomNet
 
 [项目主页](https://iamtian-zi.github.io/MushroomNet/) · [English](README.md) · [中文 API](docs/API.md) · [英文 API](docs/API.en.md) · [在 Colab 体验](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)
+
+**[v1.4.0 正式版](https://github.com/IamTian-Zi/MushroomNet/releases/tag/v1.4.0)** · [PyPI](https://pypi.org/project/mushroomnet/1.4.0/) · [安装验证与校验值](results/1.4.0/README.md) · [分类测试](results/v1.4/README.md)
+
+```sh
+python -m pip install -U mushroomnet
+```
+
+## 增量学习、批量分类与陌生输入拒识
+
+MushroomNet 可以在 CPU 上逐条学习带标签的样本，无需反向传播。v1.4 新增 `partial_fit` 追加训练、独立验证集阈值校准和批量决策。基础安装只依赖 NumPy，PyTorch 与 OpenCV 按需安装。
+
+下面的[可运行示例](examples/classification.py)用类别 0～2 训练，用 3、4 提供陌生验证样本。类别 5 在最后一批预测时才出现。
+
+```python
+import numpy as np
+import mushroomnet as mn
+
+rng = np.random.default_rng(42)
+def sample(labels):
+    return np.eye(6)[labels] + rng.normal(0, 0.22, (len(labels), 6))
+
+model = mn.MushroomBody(6, kc_dim=512, fan_in=3, top_k=16,
+                        output_dim=3, learning_rule="count")
+y = np.tile([0, 1, 2], 30)
+model.fit(sample(y), y)
+model.partial_fit(sample(y[:6]), y[:6])
+
+report = model.calibrate(sample(y), y, unknown_data=sample([3, 4] * 50),
+                         target_fpr=0.01)
+print(model.score(sample(y), y))
+batch = sample([0, 1, 2, 5])
+print(model.predict_labels(batch).tolist())  # [0, 1, 2, None]
+print([d.reason for d in model.decide_batch(batch)])
+```
+
+返回 `None` 表示模型拒识。`score` 把拒识计为未命中。要按最高分强制分类，可以给 `score` 或 `predict_labels` 传入 `reject=False`。原有 `predict` 和 `predict_batch` 仍返回分数。校准只更新阈值，也可设 `apply=False` 预览结果。
+
+### 校准能改变什么
+
+在 Digits 上用数字 0～7 训练，把 8 和 9 的样本分开用于校准和测试。下表汇总了**计数记忆**在三次划分中的结果。正确接受率和拒识率以全部熟悉测试样本为分母，误报率以陌生测试样本为分母。
+
+| 拒识策略 | 熟悉样本正确接受率 | 熟悉样本拒识率 | 陌生样本误报率 |
+|---|---:|---:|---:|
+| 原默认阈值 | 26.41% | 73.59% | 0.19% |
+| 校准目标 1% | 52.25% | 47.64% | 1.13% |
+| 校准目标 5% | 71.86% | 27.68% | 8.10% |
+
+强制分类准确率始终为 **93.31%**。目标仅约束校准集，独立测试中的误报率可能更高。参见[三种记忆的对照结果](results/v1.4/README.md)和[复现实验](benchmarks/classification_v14.py)。
+
+从 1.1 升级还可使用 [CPU 批量优化](results/v1.1.2/README.md)、[帧流处理](results/v1.2/README.md)、[关键帧选择](results/v1.3/README.md)、[衰减时钟](results/v1.3.1/README.md)与[双层记忆](results/v1.3.2/README.md)。用法见[中文 API 指南](docs/API.md)。
+
+## 记忆原理
 
 作者及维护者为 [IamTian-Zi](https://github.com/IamTian-Zi)。可在 [GitHub Issues](https://github.com/IamTian-Zi/MushroomNet/issues) 反馈问题。
 
@@ -78,13 +130,13 @@ python -m pip install -U mushroomnet
 python -c "import mushroomnet as mn; print(mn.__version__)"
 ```
 
-如果镜像仍返回 1.0.0，可从官方源指定安装 `python -m pip install --no-cache-dir --index-url https://pypi.org/simple mushroomnet==1.1.0`。如果提示找不到匹配版本，先看上方是否有网络超时，再用 `python -V`、`uname -m`、`getconf GNU_LIBC_VERSION` 核对环境。[Ubuntu 与 Windows 在线安装验收](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51464924742)
+如果镜像仍返回旧版，可从官方源指定安装 `python -m pip install --no-cache-dir --index-url https://pypi.org/simple mushroomnet==1.4.0`。如果提示找不到匹配版本，先看上方是否有网络超时，再用 `python -V`、`uname -m`、`getconf GNU_LIBC_VERSION` 核对环境。[Windows 与 Linux 安装验证](results/1.4.0/README.md)
 
 </details>
 
 打开 `mn-demo/report.html` 查看归巢实验。在 Colab 新建 CPU 运行时执行 `%pip install mushroomnet`，也可以[打开示例](https://colab.research.google.com/github/IamTian-Zi/MushroomNet/blob/main/examples/MushroomNet.ipynb)。用完后请断开并删除运行时。
 
-[正式版安装验证](results/1.1.0/README.md) · [预览版历史记录](results/1.0.0rc2/README.md)
+[正式版安装验证](results/1.4.0/README.md) · [预览版历史记录](results/1.0.0rc2/README.md)
 
 从源码仓库运行 `python examples/quickstart.py`，预期打印 `[0, 1, 0, 1]`。Windows 建议使用 pip 自动解析的兼容新版 NumPy，最低版本 1.23.0 在 pytest 下有[间歇性 DLL 加载问题](results/v1.0-preview/README.md)。只收到单个 wheel 时可用 `python -m pip install 路径.whl` 安装。这里及下文的 python 均指目标虚拟环境的解释器。源码安装运行 `python -m pip install .`，需要 C++17 编译器，构建系统使用 CMake 3.18 或更新版本。Windows 可用 MSVC，也可在装有 MinGW-w64 与 Ninja 的 PowerShell 中先设置 `$env:CMAKE_GENERATOR = "Ninja"` 和 `$env:CXX = "C:/msys64/ucrt64/bin/g++.exe"`。
 
@@ -101,10 +153,10 @@ scores = model.predict_batch(x)
 print(scores.argmax(axis=1).tolist())  # [0, 1, 0, 1]
 ~~~
 
-这是四个训练样本的回忆检查。若需要拒绝陌生输入，用 `model.predict_label(x[0])` 并处理返回值 `None`。安装可选模块用 `python -m pip install ".[torch]"`，已安装本地 wheel 的环境也可单独安装匹配设备的 PyTorch 2 或更高版本。
+这是四个训练样本的回忆检查。若需要拒绝陌生输入，用 `model.predict_label(x[0])` 并处理返回值 `None`。安装可选模块用 `python -m pip install "mushroomnet[torch]"`，已安装本地 wheel 的环境也可单独安装匹配设备的 PyTorch 2 或更高版本。
 
-- [使用说明和 0.9.5 迁移指南](docs/API.md)涵盖输入形状、批量训练、保存加载、PyTorch 和设备迁移。
-- [正式版验证结果](results/1.1.0/README.md)记录从 PyPI 全新安装的测试。[预览版验证结果](results/v1.0-preview/README.md)保留旧模型兼容性测试。[发布清单](docs/RELEASE.md)说明如何构建和检查发行包。
+- [使用说明与版本迁移指南](docs/API.md)涵盖输入形状、批量训练、保存加载、PyTorch 和设备迁移。
+- [正式版验证结果](results/1.4.0/README.md)记录两个平台的干净环境安装测试。[预览版验证结果](results/v1.0-preview/README.md)保留旧模型兼容性测试。[发布清单](docs/RELEASE.md)说明如何构建和检查发行包。
 - 以下各版本实验用于解释功能及复现历史数据。复现旧基准时使用对应版本的独立环境。
 
 ## v0.9.5 自动选择 Top-K 算法

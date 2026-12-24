@@ -4,6 +4,58 @@
 
 **Learn one labeled example at a time on a CPU.** MushroomNet’s [C++17 core](src/) updates a small set of associations immediately, without backpropagation or a growing collection of past inputs. Use the [Python API](python/mushroomnet/) or [C++ API](include/mushroomnet/mushroom_body.hpp) to learn after a prediction, save the model or forget a named group of observations.
 
+**[v1.4.0](https://github.com/IamTian-Zi/MushroomNet/releases/tag/v1.4.0)** · [PyPI](https://pypi.org/project/mushroomnet/1.4.0/) · [Verified packages and hashes](results/1.4.0/README.md) · [Classification results](results/v1.4/README.md)
+
+```sh
+python -m pip install -U mushroomnet
+```
+
+## Learn in batches and reject unfamiliar inputs
+
+With v1.4, you can append labeled examples with `partial_fit`, tune the rejection thresholds on separate validation data, and inspect the reason for each prediction. The CPU package only needs NumPy. PyTorch and OpenCV are optional.
+
+In this [runnable example](examples/classification.py), classes 0–2 are known, 3 and 4 supply unknown validation samples, and class 5 first appears at inference.
+
+```python
+import numpy as np
+import mushroomnet as mn
+
+rng = np.random.default_rng(42)
+def sample(labels):
+    return np.eye(6)[labels] + rng.normal(0, 0.22, (len(labels), 6))
+
+model = mn.MushroomBody(6, kc_dim=512, fan_in=3, top_k=16,
+                        output_dim=3, learning_rule="count")
+y = np.tile([0, 1, 2], 30)
+model.fit(sample(y), y)
+model.partial_fit(sample(y[:6]), y[:6])
+
+report = model.calibrate(sample(y), y, unknown_data=sample([3, 4] * 50),
+                         target_fpr=0.01)
+print(model.score(sample(y), y))
+batch = sample([0, 1, 2, 5])
+print(model.predict_labels(batch).tolist())  # [0, 1, 2, None]
+print([d.reason for d in model.decide_batch(batch)])
+```
+
+`None` means the model abstained. `score` counts an abstention as a miss. Use `reject=False` with `score` or `predict_labels` for plain argmax. Existing `predict` and `predict_batch` still return scores. Calibration updates only the thresholds. Pass `apply=False` to preview them.
+
+### What calibration changes
+
+On Digits, we trained on 0–7 and held out separate samples of 8 and 9 for calibration and testing. The table shows the **count memory** across three splits. Correct accepts and rejections use all known test samples as their denominator. False accepts use unknown test samples.
+
+| Policy | Correct accepts | Known rejected | Unknown accepted |
+|---|---:|---:|---:|
+| Original defaults | 26.41% | 73.59% | 0.19% |
+| 1% calibration target | 52.25% | 47.64% | 1.13% |
+| 5% calibration target | 71.86% | 27.68% | 8.10% |
+
+Closed-set accuracy stayed at **93.31%**. The target constrains the calibration set only. [Compare all three memory rules](results/v1.4/README.md) or [reproduce the experiment](benchmarks/classification_v14.py).
+
+Upgrading from 1.1? This release also includes [CPU batch optimizations](results/v1.1.2/README.md), [frame streams](results/v1.2/README.md), [keyframe selection](results/v1.3/README.md), [decay clocks](results/v1.3.1/README.md) and [dual memory](results/v1.3.2/README.md). See the [API guide](docs/API.en.md) for optional features.
+
+## How the memory works
+
 ![MushroomNet projects 64 pixels onto 5,000 Kenyon cells. Of the 27 selected cells, 26 match class 7.](docs/assets/architecture.svg)
 
 Each Kenyon cell sums ten fixed input connections. The model ranks the top 50, then adjusts how many to keep based on memory coverage. In this [Digits example](results/v1.1/README.md#diagram), 26 of 27 active cells match class 7. The score is a fraction of matches. Calling `learn(x, 7)` fills the one missing association in the highlighted row.
@@ -61,7 +113,7 @@ The Python package uses [pybind11](bindings/module.cpp) to call the same CPU cor
 python -m pip install mushroomnet
 ```
 
-[Version 1.1.0 on PyPI](https://pypi.org/project/mushroomnet/1.1.0/) provides wheels for standard CPython 3.10–3.14 on Windows x64 and Linux x86-64 with glibc 2.31 or later.
+[Version 1.4.0 on PyPI](https://pypi.org/project/mushroomnet/1.4.0/) provides wheels for standard CPython 3.10–3.14 on Windows x64 and Linux x86-64 with glibc 2.31 or later.
 
 <details>
 <summary>Linux installation and version checks</summary>
@@ -76,7 +128,7 @@ python -m pip install -U mushroomnet
 python -c "import mushroomnet as mn; print(mn.__version__)"
 ```
 
-If a mirror still serves 1.0.0, request the release directly with `python -m pip install --no-cache-dir --index-url https://pypi.org/simple mushroomnet==1.1.0`. If pip reports no matching distribution, check the Python version, `uname -m`, `getconf GNU_LIBC_VERSION` and any connection errors above that message. [Ubuntu and Windows install checks](https://github.com/IamTian-Zi/MushroomNet/actions/runs/51464924742)
+If a mirror serves an older version, request the release directly with `python -m pip install --no-cache-dir --index-url https://pypi.org/simple mushroomnet==1.4.0`. If pip reports no matching distribution, check the Python version, `uname -m`, `getconf GNU_LIBC_VERSION` and any connection errors above that message. [Windows and Linux installation checks](results/1.4.0/README.md)
 
 </details>
 
@@ -131,7 +183,7 @@ Compare [trained and empty memory interactively](https://iamtian-zi.github.io/Mu
 - [Python API and migration](docs/API.en.md) covers input shapes, ordered learning, rejection thresholds, named groups, checkpoints and device selection.
 - [PyTorch example](examples/torch_dataset.py) uses a Dataset and a shared, non-differentiable memory head.
 - [C++ example](examples/online.cpp) uses the standalone native library.
-- [Release verification](results/1.1.0/README.md) records installation checks and platform limits. The [research log](PROJECT_PLAN.md) and [historical experiments](README.zh-CN.md) are in Chinese.
+- [Release verification](results/1.4.0/README.md) records installation checks and platform limits. The [research log](PROJECT_PLAN.md) and [historical experiments](README.zh-CN.md) are in Chinese.
 
 ## Author and license
 

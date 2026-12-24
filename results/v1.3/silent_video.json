@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "binary",
+    "frames": 360,
+    "reasons": {
+      "written": 304,
+      "duplicate": 15,
+      "similar": 41
+    },
+    "exact": true
+  },
+  {
+    "rule": "count",
+    "frames": 360,
+    "reasons": {
+      "written": 304,
+      "duplicate": 15,
+      "similar": 41
+    },
+    "exact": true
+  },
+  {
+    "rule": "decay",
+    "frames": 360,
+    "reasons": {
+      "written": 306,
+      "duplicate": 13,
+      "similar": 41
+    },
+    "exact": true
+  }
+]

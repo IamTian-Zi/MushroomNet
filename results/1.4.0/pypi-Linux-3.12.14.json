@@ -1,0 +1,21 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.5.5",
+  "os": "Linux",
+  "arch": "x86_64",
+  "version": "1.4.0",
+  "torch_installed": false,
+  "smoke": "passed",
+  "sha256": "5a8c170a19619286afdee4eca6ed5ef841962cf5775ddb952c21f70c1be3b155",
+  "wheel": "mushroomnet-1.4.0-cp312-cp312-manylinux_2_31_x86_64.whl",
+  "source": "PyPI via pip download on Windows for Linux CPython 3.12, no version pin",
+  "installation": "offline pip install in a fresh WSL environment after direct PyPI TLS timeouts",
+  "pip_check": "passed",
+  "classification_example": "passed",
+  "homing": {
+    "matched_trials": 48,
+    "max_distance_delta": 3.885780586188048e-16,
+    "trained_arrivals": 24,
+    "empty_arrivals": 0
+  }
+}

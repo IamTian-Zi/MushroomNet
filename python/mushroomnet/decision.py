@@ -5,6 +5,8 @@ from numbers import Real
 
 import numpy as np
 
+_TOLERANCE = 1e-12
+
 
 @dataclass(frozen=True, slots=True)
 class Decision:
@@ -48,9 +50,9 @@ class RejectionPolicy:
             reason = "no_evidence"
         elif best == runner:
             reason = "tie"
-        elif familiarity + 1e-12 < self.min_familiarity:
+        elif familiarity + _TOLERANCE < self.min_familiarity:
             reason = "novel"
-        elif confidence + 1e-12 < self.min_confidence:
+        elif confidence + _TOLERANCE < self.min_confidence:
             reason = "low_confidence"
         else:
             reason = "accepted"

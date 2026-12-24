@@ -1,0 +1,3890 @@
+[
+  {
+    "clip": "bookstore2_3639",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_3639",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_3639",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_3639",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_3639",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_3639",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_7279",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_7279",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_7279",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_7279",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_7279",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_7279",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_10918",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_10918",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_10918",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_10918",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_10918",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "bookstore2_10918",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_2991",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_2991",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_2991",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_2991",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_2991",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_2991",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_5983",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_5983",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_5983",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_5983",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_5983",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_5983",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_8974",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_8974",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_8974",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_8974",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_8974",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "coupa2_8974",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "deathCircle1_3516",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "deathCircle1_3516",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "deathCircle1_3516",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 31,
+    "correct": 31,
+    "wrong": 0,
+    "hit": true,
+    "first": 2,
+    "any_accept": true,
+    "during": 3,
+    "first_after": true,
+    "post_correct": 17
+  },
+  {
+    "clip": "deathCircle1_3516",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 31,
+    "correct": 31,
+    "wrong": 0,
+    "hit": true,
+    "first": 2,
+    "any_accept": true,
+    "during": 3,
+    "first_after": true,
+    "post_correct": 17
+  },
+  {
+    "clip": "deathCircle1_3516",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 31,
+    "correct": 31,
+    "wrong": 0,
+    "hit": true,
+    "first": 2,
+    "any_accept": true,
+    "during": 3,
+    "first_after": true,
+    "post_correct": 14
+  },
+  {
+    "clip": "deathCircle1_3516",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 36,
+    "correct": 36,
+    "wrong": 0,
+    "hit": true,
+    "first": 2,
+    "any_accept": true,
+    "during": 3,
+    "first_after": true,
+    "post_correct": 19
+  },
+  {
+    "clip": "deathCircle1_7032",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "deathCircle1_7032",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "deathCircle1_7032",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 30,
+    "correct": 30,
+    "wrong": 0,
+    "hit": true,
+    "first": 1,
+    "any_accept": true,
+    "during": 3,
+    "first_after": false,
+    "post_correct": 10
+  },
+  {
+    "clip": "deathCircle1_7032",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 30,
+    "correct": 30,
+    "wrong": 0,
+    "hit": true,
+    "first": 1,
+    "any_accept": true,
+    "during": 3,
+    "first_after": false,
+    "post_correct": 10
+  },
+  {
+    "clip": "deathCircle1_7032",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 2,
+    "correct": 2,
+    "wrong": 0,
+    "hit": true,
+    "first": 5,
+    "any_accept": true,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 1
+  },
+  {
+    "clip": "deathCircle1_7032",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 2,
+    "correct": 2,
+    "wrong": 0,
+    "hit": true,
+    "first": 5,
+    "any_accept": true,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 1
+  },
+  {
+    "clip": "deathCircle1_10548",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "deathCircle1_10548",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "deathCircle1_10548",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 23,
+    "correct": 23,
+    "wrong": 0,
+    "hit": true,
+    "first": 11,
+    "any_accept": true,
+    "during": 2,
+    "first_after": true,
+    "post_correct": 12
+  },
+  {
+    "clip": "deathCircle1_10548",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 23,
+    "correct": 23,
+    "wrong": 0,
+    "hit": true,
+    "first": 11,
+    "any_accept": true,
+    "during": 2,
+    "first_after": true,
+    "post_correct": 12
+  },
+  {
+    "clip": "deathCircle1_10548",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 1,
+    "correct": 1,
+    "wrong": 0,
+    "hit": true,
+    "first": 33,
+    "any_accept": true,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 1
+  },
+  {
+    "clip": "deathCircle1_10548",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 2,
+    "correct": 2,
+    "wrong": 0,
+    "hit": true,
+    "first": 24,
+    "any_accept": true,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 2
+  },
+  {
+    "clip": "gates1_2251",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_2251",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_2251",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_2251",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_2251",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_2251",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_4503",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_4503",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_4503",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_4503",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_4503",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_4503",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_6754",
+    "seed": 123,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_6754",
+    "seed": 123,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_6754",
+    "seed": 456,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_6754",
+    "seed": 456,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_6754",
+    "seed": 789,
+    "config": "always",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "gates1_6754",
+    "seed": 789,
+    "config": "both",
+    "group": "cross",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_2842",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_2842",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_2842",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_2842",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_2842",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_2842",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_5684",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_5684",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_5684",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_5684",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_5684",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_5684",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_8526",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_8526",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_8526",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_8526",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_8526",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang0_8526",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_3359",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_3359",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_3359",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_3359",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_3359",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_3359",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_6719",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_6719",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_6719",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_6719",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_6719",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_6719",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_10078",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_10078",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_10078",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_10078",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_10078",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "hyang1_10078",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_379",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_379",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_379",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_379",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_379",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_379",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_759",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_759",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_759",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_759",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_759",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_759",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_1138",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_1138",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_1138",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_1138",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_1138",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little0_1138",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_3517",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_3517",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_3517",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_3517",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_3517",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_3517",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_7035",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_7035",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_7035",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_7035",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_7035",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_7035",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_10552",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_10552",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_10552",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_10552",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_10552",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "little1_10552",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_3170",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_3170",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_3170",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_3170",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_3170",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_3170",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_6340",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_6340",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_6340",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_6340",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_6340",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_6340",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_9510",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_9510",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_9510",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_9510",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_9510",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus0_9510",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_3170",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_3170",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_3170",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_3170",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_3170",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_3170",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_6340",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_6340",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_6340",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_6340",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_6340",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_6340",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_9510",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_9510",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_9510",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_9510",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_9510",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "nexus1_9510",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_127",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_127",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_127",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_127",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_127",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_127",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_254",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_254",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_254",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_254",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_254",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_254",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_381",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_381",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_381",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_381",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_381",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad0_381",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_127",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_127",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_127",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_127",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_127",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_127",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_254",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_254",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_254",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_254",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_254",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_254",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_381",
+    "seed": 123,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_381",
+    "seed": 123,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_381",
+    "seed": 456,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_381",
+    "seed": 456,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_381",
+    "seed": 789,
+    "config": "always",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  },
+  {
+    "clip": "quad1_381",
+    "seed": 789,
+    "config": "both",
+    "group": "campus",
+    "reasons": {
+      "matched": 48
+    },
+    "accepted": 0,
+    "correct": 0,
+    "wrong": 0,
+    "hit": false,
+    "first": null,
+    "any_accept": false,
+    "during": 0,
+    "first_after": false,
+    "post_correct": 0
+  }
+]

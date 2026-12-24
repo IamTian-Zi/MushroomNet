@@ -1,0 +1,2774 @@
+{
+  "same": {
+    "clean": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 2961,
+        "accepted": 2961,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "during": 189,
+        "first_after": 63,
+        "post_correct": 1575
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 3384,
+        "accepted": 3384,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "during": 216,
+        "first_after": 72,
+        "post_correct": 1800
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 3384,
+        "accepted": 3384,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "during": 216,
+        "first_after": 72,
+        "post_correct": 1800
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 3246,
+        "accepted": 3246,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "during": 207,
+        "first_after": 72,
+        "post_correct": 1704
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 3198,
+        "accepted": 3198,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "during": 206,
+        "first_after": 70,
+        "post_correct": 1710
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 2826,
+        "accepted": 2826,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "during": 180,
+        "first_after": 63,
+        "post_correct": 1491
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 2565,
+        "accepted": 2565,
+        "wrong": 0,
+        "hit": 61,
+        "any_accept": 61,
+        "during": 168,
+        "first_after": 57,
+        "post_correct": 1369
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 2709,
+        "accepted": 2709,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 1512
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 3096,
+        "accepted": 3096,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 1728
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 3096,
+        "accepted": 3096,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 1728
+      }
+    }
+  },
+  "cross": {
+    "clean": {
+      "base": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 118,
+        "accepted": 118,
+        "wrong": 0,
+        "hit": 6,
+        "any_accept": 6,
+        "during": 11,
+        "first_after": 3,
+        "post_correct": 55
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "hit": 3,
+        "any_accept": 3,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 109,
+        "accepted": 109,
+        "wrong": 0,
+        "hit": 5,
+        "any_accept": 5,
+        "during": 8,
+        "first_after": 1,
+        "post_correct": 60
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1728,
+        "clips": 36,
+        "correct": 103,
+        "accepted": 103,
+        "wrong": 0,
+        "hit": 6,
+        "any_accept": 6,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 51
+      }
+    }
+  },
+  "bookstore2": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "coupa2": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "deathCircle1": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 118,
+        "accepted": 118,
+        "wrong": 0,
+        "hit": 6,
+        "any_accept": 6,
+        "during": 11,
+        "first_after": 3,
+        "post_correct": 55
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "hit": 3,
+        "any_accept": 3,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 109,
+        "accepted": 109,
+        "wrong": 0,
+        "hit": 5,
+        "any_accept": 5,
+        "during": 8,
+        "first_after": 1,
+        "post_correct": 60
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 103,
+        "accepted": 103,
+        "wrong": 0,
+        "hit": 6,
+        "any_accept": 6,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 51
+      }
+    }
+  },
+  "gates1": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "campus": {
+    "clean": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 3456,
+        "clips": 72,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "similar": {
+    "clean": {
+      "base": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1152,
+        "clips": 24,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "vis": {
+    "clean": {
+      "base": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 1008,
+        "clips": 21,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "known": {
+    "clean": {
+      "base": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "local": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 1838,
+        "accepted": 1838,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "during": 120,
+        "first_after": 39,
+        "post_correct": 892
+      },
+      "replay": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 1854,
+        "accepted": 1854,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "during": 118,
+        "first_after": 38,
+        "post_correct": 907
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 1406,
+        "accepted": 1406,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "during": 85,
+        "first_after": 30,
+        "post_correct": 552
+      },
+      "replay": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 1397,
+        "accepted": 1397,
+        "wrong": 0,
+        "hit": 50,
+        "any_accept": 50,
+        "during": 88,
+        "first_after": 31,
+        "post_correct": 564
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 867,
+        "accepted": 867,
+        "wrong": 0,
+        "hit": 27,
+        "any_accept": 27,
+        "during": 57,
+        "first_after": 18,
+        "post_correct": 450
+      },
+      "replay": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 870,
+        "accepted": 870,
+        "wrong": 0,
+        "hit": 25,
+        "any_accept": 25,
+        "during": 55,
+        "first_after": 18,
+        "post_correct": 450
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      },
+      "local": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 1673,
+        "accepted": 1673,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 847
+      },
+      "replay": {
+        "frames": 3024,
+        "clips": 63,
+        "correct": 1698,
+        "accepted": 1698,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 869
+      }
+    }
+  },
+  "uav0000086_00000_v": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 150,
+        "accepted": 150,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 12,
+        "first_after": 3,
+        "post_correct": 9
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 126,
+        "accepted": 126,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 10,
+        "first_after": 2,
+        "post_correct": 2
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 156,
+        "accepted": 156,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 12,
+        "first_after": 3,
+        "post_correct": 15
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 135,
+        "accepted": 135,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 11,
+        "first_after": 3,
+        "post_correct": 8
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 21,
+        "accepted": 21,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 3,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 24,
+        "accepted": 24,
+        "wrong": 0,
+        "hit": 7,
+        "any_accept": 7,
+        "during": 1,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 129,
+        "accepted": 129,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 114,
+        "accepted": 114,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "uav0000117_02622_v": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "uav0000137_00458_v": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 269,
+        "accepted": 269,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 18,
+        "first_after": 9,
+        "post_correct": 80
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 268,
+        "accepted": 268,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 22,
+        "first_after": 8,
+        "post_correct": 81
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      }
+    }
+  },
+  "other": {
+    "clean": {
+      "base": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 4032,
+        "clips": 84,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    }
+  },
+  "uav0000182_00000_v": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 49,
+        "accepted": 49,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 9
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 62,
+        "accepted": 62,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 13
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 118,
+        "accepted": 118,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 1,
+        "first_after": 0,
+        "post_correct": 7
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 135,
+        "accepted": 135,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 1,
+        "first_after": 2,
+        "post_correct": 24
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 49,
+        "accepted": 49,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 9
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 62,
+        "accepted": 62,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 13
+      }
+    }
+  },
+  "uav0000268_05773_v": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      }
+    }
+  },
+  "uav0000305_00000_v": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 423,
+        "accepted": 423,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 225
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 387,
+        "accepted": 387,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 216
+      }
+    }
+  },
+  "uav0000339_00001_v": {
+    "clean": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 370,
+        "accepted": 370,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 199
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 397,
+        "accepted": 397,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 27,
+        "first_after": 9,
+        "post_correct": 217
+      }
+    },
+    "mask25": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 17,
+        "accepted": 17,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 13,
+        "accepted": 13,
+        "wrong": 0,
+        "hit": 5,
+        "any_accept": 5,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 1
+      }
+    },
+    "mask50": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      }
+    },
+    "drop3": {
+      "base": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 0
+      },
+      "local": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 334,
+        "accepted": 334,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 190
+      },
+      "replay": {
+        "frames": 432,
+        "clips": 9,
+        "correct": 361,
+        "accepted": 361,
+        "wrong": 0,
+        "hit": 9,
+        "any_accept": 9,
+        "during": 0,
+        "first_after": 0,
+        "post_correct": 208
+      }
+    }
+  }
+}

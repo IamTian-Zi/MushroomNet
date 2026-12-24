@@ -1,6 +1,7 @@
 """Sparse associative memory with a C++17 implementation."""
 
 from importlib.metadata import version
+import math
 from numbers import Real
 from pathlib import Path
 import struct
@@ -11,9 +12,10 @@ import numpy as np
 
 from . import _core
 from .decision import Decision, RejectionPolicy
+from .calibration import CalibrationResult, _calibrate, _check_options
 
 __all__ = ["MushroomBody", "ForwardState", "Decision", "RejectionPolicy", "load",
-           "Trainer", "ReplayInfo", "EpochStats"]
+           "Trainer", "ReplayInfo", "EpochStats", "CalibrationResult"]
 __version__ = version("mushroomnet")
 
 # Frozen validation choices for the visual homing task, with decay=0.95.
@@ -201,7 +203,8 @@ class MushroomBody:
 
     def __init__(self, input_dim=750, kc_dim=5000, fan_in=10, top_k=50,
                  output_dim=2, learning_rule="binary", seed=123, *, wiring=None, decay=None,
-                 adaptive_k=True, min_k=None, policy=None, topk_algorithm="auto"):
+                 adaptive_k=True, min_k=None, policy=None, topk_algorithm="auto",
+                 decay_mode="writes"):
         if policy is not None and not isinstance(policy, RejectionPolicy):
             raise TypeError("policy must be a RejectionPolicy")
         d = _integer("input_dim", input_dim)
@@ -221,6 +224,10 @@ class MushroomBody:
         self._policy = _DEFAULT_POLICIES[learning_rule] if policy is None else policy
         if decay is not None and learning_rule != "decay":
             raise ValueError("decay is only applicable to learning_rule='decay'")
+        if not isinstance(decay_mode, str) or decay_mode not in ("writes", "frames", "time"):
+            raise ValueError("decay_mode must be writes, frames or time")
+        if decay_mode != "writes" and learning_rule != "decay":
+            raise ValueError("external decay clocks require learning_rule='decay'")
         if decay is None:
             decay = 0.95
         if isinstance(decay, bool) or not isinstance(decay, Real):
@@ -240,7 +247,7 @@ class MushroomBody:
         self._learning_rule = learning_rule
         self._decay = float(decay) if learning_rule == "decay" else None
         self._model = _core.MushroomBody(d, n, f, k, m, seed, wiring, learning_rule, float(decay),
-                                         adaptive_k, min_k)
+                                         adaptive_k, min_k, decay_mode)
         self.topk_algorithm = topk_algorithm
 
     @property
@@ -308,8 +315,30 @@ class MushroomBody:
 
     @property
     def decay(self):
-        """Retention per successful write, or None when discounting is disabled."""
+        """Retention per write, input frame or second, or None for non-decaying rules."""
         return self._decay
+
+    @property
+    def decay_mode(self):
+        """The decay clock. Stream processors drive frame and time modes."""
+        return self._model.decay_mode
+
+    def advance_decay(self, *, frames=None, seconds=None):
+        """Advance an external clock without learning. Direct model calls use snapshots."""
+        if self.decay_mode == "frames" and seconds is None and frames is not None:
+            if isinstance(frames, bool) or not isinstance(frames, (int, np.integer)) or frames < 0:
+                raise ValueError("frames must be a nonnegative integer")
+            ticks = int(frames)
+        elif self.decay_mode == "time" and frames is None and seconds is not None:
+            if (isinstance(seconds, bool) or not isinstance(seconds, Real) or
+                    not math.isfinite(seconds) or seconds < 0):
+                raise ValueError("seconds must be finite and nonnegative")
+            ticks = round(float(seconds) * 1e9)
+        else:
+            raise ValueError("pass frames for frame mode or seconds for time mode")
+        if ticks > (1 << 64) - 1:
+            raise OverflowError("decay clock exhausted")
+        self._model.advance_decay(ticks)
 
     def _features(self, x):
         if not isinstance(x, np.ndarray) or x.dtype.type not in (np.float32, np.float64):
@@ -365,6 +394,12 @@ class MushroomBody:
         execution or simd=False to force scalar projection. No input mutation
         or concurrent model updates are supported while inference is running.
         """
+        matrix, threads, simd = self._inference_inputs(x, threads, simd)
+        if self._backend is not None:
+            return self._backend.predict(self, matrix).cpu().numpy()
+        return self._model.predict_batch(matrix, threads, simd)
+
+    def _inference_inputs(self, x, threads, simd):
         threads = _integer("threads", threads, 0)
         if not isinstance(simd, (bool, np.bool_)):
             raise TypeError("simd must be a boolean")
@@ -373,9 +408,63 @@ class MushroomBody:
         if x.ndim != 2 or x.shape[1] != self._input_dim:
             raise ValueError(f"expected x shape (rows, {self._input_dim})")
         matrix = np.require(x, dtype=x.dtype.type, requirements=["C", "A"])
-        if self._backend is not None:
-            return self._backend.predict(self, matrix).cpu().numpy()
-        return self._model.predict_batch(matrix, threads, bool(simd))
+        return matrix, threads, bool(simd)
+
+    def _decision_inputs(self, x, threads, simd):
+        matrix, threads, simd = self._inference_inputs(self._batch_features(x), threads, simd)
+        if self._backend is None:
+            return self._model.decision_inputs(matrix, threads, simd)
+        # Project the batch on device, keep the same ordered read as forward().
+        scores = np.empty((len(matrix), self.output_dim), dtype=np.float64)
+        hits = np.empty_like(scores)
+        for i, ids in enumerate(self._candidates(matrix)):
+            frame = self._projected(ids)
+            scores[i], hits[i] = frame.output, frame.coverage
+        return scores, hits
+
+    def decide_batch(self, x, *, policy=None, threads=0, simd=True) -> list[Decision]:
+        """Read without learning. Each decision matches forward(row).decide(policy)."""
+        if policy is None:
+            policy = self.policy
+        if not isinstance(policy, RejectionPolicy):
+            raise TypeError("policy must be a RejectionPolicy")
+        scores, hits = self._decision_inputs(x, threads, simd)
+        return [policy._evaluate(row, coverage) for row, coverage in zip(scores, hits)]
+
+    def predict_labels(self, x, *, reject=True, threads=0, simd=True):
+        """Return labels with None for abstentions. reject=False uses plain argmax."""
+        if type(reject) is not bool:
+            raise TypeError("reject must be a boolean")
+        if not reject:
+            return self.predict_batch(self._batch_features(x), threads=threads, simd=simd).argmax(axis=1)
+        decisions = self.decide_batch(x, threads=threads, simd=simd)
+        return np.asarray([d.label for d in decisions], dtype=object)
+
+    def score(self, x, y, *, reject=True, threads=0, simd=True) -> float:
+        """Fraction correct over all labeled inputs. Abstentions count as misses."""
+        rows, labels = self._training_inputs(x, y, None)
+        if not len(rows):
+            raise ValueError("score requires at least one sample")
+        predicted = self.predict_labels(rows, reject=reject, threads=threads, simd=simd)
+        return float(np.mean(predicted == labels))
+
+    def calibrate(self, x, y, *, unknown_data, target_fpr=.01, apply=True,
+                  threads=0, simd=True) -> CalibrationResult:
+        """Tune on independent known and unknown validation data, never on test data.
+
+        Maximize correct known accepts subject to the empirical false-positive cap.
+        Only the rejection policy can change. Use apply=False to preview.
+        """
+        _check_options(target_fpr, apply)
+        rows, labels = self._training_inputs(x, y, None)
+        other = self._batch_features(unknown_data)
+        if not len(rows) or not len(other):
+            raise ValueError("calibration needs both known and unknown validation samples")
+        result = _calibrate(self._decision_inputs(rows, threads, simd), labels,
+                            self._decision_inputs(other, threads, simd), float(target_fpr), apply)
+        if apply:
+            self._policy = result.policy
+        return result
 
     def _batch_features(self, x):
         if not isinstance(x, np.ndarray) or x.dtype.type not in (np.float32, np.float64, np.uint8):
@@ -442,6 +531,10 @@ class MushroomBody:
         self._train_rows(x, y, group, False)
         return self
 
+    def partial_fit(self, x, y, *, group=None):
+        """Append one labeled batch in order. Like fit(), never clears memory."""
+        return self.fit(x, y, group=group)
+
     def learn_batch(self, x, y, *, group=None):
         """Return each row's scores just before its write. Earlier writes are visible."""
         return self._train_rows(x, y, group, True)
@@ -493,6 +586,8 @@ class MushroomBody:
     def stats(self):
         """Report writes, activation, occupancy, binary saturation and storage bytes."""
         result = dict(self._model.stats(), learning_rule=self.learning_rule, decay=self.decay)
+        if self.learning_rule == "decay":
+            result.update(decay_mode=self.decay_mode, decay_ticks=self._model.decay_ticks)
         if self._backend is not None:
             from ._cuda import ParallelBackend
             result.update(device=self.device, device_bytes=self._backend.storage_bytes,

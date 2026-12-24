@@ -31,6 +31,9 @@ for rule in ("binary", "count", "decay"):
     assert model.device == "cpu" and model.adaptive_k and model.topk_algorithm == "auto"
     mn.Trainer(model).fit([(x, y)])
     scores = model.predict_batch(x)
+    assert model.decide_batch(x) == [model.forward(row).decide() for row in x]
+    assert model.score(x, y, reject=False) == (scores.argmax(1) == y).mean()
+    assert model.predict_labels(x).tolist() == [model.predict_label(row) for row in x]
     np.testing.assert_array_equal(scores, np.stack([model.predict(row) for row in x]))
     np.testing.assert_array_equal(scores, model.predict_images(x.reshape(4, 2, 2).astype("uint8")))
     with TemporaryDirectory() as work:

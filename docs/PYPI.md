@@ -8,6 +8,10 @@ Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses
 
 MushroomNet is a sparse associative memory for online classification. A fixed projection selects a small set of active Kenyon cells for each input. Learning updates their associations in input order. Choose binary familiarity, counts or exponentially decaying counts.
 
+## Classification in 1.4
+
+Append batches with `partial_fit`, read class IDs or abstentions with `predict_labels`, and inspect individual reasons with `decide_batch`. Use `score(X, y, reject=False)` for closed-set accuracy. Call `model.calibrate(X_val, y_val, unknown_data=X_unknown, target_fpr=.01)` with separate validation data to update the rejection policy. The target bounds false accepts on that validation set only. Test on independent data before deployment.
+
 ## One pass on a laptop CPU
 
 A single binary memory with 5,000 Kenyon cells learns all ten digit labels in one pass. A label update changes only the selected associations. The model keeps a fixed table of connections and weights, so ungrouped training needs no growing archive of examples.

@@ -18,7 +18,7 @@ def metadata(data, version):
     require(msg["Requires-Python"] == ">=3.10", "Python floor changed")
     require(msg["License-Expression"] == "Apache-2.0", "missing SPDX license")
     require(msg.get_all("License-File") == ["LICENSE"], "missing license metadata")
-    if version in ("1.0.0", "1.1.0"):
+    if version in ("1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.2.0", "1.3.0", "1.3.1", "1.3.2", "1.4.0"):
         require(msg["Author"] == msg["Maintainer"] == "IamTian-Zi", "missing author")
         require("Development Status :: 5 - Production/Stable" in msg.get_all("Classifier", []),
                 "incorrect release classifier")
@@ -26,7 +26,11 @@ def metadata(data, version):
                 msg.get_all("Project-URL", []), "missing homepage")
     deps = msg.get_all("Requires-Dist", [])
     require([dep for dep in deps if ";" not in dep] == ["numpy>=1.23"], deps)
-    require(set(msg.get_all("Provides-Extra", [])) == {"torch", "test", "experiments"}, deps)
+    extras = {"torch", "test", "experiments"}
+    if version in ("1.2.0", "1.3.0", "1.3.1", "1.3.2", "1.4.0"):
+        extras.add("video")
+        require(any(d.startswith("opencv-python-headless") and "video" in d for d in deps), deps)
+    require(set(msg.get_all("Provides-Extra", [])) == extras, deps)
     require(msg["Description-Content-Type"] == "text/markdown", "missing Markdown description")
     return sorted(deps)
 
@@ -61,6 +65,13 @@ def check(folder, version):
                    for name in names if name.startswith("python/mushroomnet/")}
         for asset in ("__init__.py", "parallel.cu", "topk_filter.cuh", "homing_report.html"):
             require("mushroomnet/" + asset in package, asset)
+        if version in ("1.2.0", "1.3.0", "1.3.1", "1.3.2", "1.4.0"):
+            require("mushroomnet/stream.py" in package, "missing video streaming module")
+        if version in ("1.3.2", "1.4.0"):
+            require("mushroomnet/dual.py" in package, "missing dual memory module")
+            require("mushroomnet/local.py" in package, "missing local memory module")
+        if version == "1.4.0":
+            require("mushroomnet/calibration.py" in package, "missing calibration module")
     for wheel in wheels:
         require(wheel.name.startswith(prefix + "-cp"), wheel.name)
         with zipfile.ZipFile(wheel) as archive:

@@ -1,0 +1,722 @@
+[
+  {
+    "routes": 1,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.12440000000000001,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 97,
+    "occupancy": 0.1197,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 123,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.12440000000000001,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 123,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 97,
+    "occupancy": 0.1197,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.1437,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 96,
+    "occupancy": 0.1295,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.1264,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 99,
+    "occupancy": 0.1215,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 456,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.1264,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 456,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 99,
+    "occupancy": 0.1215,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.1454,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 98,
+    "occupancy": 0.13269999999999998,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.1314,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 97,
+    "occupancy": 0.1254,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 789,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.1314,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 789,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 97,
+    "occupancy": 0.1254,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 768,
+    "writes": 768,
+    "occupancy": 0.1508,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 1,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 768,
+    "writes": 96,
+    "occupancy": 0.1371,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.28659999999999997,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 406,
+    "occupancy": 0.2765,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 123,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.28659999999999997,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 123,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 406,
+    "occupancy": 0.2765,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.3352,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 387,
+    "occupancy": 0.3171,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.2821,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 404,
+    "occupancy": 0.2724,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 456,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.2821,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 456,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 404,
+    "occupancy": 0.2724,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.3325,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 388,
+    "occupancy": 0.3147,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.2945,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 411,
+    "occupancy": 0.2833,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 789,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.2945,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 789,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 411,
+    "occupancy": 0.2833,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 3072,
+    "writes": 3072,
+    "occupancy": 0.3412,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 4,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 3072,
+    "writes": 389,
+    "occupancy": 0.3222,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.3625,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 824,
+    "occupancy": 0.34919999999999995,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 123,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.3625,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 123,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 824,
+    "occupancy": 0.34919999999999995,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.4222,
+    "first_accuracy": 0.5555555555555556
+  },
+  {
+    "routes": 8,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 773,
+    "occupancy": 0.4063,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.3533,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 820,
+    "occupancy": 0.3399,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 456,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.3533,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 456,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 820,
+    "occupancy": 0.3399,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.4144,
+    "first_accuracy": 0.625
+  },
+  {
+    "routes": 8,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 778,
+    "occupancy": 0.3967,
+    "first_accuracy": 0.9583333333333334
+  },
+  {
+    "routes": 8,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.3691,
+    "first_accuracy": 0.9722222222222222
+  },
+  {
+    "routes": 8,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 835,
+    "occupancy": 0.3538,
+    "first_accuracy": 0.9861111111111112
+  },
+  {
+    "routes": 8,
+    "seed": 789,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.3691,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 789,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 835,
+    "occupancy": 0.3538,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 8,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 6144,
+    "writes": 6144,
+    "occupancy": 0.4252,
+    "first_accuracy": 0.625
+  },
+  {
+    "routes": 8,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 6144,
+    "writes": 778,
+    "occupancy": 0.40659999999999996,
+    "first_accuracy": 0.9861111111111112
+  },
+  {
+    "routes": 16,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.4226,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 123,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1656,
+    "occupancy": 0.4062,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 123,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.4226,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 123,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1656,
+    "occupancy": 0.4062,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.49239999999999995,
+    "first_accuracy": 0.9861111111111112
+  },
+  {
+    "routes": 16,
+    "seed": 123,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1547,
+    "occupancy": 0.476,
+    "first_accuracy": 0.8333333333333334
+  },
+  {
+    "routes": 16,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.4183,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 456,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1658,
+    "occupancy": 0.4021,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 456,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.4183,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 456,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1658,
+    "occupancy": 0.4021,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.4867,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 456,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1558,
+    "occupancy": 0.4687,
+    "first_accuracy": 0.8194444444444444
+  },
+  {
+    "routes": 16,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.4284,
+    "first_accuracy": 0.9583333333333334
+  },
+  {
+    "routes": 16,
+    "seed": 789,
+    "rule": "binary",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1674,
+    "occupancy": 0.4112,
+    "first_accuracy": 0.9861111111111112
+  },
+  {
+    "routes": 16,
+    "seed": 789,
+    "rule": "count",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.4284,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 789,
+    "rule": "count",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1674,
+    "occupancy": 0.4112,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "all",
+    "inputs": 12288,
+    "writes": 12288,
+    "occupancy": 0.49560000000000004,
+    "first_accuracy": 1.0
+  },
+  {
+    "routes": 16,
+    "seed": 789,
+    "rule": "decay",
+    "policy": "both",
+    "inputs": 12288,
+    "writes": 1562,
+    "occupancy": 0.4771,
+    "first_accuracy": 0.9305555555555556
+  }
+]

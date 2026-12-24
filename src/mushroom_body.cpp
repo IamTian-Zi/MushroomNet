@@ -44,6 +44,9 @@ MushroomBody::MushroomBody(Config c, const Indices* wiring) : config_(c) {
         wiring_.emplace<Indices>();
     if (!std::isfinite(c.decay) || c.decay < 0 || c.decay > 1)
         throw std::invalid_argument("decay must be in [0, 1]");
+    if (c.decay_mode != DecayMode::Writes && (c.rule != LearningRule::Decay ||
+        (c.decay_mode != DecayMode::Frames && c.decay_mode != DecayMode::Time)))
+        throw std::invalid_argument("invalid decay mode for learning rule");
     const auto n_weights = checked_size(c.output_dim, c.kc_dim,
         c.rule == LearningRule::Binary ? 1 : sizeof(std::uint64_t));
     std::visit([&](auto& table) {
@@ -93,7 +96,7 @@ Index MushroomBody::select_k(const Indices& candidates) const {
             switch (config_.rule) {
             case LearningRule::Binary: hits += weights_[i] == 0; break;
             case LearningRule::Count: hits += counts_[i] != 0; break;
-            case LearningRule::Decay: hits += std::min(1.0, discounted(i, samples_seen_)); break;
+            case LearningRule::Decay: hits += std::min(1.0, discounted(i, decay_ticks())); break;
             }
         }
         best = std::max(best, hits);
@@ -123,7 +126,20 @@ double MushroomBody::discounted(std::size_t index, std::uint64_t now) const {
 double MushroomBody::age_mass(double value, std::uint64_t age) const {
     if (!age || !value || config_.decay == 1)
         return value;
-    return value * std::pow(config_.decay, static_cast<double>(age));
+    double units = static_cast<double>(age);
+    if (config_.decay_mode == DecayMode::Time) units /= 1e9;
+    return value * std::pow(config_.decay, units);
+}
+
+void MushroomBody::advance_decay(std::uint64_t ticks) {
+    if (config_.decay_mode == DecayMode::Writes)
+        throw std::invalid_argument("only external decay clocks can be advanced");
+    if (ticks > std::numeric_limits<std::uint64_t>::max() - elapsed_)
+        throw std::overflow_error("decay clock exhausted");
+    if (ticks) {
+        elapsed_ += ticks;
+        ++revision_;  // Invalidate device mirrors even when there was no write.
+    }
 }
 
 void MushroomBody::remember(const Indices& active, Index label, const std::string& group) {
@@ -153,9 +169,9 @@ void MushroomBody::write_selected(const Indices& active, Index label, const std:
             auto& trace = layer->traces[index];
             if (config_.rule == LearningRule::Decay) {
                 if (!layer->consolidated)
-                    trace.mass = age_mass(trace.mass, samples_seen_ - trace.last);
+                    trace.mass = age_mass(trace.mass, decay_ticks() - trace.last);
                 trace.mass += 1;
-                trace.last = samples_seen_;
+                trace.last = decay_ticks();
             } else if (config_.rule == LearningRule::Count) {
                 ++trace.count;
             }
@@ -181,9 +197,8 @@ void MushroomBody::write_selected(const Indices& active, Index label, const std:
             ++counts_[index];
             break;
         case LearningRule::Decay:
-            // Lazy equivalent of scaling every channel on each successful write.
-            discounted_counts_[index] = discounted(index, samples_seen_) + 1.0;
-            last_write_[index] = samples_seen_;
+            discounted_counts_[index] = discounted(index, decay_ticks()) + 1.0;
+            last_write_[index] = decay_ticks();
             break;
         }
     }
@@ -219,7 +234,7 @@ Values MushroomBody::read_selected(const Indices& active, bool normalized, Value
             break;
         case LearningRule::Decay:
             for (Index j : active) {
-                const auto value = discounted(offset + j, samples_seen_);
+                const auto value = discounted(offset + j, decay_ticks());
                 sum += value;
                 if (coverage)
                     hits += std::min(1.0, value);
@@ -286,6 +301,7 @@ void MushroomBody::clear_memory() {
     groups_.clear();
     protected_ = {};
     samples_seen_ = 0;
+    elapsed_ = 0;
     written_k_ = 0;
 }
 
@@ -327,8 +343,8 @@ void MushroomBody::rebuild() {
             case LearningRule::Count: counts_[i] += trace.count; break;
             case LearningRule::Decay:
                 discounted_counts_[i] += layer.consolidated ? trace.mass :
-                    age_mass(trace.mass, samples_seen_ - trace.last);
-                last_write_[i] = samples_seen_;
+                    age_mass(trace.mass, decay_ticks() - trace.last);
+                last_write_[i] = decay_ticks();
                 break;
             }
         }
@@ -346,8 +362,8 @@ void MushroomBody::set_consolidated(const std::string& group, bool enabled) {
         for (auto pos = layer.traces.begin(); pos != layer.traces.end();) {
             auto& trace = pos->second;
             if (enabled)
-                trace.mass = age_mass(trace.mass, samples_seen_ - trace.last);
-            trace.last = samples_seen_;
+                trace.mass = age_mass(trace.mass, decay_ticks() - trace.last);
+            trace.last = decay_ticks();
             // An expired trace must never block a fresh association.
             if (trace.mass == 0)
                 pos = layer.traces.erase(pos);
@@ -433,7 +449,7 @@ Values MushroomBody::decayed_weights() const {
         throw std::logic_error("decayed weights require decay memory");
     Values result(discounted_counts_.size());
     for (std::size_t i = 0; i < result.size(); ++i)
-        result[i] = discounted(i, samples_seen_);
+        result[i] = discounted(i, decay_ticks());
     return result;
 }
 
@@ -447,7 +463,7 @@ Values MushroomBody::occupancy() const {
             switch (config_.rule) {
             case LearningRule::Binary: used += weights_[i] == 0; break;
             case LearningRule::Count: used += counts_[i] != 0; break;
-            case LearningRule::Decay: used += discounted(i, samples_seen_) > 0; break;
+            case LearningRule::Decay: used += discounted(i, decay_ticks()) > 0; break;
             }
         }
         result[ch] = static_cast<double>(used) / config_.kc_dim;

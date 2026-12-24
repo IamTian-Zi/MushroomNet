@@ -1,0 +1,187 @@
+{
+  "old": [
+    {
+      "version": "1.1.0",
+      "records": [
+        {
+          "file": "1.1.0-binary.mnet",
+          "initial": "e0dbbf0e0ea7d990eba2267bffa8897f444ab8041f50ac1d0e21a21b803e0c3b",
+          "scores": "81aabeb00dde955a159733b72e10f8f40fe8dc4f24c78f670a568c93209ade60",
+          "decisions": "fe468d775e2e80b208b4b702c5c252f0f017cf3427cf9958e98bd6a76351cf13",
+          "updates": "a92bbe1115b48b9c8b30e84b87987bcfa1c68b6d738667c00acbd88e7654c2f4",
+          "continued": "5f3ef3412153b7b9267054f76bfcdbc25754275192200b519dacde1395cc3936"
+        },
+        {
+          "file": "1.1.0-count.mnet",
+          "initial": "cb92081cd9333004c498c552dbec42f095a410abf7bdc5c533cba21940b4a177",
+          "scores": "b66ce52994d2393357c73bb2b33b530adb4f4d18cfaa177c32c338a259659548",
+          "decisions": "aca4010e0d7fd1e6ea79e6597200ca1c33674ae77862fd9d49275331c19065e6",
+          "updates": "390fa66604207f73594e93173cd7e465518bd0b5d13209ba692612714f4f4058",
+          "continued": "3611576f3effecdbff17d097ead2d6c1320f7216396df06a2915c88fa4ea9034"
+        },
+        {
+          "file": "1.1.0-decay.mnet",
+          "initial": "263fef49aeb4844211c1272204f25da400649dbc962b7db10e1a8ac7fb7b6349",
+          "scores": "d89f36d8d1322c2061a48bb9da95049181ab023554b11ecd89a0b535123f2a2a",
+          "decisions": "e1d583fe31e6fd634390ebeea4f1d44ae9a35870d46c783a8cd300fb5d6acda8",
+          "updates": "231458ba17786b21f6e760487a4b67b27e7577def97187678e8ceb4bc9b91577",
+          "continued": "284928c37314ba89d543b4d5de88090e46ffcf4f4cf219f1c872c5357d011d3c"
+        },
+        {
+          "file": "1.4.0-binary.mnet",
+          "initial": "6c3d67b15dbea99bea80459e9534005432cb871500131b2ab3f0cc9610c1fa8b",
+          "scores": "81aabeb00dde955a159733b72e10f8f40fe8dc4f24c78f670a568c93209ade60",
+          "decisions": "52d45eae8653f7d5724842912f0b78932363a7c1de20ba7e63ff21d8d46da098",
+          "updates": "a92bbe1115b48b9c8b30e84b87987bcfa1c68b6d738667c00acbd88e7654c2f4",
+          "continued": "e488c975fe45a325dbfc4cfada69f5d664927690e669b027311b87ea2fc00762"
+        },
+        {
+          "file": "1.4.0-count.mnet",
+          "initial": "6c4003b7dd698d882081a75f5f44541245e5be50afd9377cc2fa0dd35c5951e0",
+          "scores": "b66ce52994d2393357c73bb2b33b530adb4f4d18cfaa177c32c338a259659548",
+          "decisions": "f5c9d1fcf5882f5a73f51bd992f9411200509355e45df546354fe96a9fbcce2d",
+          "updates": "390fa66604207f73594e93173cd7e465518bd0b5d13209ba692612714f4f4058",
+          "continued": "55c93154f30b163d2261e50ae1ef7b7b8e88745594d5f264ffde9db24c8810e2"
+        },
+        {
+          "file": "1.4.0-decay.mnet",
+          "initial": "8e6cef7083693e16acdb80a984ffdce06f215ada2fb1ecc6d9d3b624692706fd",
+          "scores": "d89f36d8d1322c2061a48bb9da95049181ab023554b11ecd89a0b535123f2a2a",
+          "decisions": "70c88cda954fd5720538a94bd204bed429dad718c72ae9ccb625bdb20976f5da",
+          "updates": "231458ba17786b21f6e760487a4b67b27e7577def97187678e8ceb4bc9b91577",
+          "continued": "1d8244461c9807ffd81d686ca0c0cf63c9aa810386b00e7d959ac6244b17d741"
+        }
+      ]
+    },
+    {
+      "version": "1.3.2",
+      "records": [
+        {
+          "file": "1.3.2-binary.mnet",
+          "initial": "e0dbbf0e0ea7d990eba2267bffa8897f444ab8041f50ac1d0e21a21b803e0c3b",
+          "scores": "81aabeb00dde955a159733b72e10f8f40fe8dc4f24c78f670a568c93209ade60",
+          "decisions": "fe468d775e2e80b208b4b702c5c252f0f017cf3427cf9958e98bd6a76351cf13",
+          "updates": "a92bbe1115b48b9c8b30e84b87987bcfa1c68b6d738667c00acbd88e7654c2f4",
+          "continued": "5f3ef3412153b7b9267054f76bfcdbc25754275192200b519dacde1395cc3936"
+        },
+        {
+          "file": "1.3.2-count.mnet",
+          "initial": "cb92081cd9333004c498c552dbec42f095a410abf7bdc5c533cba21940b4a177",
+          "scores": "b66ce52994d2393357c73bb2b33b530adb4f4d18cfaa177c32c338a259659548",
+          "decisions": "aca4010e0d7fd1e6ea79e6597200ca1c33674ae77862fd9d49275331c19065e6",
+          "updates": "390fa66604207f73594e93173cd7e465518bd0b5d13209ba692612714f4f4058",
+          "continued": "3611576f3effecdbff17d097ead2d6c1320f7216396df06a2915c88fa4ea9034"
+        },
+        {
+          "file": "1.3.2-decay.mnet",
+          "initial": "263fef49aeb4844211c1272204f25da400649dbc962b7db10e1a8ac7fb7b6349",
+          "scores": "d89f36d8d1322c2061a48bb9da95049181ab023554b11ecd89a0b535123f2a2a",
+          "decisions": "e1d583fe31e6fd634390ebeea4f1d44ae9a35870d46c783a8cd300fb5d6acda8",
+          "updates": "231458ba17786b21f6e760487a4b67b27e7577def97187678e8ceb4bc9b91577",
+          "continued": "284928c37314ba89d543b4d5de88090e46ffcf4f4cf219f1c872c5357d011d3c"
+        },
+        {
+          "file": "1.4.0-binary.mnet",
+          "initial": "6c3d67b15dbea99bea80459e9534005432cb871500131b2ab3f0cc9610c1fa8b",
+          "scores": "81aabeb00dde955a159733b72e10f8f40fe8dc4f24c78f670a568c93209ade60",
+          "decisions": "52d45eae8653f7d5724842912f0b78932363a7c1de20ba7e63ff21d8d46da098",
+          "updates": "a92bbe1115b48b9c8b30e84b87987bcfa1c68b6d738667c00acbd88e7654c2f4",
+          "continued": "e488c975fe45a325dbfc4cfada69f5d664927690e669b027311b87ea2fc00762"
+        },
+        {
+          "file": "1.4.0-count.mnet",
+          "initial": "6c4003b7dd698d882081a75f5f44541245e5be50afd9377cc2fa0dd35c5951e0",
+          "scores": "b66ce52994d2393357c73bb2b33b530adb4f4d18cfaa177c32c338a259659548",
+          "decisions": "f5c9d1fcf5882f5a73f51bd992f9411200509355e45df546354fe96a9fbcce2d",
+          "updates": "390fa66604207f73594e93173cd7e465518bd0b5d13209ba692612714f4f4058",
+          "continued": "55c93154f30b163d2261e50ae1ef7b7b8e88745594d5f264ffde9db24c8810e2"
+        },
+        {
+          "file": "1.4.0-decay.mnet",
+          "initial": "8e6cef7083693e16acdb80a984ffdce06f215ada2fb1ecc6d9d3b624692706fd",
+          "scores": "d89f36d8d1322c2061a48bb9da95049181ab023554b11ecd89a0b535123f2a2a",
+          "decisions": "70c88cda954fd5720538a94bd204bed429dad718c72ae9ccb625bdb20976f5da",
+          "updates": "231458ba17786b21f6e760487a4b67b27e7577def97187678e8ceb4bc9b91577",
+          "continued": "1d8244461c9807ffd81d686ca0c0cf63c9aa810386b00e7d959ac6244b17d741"
+        }
+      ]
+    }
+  ],
+  "current": {
+    "version": "1.4.0",
+    "records": [
+      {
+        "file": "1.1.0-binary.mnet",
+        "initial": "e0dbbf0e0ea7d990eba2267bffa8897f444ab8041f50ac1d0e21a21b803e0c3b",
+        "scores": "81aabeb00dde955a159733b72e10f8f40fe8dc4f24c78f670a568c93209ade60",
+        "decisions": "fe468d775e2e80b208b4b702c5c252f0f017cf3427cf9958e98bd6a76351cf13",
+        "updates": "a92bbe1115b48b9c8b30e84b87987bcfa1c68b6d738667c00acbd88e7654c2f4",
+        "continued": "5f3ef3412153b7b9267054f76bfcdbc25754275192200b519dacde1395cc3936"
+      },
+      {
+        "file": "1.1.0-count.mnet",
+        "initial": "cb92081cd9333004c498c552dbec42f095a410abf7bdc5c533cba21940b4a177",
+        "scores": "b66ce52994d2393357c73bb2b33b530adb4f4d18cfaa177c32c338a259659548",
+        "decisions": "aca4010e0d7fd1e6ea79e6597200ca1c33674ae77862fd9d49275331c19065e6",
+        "updates": "390fa66604207f73594e93173cd7e465518bd0b5d13209ba692612714f4f4058",
+        "continued": "3611576f3effecdbff17d097ead2d6c1320f7216396df06a2915c88fa4ea9034"
+      },
+      {
+        "file": "1.1.0-decay.mnet",
+        "initial": "263fef49aeb4844211c1272204f25da400649dbc962b7db10e1a8ac7fb7b6349",
+        "scores": "d89f36d8d1322c2061a48bb9da95049181ab023554b11ecd89a0b535123f2a2a",
+        "decisions": "e1d583fe31e6fd634390ebeea4f1d44ae9a35870d46c783a8cd300fb5d6acda8",
+        "updates": "231458ba17786b21f6e760487a4b67b27e7577def97187678e8ceb4bc9b91577",
+        "continued": "284928c37314ba89d543b4d5de88090e46ffcf4f4cf219f1c872c5357d011d3c"
+      },
+      {
+        "file": "1.3.2-binary.mnet",
+        "initial": "e0dbbf0e0ea7d990eba2267bffa8897f444ab8041f50ac1d0e21a21b803e0c3b",
+        "scores": "81aabeb00dde955a159733b72e10f8f40fe8dc4f24c78f670a568c93209ade60",
+        "decisions": "fe468d775e2e80b208b4b702c5c252f0f017cf3427cf9958e98bd6a76351cf13",
+        "updates": "a92bbe1115b48b9c8b30e84b87987bcfa1c68b6d738667c00acbd88e7654c2f4",
+        "continued": "5f3ef3412153b7b9267054f76bfcdbc25754275192200b519dacde1395cc3936"
+      },
+      {
+        "file": "1.3.2-count.mnet",
+        "initial": "cb92081cd9333004c498c552dbec42f095a410abf7bdc5c533cba21940b4a177",
+        "scores": "b66ce52994d2393357c73bb2b33b530adb4f4d18cfaa177c32c338a259659548",
+        "decisions": "aca4010e0d7fd1e6ea79e6597200ca1c33674ae77862fd9d49275331c19065e6",
+        "updates": "390fa66604207f73594e93173cd7e465518bd0b5d13209ba692612714f4f4058",
+        "continued": "3611576f3effecdbff17d097ead2d6c1320f7216396df06a2915c88fa4ea9034"
+      },
+      {
+        "file": "1.3.2-decay.mnet",
+        "initial": "263fef49aeb4844211c1272204f25da400649dbc962b7db10e1a8ac7fb7b6349",
+        "scores": "d89f36d8d1322c2061a48bb9da95049181ab023554b11ecd89a0b535123f2a2a",
+        "decisions": "e1d583fe31e6fd634390ebeea4f1d44ae9a35870d46c783a8cd300fb5d6acda8",
+        "updates": "231458ba17786b21f6e760487a4b67b27e7577def97187678e8ceb4bc9b91577",
+        "continued": "284928c37314ba89d543b4d5de88090e46ffcf4f4cf219f1c872c5357d011d3c"
+      },
+      {
+        "file": "1.4.0-binary.mnet",
+        "initial": "6c3d67b15dbea99bea80459e9534005432cb871500131b2ab3f0cc9610c1fa8b",
+        "scores": "81aabeb00dde955a159733b72e10f8f40fe8dc4f24c78f670a568c93209ade60",
+        "decisions": "52d45eae8653f7d5724842912f0b78932363a7c1de20ba7e63ff21d8d46da098",
+        "updates": "a92bbe1115b48b9c8b30e84b87987bcfa1c68b6d738667c00acbd88e7654c2f4",
+        "continued": "e488c975fe45a325dbfc4cfada69f5d664927690e669b027311b87ea2fc00762"
+      },
+      {
+        "file": "1.4.0-count.mnet",
+        "initial": "6c4003b7dd698d882081a75f5f44541245e5be50afd9377cc2fa0dd35c5951e0",
+        "scores": "b66ce52994d2393357c73bb2b33b530adb4f4d18cfaa177c32c338a259659548",
+        "decisions": "f5c9d1fcf5882f5a73f51bd992f9411200509355e45df546354fe96a9fbcce2d",
+        "updates": "390fa66604207f73594e93173cd7e465518bd0b5d13209ba692612714f4f4058",
+        "continued": "55c93154f30b163d2261e50ae1ef7b7b8e88745594d5f264ffde9db24c8810e2"
+      },
+      {
+        "file": "1.4.0-decay.mnet",
+        "initial": "8e6cef7083693e16acdb80a984ffdce06f215ada2fb1ecc6d9d3b624692706fd",
+        "scores": "d89f36d8d1322c2061a48bb9da95049181ab023554b11ecd89a0b535123f2a2a",
+        "decisions": "70c88cda954fd5720538a94bd204bed429dad718c72ae9ccb625bdb20976f5da",
+        "updates": "231458ba17786b21f6e760487a4b67b27e7577def97187678e8ceb4bc9b91577",
+        "continued": "1d8244461c9807ffd81d686ca0c0cf63c9aa810386b00e7d959ac6244b17d741"
+      }
+    ]
+  }
+}

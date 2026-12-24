@@ -1,4 +1,10 @@
-# MushroomNet 1.1.0 发布清单
+# MushroomNet 1.4.0 发布清单
+
+[PyPI 1.4.0](https://pypi.org/project/mushroomnet/1.4.0/) · [发行验证](../results/1.4.0/README.md) · [分类与校准](../results/v1.4/README.md) · [SHA-256 清单](../results/1.4.0/SHA256SUMS.txt)
+
+运行 `python -m pip install -U mushroomnet` 升级。正式站的 10 个 wheel 和源码包均与本地清单一致。支持标准 CPython 3.10～3.14 的 Windows x64 和 Linux x86-64（glibc ≥ 2.31）。在 1.4.0 仍为默认版本时，可运行 `python -I tools/verify_pypi_install.py 1.4.0` 复测无版本约束安装。
+
+## 历史记录 · 1.1.0
 
 [PyPI 1.1.0](https://pypi.org/project/mushroomnet/1.1.0/) · [发行验证](../results/1.1.0/README.md) · [CPU 对比实验](../results/v1.1/README.md) · [SHA-256 清单](../results/1.1.0/SHA256SUMS.txt)
 

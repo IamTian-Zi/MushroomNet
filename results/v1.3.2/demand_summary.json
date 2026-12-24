@@ -1,0 +1,2136 @@
+{
+  "same": {
+    "clean": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3384,
+        "accepted": 3384,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 216,
+        "first_after": 72
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "global": 2928,
+          "matched": 528
+        },
+        "correct": 3384,
+        "accepted": 3384,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 216,
+        "first_after": 72
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3384,
+        "accepted": 3384,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 216,
+        "first_after": 72
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "global": 2928,
+          "matched": 528
+        },
+        "correct": 3384,
+        "accepted": 3384,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 216,
+        "first_after": 72
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "global": 2928,
+          "matched": 528
+        },
+        "correct": 3384,
+        "accepted": 3384,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 216,
+        "first_after": 72
+      }
+    },
+    "mask25": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3246,
+        "accepted": 3246,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 207,
+        "first_after": 72
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3246,
+        "accepted": 3246,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 207,
+        "first_after": 72
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3270,
+        "accepted": 3270,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 24,
+        "recovered": 24,
+        "lost": 0,
+        "during": 213,
+        "first_after": 72
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3270,
+        "accepted": 3270,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 213,
+        "first_after": 72
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3270,
+        "accepted": 3270,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 213,
+        "first_after": 72
+      }
+    },
+    "mask50": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 2826,
+        "accepted": 2826,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 180,
+        "first_after": 63
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 2826,
+        "accepted": 2826,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 180,
+        "first_after": 63
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 2838,
+        "accepted": 2838,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "changed": 12,
+        "recovered": 12,
+        "lost": 0,
+        "during": 183,
+        "first_after": 63
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 2838,
+        "accepted": 2838,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 183,
+        "first_after": 63
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3114,
+          "stable_miss": 342
+        },
+        "correct": 2814,
+        "accepted": 2814,
+        "wrong": 0,
+        "hit": 63,
+        "any_accept": 63,
+        "changed": 24,
+        "recovered": 0,
+        "lost": 24,
+        "during": 177,
+        "first_after": 63
+      }
+    },
+    "drop3": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3096,
+        "accepted": 3096,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "global": 2745,
+          "matched": 711
+        },
+        "correct": 3096,
+        "accepted": 3096,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 3096,
+        "accepted": 3096,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "global": 2745,
+          "matched": 711
+        },
+        "correct": 3096,
+        "accepted": 3096,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "global": 2745,
+          "matched": 567,
+          "stable_miss": 144
+        },
+        "correct": 3096,
+        "accepted": 3096,
+        "wrong": 0,
+        "hit": 72,
+        "any_accept": 72,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    }
+  },
+  "cross": {
+    "clean": {
+      "always": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 648,
+          "stable_miss": 1080
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask25": {
+      "always": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "hit": 3,
+        "any_accept": 3,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "hit": 3,
+        "any_accept": 3,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "hit": 3,
+        "any_accept": 3,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "hit": 3,
+        "any_accept": 3,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 555,
+          "stable_miss": 1173
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 3,
+        "recovered": 0,
+        "lost": 3,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask50": {
+      "always": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 432,
+          "stable_miss": 1296
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "drop3": {
+      "always": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 1728
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1728,
+        "clips": 36,
+        "reasons": {
+          "matched": 670,
+          "stable_miss": 1058
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    }
+  },
+  "campus": {
+    "clean": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 870,
+          "stable_miss": 2586
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask25": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 864,
+          "stable_miss": 2592
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask50": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 864,
+          "stable_miss": 2592
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "drop3": {
+      "always": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 3456
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 3456,
+        "clips": 72,
+        "reasons": {
+          "matched": 936,
+          "stable_miss": 2520
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    }
+  },
+  "vis": {
+    "clean": {
+      "always": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 351,
+          "stable_miss": 657
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask25": {
+      "always": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 297,
+          "stable_miss": 711
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask50": {
+      "always": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 297,
+          "stable_miss": 711
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "drop3": {
+      "always": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 1008
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 1008,
+        "clips": 21,
+        "reasons": {
+          "matched": 363,
+          "stable_miss": 645
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    }
+  },
+  "known": {
+    "clean": {
+      "always": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1838,
+        "accepted": 1838,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 120,
+        "first_after": 39
+      },
+      "demand": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 2592,
+          "global": 432
+        },
+        "correct": 1838,
+        "accepted": 1838,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 120,
+        "first_after": 39
+      },
+      "views": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1853,
+        "accepted": 1853,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 15,
+        "recovered": 15,
+        "lost": 0,
+        "during": 120,
+        "first_after": 39
+      },
+      "both": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 2592,
+          "global": 432
+        },
+        "correct": 1853,
+        "accepted": 1853,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 120,
+        "first_after": 39
+      },
+      "fast": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 2274,
+          "stable_miss": 318,
+          "global": 432
+        },
+        "correct": 1753,
+        "accepted": 1753,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 100,
+        "recovered": 0,
+        "lost": 100,
+        "during": 87,
+        "first_after": 31
+      }
+    },
+    "mask25": {
+      "always": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1406,
+        "accepted": 1406,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 85,
+        "first_after": 30
+      },
+      "demand": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1406,
+        "accepted": 1406,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 85,
+        "first_after": 30
+      },
+      "views": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1431,
+        "accepted": 1431,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 25,
+        "recovered": 25,
+        "lost": 0,
+        "during": 85,
+        "first_after": 30
+      },
+      "both": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1431,
+        "accepted": 1431,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 85,
+        "first_after": 30
+      },
+      "fast": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 2398,
+          "stable_miss": 626
+        },
+        "correct": 1360,
+        "accepted": 1360,
+        "wrong": 0,
+        "hit": 45,
+        "any_accept": 45,
+        "changed": 71,
+        "recovered": 0,
+        "lost": 71,
+        "during": 82,
+        "first_after": 27
+      }
+    },
+    "mask50": {
+      "always": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 867,
+        "accepted": 867,
+        "wrong": 0,
+        "hit": 27,
+        "any_accept": 27,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 57,
+        "first_after": 18
+      },
+      "demand": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 867,
+        "accepted": 867,
+        "wrong": 0,
+        "hit": 27,
+        "any_accept": 27,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 57,
+        "first_after": 18
+      },
+      "views": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 867,
+        "accepted": 867,
+        "wrong": 0,
+        "hit": 27,
+        "any_accept": 27,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 57,
+        "first_after": 18
+      },
+      "both": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 867,
+        "accepted": 867,
+        "wrong": 0,
+        "hit": 27,
+        "any_accept": 27,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 57,
+        "first_after": 18
+      },
+      "fast": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 1919,
+          "stable_miss": 1105
+        },
+        "correct": 852,
+        "accepted": 852,
+        "wrong": 0,
+        "hit": 21,
+        "any_accept": 21,
+        "changed": 15,
+        "recovered": 0,
+        "lost": 15,
+        "during": 57,
+        "first_after": 18
+      }
+    },
+    "drop3": {
+      "always": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1673,
+        "accepted": 1673,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 2619,
+          "global": 405
+        },
+        "correct": 1673,
+        "accepted": 1673,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 3024
+        },
+        "correct": 1694,
+        "accepted": 1694,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 21,
+        "recovered": 21,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 2619,
+          "global": 405
+        },
+        "correct": 1694,
+        "accepted": 1694,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 3024,
+        "clips": 63,
+        "reasons": {
+          "matched": 2223,
+          "stable_miss": 396,
+          "global": 405
+        },
+        "correct": 1635,
+        "accepted": 1635,
+        "wrong": 0,
+        "hit": 54,
+        "any_accept": 54,
+        "changed": 59,
+        "recovered": 0,
+        "lost": 59,
+        "during": 0,
+        "first_after": 0
+      }
+    }
+  },
+  "other": {
+    "clean": {
+      "always": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 1512,
+          "stable_miss": 2520
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask25": {
+      "always": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 1272,
+          "stable_miss": 2760
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "mask50": {
+      "always": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 1200,
+          "stable_miss": 2832
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    },
+    "drop3": {
+      "always": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "demand": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "views": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "both": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 4032
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      },
+      "fast": {
+        "frames": 4032,
+        "clips": 84,
+        "reasons": {
+          "matched": 1512,
+          "stable_miss": 2520
+        },
+        "correct": 0,
+        "accepted": 0,
+        "wrong": 0,
+        "hit": 0,
+        "any_accept": 0,
+        "changed": 0,
+        "recovered": 0,
+        "lost": 0,
+        "during": 0,
+        "first_after": 0
+      }
+    }
+  }
+}

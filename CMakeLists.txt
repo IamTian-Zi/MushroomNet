@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.18)
-project(mushroomnet VERSION 1.1.0 LANGUAGES CXX)
+project(mushroomnet VERSION 1.4.0 LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 add_library(mushroomnet STATIC src/mushroom_body.cpp src/inference.cpp src/checkpoint.cpp)

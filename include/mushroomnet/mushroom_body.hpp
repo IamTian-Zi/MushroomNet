@@ -17,6 +17,7 @@ using Indices = std::vector<Index>;
 using Values = std::vector<double>;
 
 enum class LearningRule { Binary, Count, Decay };
+enum class DecayMode { Writes, Frames, Time };
 
 struct Config {
     Index input_dim = 750;
@@ -29,6 +30,7 @@ struct Config {
     double decay = 0.95;
     bool adaptive_k = true;
     Index min_k = 0;  // 0 selects ceil(top_k / 2).
+    DecayMode decay_mode = DecayMode::Writes;
 };
 
 class MushroomBody {
@@ -46,6 +48,10 @@ public:
     template <typename Feature>
     void predict_batch_into(const Feature* x, std::size_t rows, double* output,
                             Index threads = 0, bool simd = true) const;
+    // Optional disjoint coverage buffer, same shape as output. One projection per row.
+    template <typename Feature>
+    void predict_batch_with_coverage_into(const Feature* x, std::size_t rows, double* output,
+                                          double* coverage, Index threads = 0, bool simd = true) const;
     static bool simd_available();
     std::string serialize() const;
     static MushroomBody deserialize(std::string_view bytes);
@@ -76,6 +82,11 @@ public:
     Values decayed_weights() const;
     Indices wiring() const;
     std::uint64_t samples_seen() const { return samples_seen_; }
+    // External ticks are input frames or nanoseconds. Snapshot reads never advance time.
+    std::uint64_t decay_ticks() const {
+        return config_.decay_mode == DecayMode::Writes ? samples_seen_ : elapsed_;
+    }
+    void advance_decay(std::uint64_t ticks);
     // Process-local invalidation token for device-side inference snapshots.
     std::uint64_t revision() const { return revision_; }
     double mean_write_k() const { return samples_seen_ ? written_k_ / samples_seen_ : 0; }
@@ -124,6 +135,7 @@ private:
     Values discounted_counts_;
     std::vector<std::uint64_t> last_write_;
     std::uint64_t samples_seen_ = 0;
+    std::uint64_t elapsed_ = 0;
     std::uint64_t revision_ = 0;
     double written_k_ = 0;
 };
